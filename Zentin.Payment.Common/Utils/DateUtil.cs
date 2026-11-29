@@ -3,27 +3,27 @@
     public static class DateUtil
     {
         /// <summary>
-        /// 今天
+        /// Today
         /// </summary>
         public const string TODAY = "today";
         /// <summary>
-        /// 昨天
+        /// Yesterday
         /// </summary>
         public const string YESTERDAY = "yesterday";
         /// <summary>
-        /// 当月
+        /// Current month
         /// </summary>
         public const string CURR_MONTH = "currMonth";
         /// <summary>
-        /// 上月
+        /// Previous month
         /// </summary>
         public const string PREV_MONTH = "prevMonth";
         /// <summary>
-        /// 近xx天，到今天
+        /// Last xx days, up to today
         /// </summary>
         public const string NEAR2NOW = "near2now";
         /// <summary>
-        /// 自定义日期时间格式
+        /// Custom date-time format
         /// </summary>
         public const string CUSTOM_DATE_TIME = "customDateTime";
 

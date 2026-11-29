@@ -8,9 +8,9 @@ namespace Zentin.Payment.Common.Exceptions
         public ApiRes ApiRes { get; private set; }
 
         /// <summary>
-        /// 业务自定义异常
+        /// Custom business exception
         /// </summary>
-        /// <param name="errorMessage">错误信息</param>
+        /// <param name="errorMessage">error message</param>
         public BizException(string errorMessage)
             : base(errorMessage)
         {

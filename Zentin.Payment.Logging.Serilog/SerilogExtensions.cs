@@ -13,21 +13,21 @@ namespace AGooday.AgPay.Logging.Serilog
             configuration.GetSection("AgSerilog").Bind(options);
             configureOptions?.Invoke(options);
 
-            // 构建 Logger 配置
+            // Build the Logger configuration
             return hostBuilder.UseSerilog((ctx, config) =>
             {
-                // 从 appsettings.json 加载基础配置（Console 等）
-                config.ReadFrom.Configuration(ctx.Configuration) // 先加载 Console 等静态配置        
-                      .Enrich.FromLogContext() // 注册日志上下文
+                // Load base configuration from appsettings.json (Console, etc.)
+                config.ReadFrom.Configuration(ctx.Configuration) // Load static configuration such as Console first        
+                      .Enrich.FromLogContext() // Register the log context
                       .Enrich.WithThreadId()
-                      // 上下文
+                      // Context
                       .Enrich.WithProperty("SystemName", options.SystemName)
                       .Enrich.WithProperty("Version", options.Version);
 
-                // 👇 动态添加按级别分离的文件输出
+                // 👇 Dynamically add file sinks separated by level
                 AddFileSinks(config, options);
 
-                // 🔜 动态添加 Seq（如果配置了）
+                // 🔜 Dynamically add Seq (if configured)
                 if (options.EnableSeq && !string.IsNullOrWhiteSpace(options.SeqUrl))
                 {
                     config.WriteTo.Seq(

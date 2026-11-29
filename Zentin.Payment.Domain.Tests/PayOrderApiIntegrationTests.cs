@@ -42,15 +42,15 @@ namespace Zentin.Payment.Infrastructure.Tests
         private static object NewCreateBody(string mchOrderNo) => new
         {
             mchNo = "M1001",
-            mchName = "集成测试商户",
+            mchName = "Integration Test Merchant",
             appId = "APP001",
             mchOrderNo,
             wayCode = "WX_NATIVE",
             wayType = "WX",
             amount = 10000L,
             mchFeeRate = 0.0055m,
-            subject = "集成测试商品",
-            body = "集成测试描述",
+            subject = "Integration test product",
+            body = "Integration test description",
             notifyUrl = "https://merchant.example.com/notify",
             expiredTime = DateTime.UtcNow.AddHours(1)
         };

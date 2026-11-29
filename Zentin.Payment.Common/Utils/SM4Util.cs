@@ -562,7 +562,7 @@ namespace Zentin.Payment.Common.Utils
                     byte[] outBytes = new byte[16];
                     byte[] out1 = new byte[16];
 
-                    Array.Copy(bins, j * 16, inBytes, 0, length > 16 ? 16 : length);//原代码有错，需将i * 16改为j * 16
+                    Array.Copy(bins, j * 16, inBytes, 0, length > 16 ? 16 : length);// The original code was wrong; i * 16 must be changed to j * 16
                     for (i = 0; i < 16; i++)
                     {
                         outBytes[i] = ((byte)(inBytes[i] ^ iv[i]));
@@ -584,7 +584,7 @@ namespace Zentin.Payment.Common.Utils
                     byte[] outBytes = new byte[16];
                     byte[] out1 = new byte[16];
 
-                    Array.Copy(bins, j * 16, inBytes, 0, length > 16 ? 16 : length);//原代码有错，需将i * 16改为j * 16
+                    Array.Copy(bins, j * 16, inBytes, 0, length > 16 ? 16 : length);// The original code was wrong; i * 16 must be changed to j * 16
                     Array.Copy(inBytes, 0, temp, 0, 16);
                     sm4_one_round(ctx.sk, inBytes, outBytes);
                     for (i = 0; i < 16; i++)

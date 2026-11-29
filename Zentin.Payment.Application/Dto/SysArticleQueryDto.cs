@@ -5,27 +5,27 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 文章信息表
+    /// Article query
     /// </summary>
     public class SysArticleQueryDto : DatePagedQuery
     {
         /// <summary>
-        /// 文章ID
+        /// Article ID
         /// </summary>
         public long? ArticleId { get; set; }
 
         /// <summary>
-        /// 文章标题
+        /// Article title
         /// </summary>
         public string Title { get; set; }
 
         /// <summary>
-        /// 文章类型: 1-公告
+        /// Article type: 1-announcement
         /// </summary>
         public byte? ArticleType { get; set; }
 
         /// <summary>
-        /// 文章范围
+        /// Article scope
         /// </summary>
         public string ArticleRange { get; set; }
     }

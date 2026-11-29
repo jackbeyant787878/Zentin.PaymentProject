@@ -46,19 +46,19 @@ namespace Zentin.Payment.Application.Consumers
                 order.PayOrderId, (int)NotifyOrderType.Pay, cancellationToken);
             if (existing != null)
             {
-                _logger.LogInformation("通知记录已存在，跳过: {OrderId}", order.PayOrderId);
+                _logger.LogInformation("Notify record already exists, skipping: {OrderId}", order.PayOrderId);
                 return;
             }
 
             var mchApp = await _mchAppRepository.GetByMchNoAndAppIdAsync(order.MchNo, order.AppId, cancellationToken)
-                ?? throw new KeyNotFoundException($"商户应用不存在: {order.MchNo}/{order.AppId}");
+                ?? throw new KeyNotFoundException($"Merchant app does not exist: {order.MchNo}/{order.AppId}");
 
             var body = MchNotifyPayloadBuilder.BuildSignedJsonBody(order, mchApp.AppSecret);
             var record = MchNotifyRecord.Create(
                 order.PayOrderId, NotifyOrderType.Pay, order.MchOrderNo, order.MchNo, order.AppId,
                 order.NotifyUrl, "POST", "application/json", body, order.AgentNo, order.IsvNo);
 
-            // 并发重复由唯一索引 Uni_OrderId_OrderType 兜底；异常交给 CAP 重试，重跑时命中上面的去重检查
+            // Concurrent duplicates are covered by unique index Uni_OrderId_OrderType; exceptions are left to CAP retry, and reruns hit the dedup check above
             await _mchNotifyRecordRepository.AddAsync(record, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
         }

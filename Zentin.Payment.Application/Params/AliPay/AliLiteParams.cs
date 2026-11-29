@@ -1,62 +1,62 @@
 ﻿namespace Zentin.Payment.Application.AliPay
 {
     /// <summary>
-    /// 小程序参数配置
+    /// Mini program params configuration
     /// </summary>
     public class AliLiteParams
     {
         /// <summary>
-        /// 环境配置
+        /// Environment configuration
         /// </summary>
         public byte? Sandbox { get; set; }
 
         /// <summary>
-        /// 小程序页面路径
+        /// Mini program page path
         /// </summary>
         public string PagePath { get; set; }
 
         /// <summary>
-        /// 合作伙伴身份（PID）
+        /// Partner ID (PID)
         /// </summary>
         public string Pid { get; set; }
 
         /// <summary>
-        /// 应用AppID
+        /// Application AppID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 应用私钥
+        /// Application private key
         /// </summary>
         public string AlipayPublicKey { get; set; }
 
         /// <summary>
-        /// 支付宝公钥
+        /// Alipay public key
         /// </summary>
         public string PrivateKey { get; set; }
 
         /// <summary>
-        /// 接口签名方式(推荐使用RSA2)
+        /// API signature type (RSA2 recommended)
         /// </summary>
         public string SignType { get; set; }
 
         /// <summary>
-        /// 是否使用证书方式
+        /// Whether to use certificate mode
         /// </summary>
         public byte? UseCert { get; set; }
 
         /// <summary>
-        /// 应用公钥证书（.crt格式）
+        /// Application public key certificate (.crt format)
         /// </summary>
         public string AppPublicCert { get; set; }
 
         /// <summary>
-        /// 支付宝公钥证书（.crt格式）
+        /// Alipay public key certificate (.crt format)
         /// </summary>
         public string AlipayPublicCert { get; set; }
 
         /// <summary>
-        /// 支付宝根证书（.crt格式）
+        /// Alipay root certificate (.crt format)
         /// </summary>
         public string AlipayRootCert { get; set; }
     }

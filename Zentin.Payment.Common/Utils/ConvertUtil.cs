@@ -7,12 +7,12 @@ using Newtonsoft.Json.Linq;
 namespace Zentin.Payment.Common.Utils
 {
     /// <summary>
-    /// 类型转换
+    /// Type conversion helpers
     /// </summary>
     public static class UtilConvert
     {
         /// <summary>
-        /// 时间戳起始日期
+        /// Timestamp epoch start date
         /// </summary>
         public static DateTime TimestampStart = new DateTime(1970, 1, 1, 0, 0, 0, 0);
         /// <summary>
@@ -168,7 +168,7 @@ namespace Zentin.Payment.Common.Utils
             return reval;
         }
         /// <summary>
-        /// 获取当前时间的时间戳
+        /// Get the timestamp of the current time
         /// </summary>
         /// <param name="thisValue"></param>
         /// <returns></returns>
@@ -178,10 +178,10 @@ namespace Zentin.Payment.Common.Utils
             return Convert.ToInt64(ts.TotalSeconds).ToString();
         }
         /// <summary>
-        /// 转换为时间戳
+        /// Convert to a timestamp
         /// </summary>
         /// <param name="dateTime"></param>
-        /// <param name="milliseconds">是否使用毫秒</param>
+        /// <param name="milliseconds">whether to use milliseconds</param>
         /// <returns></returns>
         public static long ObjToTimestamp(this DateTime dateTime, bool milliseconds = false)
         {
@@ -189,7 +189,7 @@ namespace Zentin.Payment.Common.Utils
             return (long)(milliseconds ? timestamp.TotalMilliseconds : timestamp.TotalSeconds);
         }
         /// <summary>
-        /// 转长整型
+        /// Convert to long
         /// </summary>
         /// <param name="s"></param>
         /// <returns></returns>
@@ -202,7 +202,7 @@ namespace Zentin.Payment.Common.Utils
             return result;
         }
         /// <summary>
-        /// 是否不为空
+        /// Whether the value is not empty or null
         /// </summary>
         /// <param name="thisValue"></param>
         /// <returns></returns>

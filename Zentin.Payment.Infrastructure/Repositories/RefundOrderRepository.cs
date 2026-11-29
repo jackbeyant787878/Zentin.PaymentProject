@@ -22,8 +22,16 @@ namespace Zentin.Payment.Infrastructure.Repositories
 
         public async Task<bool> HasRefundingOrderAsync(string payOrderId, CancellationToken cancellationToken = default)
         {
+            // Same criteria as the UQ_RefundOrder_InFlight filtered index: both Created/Processing count as in-flight (ADR-0007 decision 3)
             return await DbSet.AsNoTracking().AnyAsync(r =>
-                r.PayOrderId == payOrderId && r.State == RefundOrderStatus.Processing, cancellationToken);
+                r.PayOrderId == payOrderId && (r.State == RefundOrderStatus.Created || r.State == RefundOrderStatus.Processing), cancellationToken);
+        }
+
+        public async Task<long> SumSuccessRefundAmountAsync(string payOrderId, CancellationToken cancellationToken = default)
+        {
+            return await DbSet.AsNoTracking()
+                .Where(r => r.PayOrderId == payOrderId && r.State == RefundOrderStatus.Success)
+                .SumAsync(r => (long?)r.RefundAmount, cancellationToken) ?? 0;
         }
     }
 }

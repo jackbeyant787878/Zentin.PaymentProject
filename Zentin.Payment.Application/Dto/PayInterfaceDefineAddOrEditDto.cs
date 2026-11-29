@@ -1,12 +1,12 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付接口定义表
+    /// Pay interface definition add/edit DTO
     /// </summary>
     public class PayInterfaceDefineAddOrEditDto : PayInterfaceDefineDto
     {
         /// <summary>
-        /// 支持的支付方式
+        /// Supported pay ways
         /// </summary>
         public string WayCodeStrs { get; set; }
     }

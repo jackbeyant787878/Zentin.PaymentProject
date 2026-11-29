@@ -1,67 +1,67 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 服务商信息表
+    /// ISV info
     /// </summary>
     public class IsvInfoDto
     {
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 服务商名称
+        /// ISV name
         /// </summary>
         public string IsvName { get; set; }
 
         /// <summary>
-        /// 服务商简称
+        /// ISV short name
         /// </summary>
         public string IsvShortName { get; set; }
 
         /// <summary>
-        /// 联系人姓名
+        /// Contact name
         /// </summary>
         public string ContactName { get; set; }
 
         /// <summary>
-        /// 联系人手机号
+        /// Contact mobile number
         /// </summary>
         public string ContactTel { get; set; }
 
         /// <summary>
-        /// 联系人邮箱
+        /// Contact email
         /// </summary>
         public string ContactEmail { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-正常
+        /// State: 0-disabled, 1-normal
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         public string Remark { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

@@ -1,79 +1,79 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 统计结果
+    /// Statistic result
     /// </summary>
     public class StatisticResultDto
     {
         public string GroupDate { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         public string MchName { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 代理商名称
+        /// Agent name
         /// </summary>
         public string AgentName { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 服务商名称
+        /// ISV name
         /// </summary>
         public string IsvName { get; set; }
 
         /// <summary>
-        /// 通道代码
+        /// Channel code
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 通道名称
+        /// Channel name
         /// </summary>
         public string IfName { get; set; }
 
         /// <summary>
-        /// 门店ID
+        /// Store ID
         /// </summary>
         public long? StoreId { get; set; }
 
         /// <summary>
-        /// 门店名称
+        /// Store name
         /// </summary>
         public string StoreName { get; set; }
 
         /// <summary>
-        /// 支付方式代码
+        /// Pay way code
         /// </summary>
         public string WayCode { get; set; }
 
         /// <summary>
-        /// 支付方式名称
+        /// Pay way name
         /// </summary>
         public string WayName { get; set; }
 
         /// <summary>
-        /// 支付类型: WECHAT-微信, ALIPAY-支付宝, YSFPAY-云闪付, UNIONPAY-银联, DCEPPAY-数字人民币, OTHER-其他
+        /// Pay type: WECHAT-WeChat, ALIPAY-Alipay, YSFPAY-UnionPay QuickPass, UNIONPAY-UnionPay, DCEPPAY-digital RMB, OTHER-other
         /// </summary>
         public string WayType { get; set; }
 
         /// <summary>
-        /// 支付类型名称
+        /// Pay type name
         /// </summary>
         public string WayTypeName { get; set; }
 

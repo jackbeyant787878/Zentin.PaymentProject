@@ -5,32 +5,32 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 用户团队信息表
+    /// User team query
     /// </summary>
     public class SysUserTeamQueryDto : PagedQuery
     {
         /// <summary>
-        /// 团队ID
+        /// Team ID
         /// </summary>
         public long? TeamId { get; set; }
 
         /// <summary>
-        /// 团队名称
+        /// Team name
         /// </summary>
         public string TeamName { get; set; }
 
         /// <summary>
-        /// 团队编号
+        /// Team number
         /// </summary>
         public string TeamNo { get; set; }
 
         /// <summary>
-        /// 所属商户ID / 代理商ID / 0(平台)
+        /// Owning merchant ID / agent ID / 0 (platform)
         /// </summary>
         public string BelongInfoId { get; set; }
 
         /// <summary>
-        /// 所属系统： MGR-运营平台, AGENT-代理商中心, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent center, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
     }

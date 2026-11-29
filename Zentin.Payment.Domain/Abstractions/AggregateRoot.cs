@@ -11,7 +11,7 @@
 
     }
 
-    // 领域事件是纯领域概念，不依赖 MediatR；由基础设施层经 DomainEventNotification 包装后发布
+    // Domain events are a pure domain concept with no MediatR dependency; the infrastructure layer publishes them wrapped in DomainEventNotification
     public interface IDomainEvent
     {
         DateTime OccurredOnUtc { get; }

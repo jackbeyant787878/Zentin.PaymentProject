@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Common.Exceptions
 {
     /// <summary>
-    /// 未授权的异常类
+    /// Unauthorized exception
     /// </summary>
     public class UnauthorizeException : Exception
     {

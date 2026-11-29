@@ -16,22 +16,22 @@ namespace Zentin.Payment.Common.Utils
     public static class RsaUtil
     {
         /// <summary>
-        /// 生成密钥对
+        /// Generate a key pair
         /// </summary>
-        /// <param name="privateKey">私钥</param>
-        /// <param name="publicKey">公钥</param>
+        /// <param name="privateKey">the private key</param>
+        /// <param name="publicKey">the public key</param>
         public static void GenerateKeyPairs(out string privateKey, out string publicKey)
         {
-            //RSA密钥对的构造器  
+            // RSA key pair generator  
             RsaKeyPairGenerator keyGenerator = new RsaKeyPairGenerator();
 
-            //RSA密钥构造器的参数  
-            RsaKeyGenerationParameters param = new RsaKeyGenerationParameters(BigInteger.ValueOf(3), new SecureRandom(), 1024, 25);//密钥长度 
-            //用参数初始化密钥构造器  
+            // Parameters for the RSA key generator  
+            RsaKeyGenerationParameters param = new RsaKeyGenerationParameters(BigInteger.ValueOf(3), new SecureRandom(), 1024, 25);// key length 
+            // Initialize the key generator with the parameters  
             keyGenerator.Init(param);
-            //产生密钥对  
+            // Generate the key pair  
             AsymmetricCipherKeyPair keyPair = keyGenerator.GenerateKeyPair();
-            //获取公钥和密钥  
+            // Get the public and private keys  
             AsymmetricKeyParameter keyPairPublic = keyPair.Public;
             AsymmetricKeyParameter keyPairPrivate = keyPair.Private;
 
@@ -310,16 +310,16 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 根据私钥生成RSACryptoServiceProvider
+        /// Create an RSACryptoServiceProvider from a private key
         /// </summary>
-        /// <param name="privateKey">私钥</param>
-        /// <param name="rsaType">RSA类型</param>
+        /// <param name="privateKey">the private key</param>
+        /// <param name="rsaType">the RSA type</param>
         /// <returns></returns>
         public static RSACryptoServiceProvider DecodePrivateKeyInfo(string privateKey, string rsaType)
         {
             if (string.IsNullOrEmpty(privateKey))
             {
-                throw new Exception("传入私钥不能为空！");
+                throw new Exception("The private key cannot be empty!");
             }
 
             var privateKeyByte = Convert.FromBase64String(privateKey);
@@ -456,16 +456,16 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 根据公钥，生成RSA
+        /// Create an RSA instance from a public key
         /// </summary>
-        /// <param name="publickey">公钥</param>
+        /// <param name="publickey">the public key</param>
         /// <returns></returns>
         private static RSA DecodePublicKey(string publicKey)
         {
             byte[] keyData = Convert.FromBase64String(publicKey);
             if (keyData.Length < 162)
             {
-                throw new Exception("公钥Byte[]长度小于162");
+                throw new Exception("Public key Byte[] length is less than 162");
             }
             byte[] pemModulus = new byte[128];
             byte[] pemPublicExponent = new byte[3];
@@ -557,14 +557,14 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 修复位数不足的数组
+        /// Fix an array with insufficient length
         /// </summary>
-        /// <param name="needFixArray">待修复数组</param>
-        /// <param name="lenth">正确的位数长度</param>
+        /// <param name="needFixArray">the array to fix</param>
+        /// <param name="lenth">the correct length</param>
         /// <returns></returns>
         private static byte[] FixShortageOfArray(byte[] needFixArray, int lenth)
         {
-            //不需要修复
+            // No fix needed
             if (needFixArray.Length == lenth)
             {
                 return needFixArray;

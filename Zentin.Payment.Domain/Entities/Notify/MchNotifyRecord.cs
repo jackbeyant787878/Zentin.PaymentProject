@@ -167,7 +167,7 @@ namespace Zentin.Payment.Domain.Entities.Notify
                 return;
             }
 
-            // 供体重试节奏: 第 n 次失败后延迟 n*30 秒 (PayOrderMchNotifyMQReceiver.cs:119)
+            // Donor retry cadence: after the n-th failure, delay n*30 seconds (PayOrderMchNotifyMQReceiver.cs:119)
             AddDomainEvent(new MchNotifyAttemptedDomainEvent(NotifyId, NotifyCount * 30, DateTime.UtcNow));
         }
 
@@ -177,7 +177,7 @@ namespace Zentin.Payment.Domain.Entities.Notify
         public void MarkSuccess(string resResult)
         {
             if (State == NotifyState.Success)
-                return; // CAP 至少一次投递，重复消费幂等
+                return; // CAP delivers at least once; duplicate consumption is idempotent
 
             State = NotifyState.Success;
             ResResult = resResult;

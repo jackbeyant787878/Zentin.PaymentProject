@@ -31,7 +31,7 @@ namespace Zentin.Payment.Common.Utils
         public static void Error(string message, Exception exception)
             => Logger.Error(exception, message);
 
-        // 可选：单独记录异常（带默认消息）
+        // Optional: log an exception alone (with a default message)
         public static void Error(Exception exception)
             => Logger.Error(exception, "An error occurred.");
     }

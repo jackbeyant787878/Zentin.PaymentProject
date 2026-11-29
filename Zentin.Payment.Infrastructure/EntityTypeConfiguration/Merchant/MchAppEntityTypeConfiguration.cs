@@ -10,7 +10,7 @@ using Zentin.Payment.Domain.Enums;
 namespace Zentin.Payment.Infrastructure.EntityTypeConfiguration.Merchant
 {
     /// <summary>
-    /// 商户应用配置
+    /// Merchant application configuration
     /// </summary>
     public sealed class MchAppEntityTypeConfiguration : IEntityTypeConfiguration<MchApp>
     {

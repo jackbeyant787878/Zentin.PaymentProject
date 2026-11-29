@@ -25,7 +25,7 @@ namespace Zentin.Payment.Common.Utils
             {
                 var httpRequest = new HttpRequestMessage(new HttpMethod(request.Method), request.Url);
 
-                // 添加请求头
+                // Add request headers
                 if (request.Headers != null)
                 {
                     foreach (var header in request.Headers)
@@ -34,38 +34,38 @@ namespace Zentin.Payment.Common.Utils
                     }
                 }
 
-                // 设置请求内容
+                // Set request content
                 if (request.Method == "POST" || request.Method == "PUT")
                 {
                     httpRequest.Content = new StringContent(request.Content, _encoding, request.ContentType);
                 }
 
-                // 发送请求
+                // Send the request
                 httpResponse = await _httpClient.SendAsync(httpRequest).ConfigureAwait(false);
 
-                // 解析响应
+                // Parse the response
                 response.StatusCode = httpResponse.StatusCode;
                 response.Headers = httpResponse.Headers.ToDictionary(h => h.Key, h => h.Value.FirstOrDefault());
                 response.Content = await httpResponse.Content.ReadAsStringAsync().ConfigureAwait(false);
 
-                // 处理特定状态码信息
+                // Handle specific status codes
                 if (httpResponse.StatusCode == HttpStatusCode.RequestTimeout)
                 {
-                    response.Content = "请求超时";
+                    response.Content = "Request timeout";
                 }
                 else if (httpResponse.StatusCode == HttpStatusCode.GatewayTimeout)
                 {
-                    response.Content = "网关超时";
+                    response.Content = "Gateway timeout";
                 }
             }
             catch (HttpRequestException ex)
             {
-                LogUtil<AgHttpClient>.Error("HTTP请求异常", ex);
-                throw new ApplicationException($"请求失败，URL: {request.Url}", ex);
+                LogUtil<AgHttpClient>.Error("HTTP request error", ex);
+                throw new ApplicationException($"Request failed, URL: {request.Url}", ex);
             }
             catch (Exception ex)
             {
-                LogUtil<AgHttpClient>.Error("未知异常", ex);
+                LogUtil<AgHttpClient>.Error("Unknown error", ex);
                 throw;
             }
             finally

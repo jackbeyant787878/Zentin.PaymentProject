@@ -8,7 +8,7 @@ public interface IAuditable
 
 public abstract class BaseEntity : IAuditable
 {
-    // 审计时间只允许基础设施拦截器经 EF 属性写入，领域代码不可篡改
+    // Audit timestamps may only be written by infrastructure interceptors via EF properties; domain code must not tamper with them
     public DateTime CreatedOnUtc { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedOnUtc { get; private set; } = DateTime.UtcNow;
 }

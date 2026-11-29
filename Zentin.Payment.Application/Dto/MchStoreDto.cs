@@ -4,117 +4,117 @@ using Zentin.Payment.Application.Contracts;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户门店表
+    /// Merchant store
     /// </summary>
     public class MchStoreDto : ExtensibleDto
     {
         /// <summary>
-        /// 门店ID
+        /// Store ID
         /// </summary>
         public long? StoreId { get; set; }
 
         /// <summary>
-        /// 门店名称
+        /// Store name
         /// </summary>
         public string StoreName { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 联系人电话
+        /// Contact phone
         /// </summary>
         public string ContactPhone { get; set; }
 
         /// <summary>
-        /// 门店LOGO
+        /// Store logo
         /// </summary>
         public string StoreLogo { get; set; }
 
         /// <summary>
-        /// 门头照
+        /// Storefront photo
         /// </summary>
         public string StoreOuterImg { get; set; }
 
         /// <summary>
-        /// 门店内景照
+        /// Store interior photo
         /// </summary>
         public string StoreInnerImg { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         public string Remark { get; set; }
 
         /// <summary>
-        /// 省代码
+        /// Province code
         /// </summary>
         public string ProvinceCode { get; set; }
 
         /// <summary>
-        /// 市代码
+        /// City code
         /// </summary>
         public string CityCode { get; set; }
 
         /// <summary>
-        /// 区代码
+        /// District code
         /// </summary>
         public string DistrictCode { get; set; }
 
         /// <summary>
-        /// 详细地址
+        /// Detailed address
         /// </summary>
         public string Address { get; set; }
 
         /// <summary>
-        /// 经度
+        /// Longitude
         /// </summary>
         public string Lng { get; set; }
 
         /// <summary>
-        /// 纬度
+        /// Latitude
         /// </summary>
         public string Lat { get; set; }
 
         /// <summary>
-        /// 是否默认: 0-否, 1-是
+        /// Whether default: 0-no, 1-yes
         /// </summary>
         public byte? DefaultFlag { get; set; }
 
         /// <summary>
-        /// 绑定AppId
+        /// Bound AppId
         /// </summary>
         public string BindAppId { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long? CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

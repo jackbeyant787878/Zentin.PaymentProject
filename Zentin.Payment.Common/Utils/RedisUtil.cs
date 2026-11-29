@@ -5,11 +5,11 @@ namespace Zentin.Payment.Common.Utils
 {
     public class RedisUtil
     {
-        //连接字符串
+        // Connection string
         private readonly string _connectionString;
-        //实例名称
+        // Instance name
         private readonly string _instanceName;
-        //默认数据库
+        // Default database
         private readonly int _defaultDB;
         private readonly ConcurrentDictionary<string, ConnectionMultiplexer> _connections;
         public RedisUtil(string connectionString, string instanceName, int defaultDB = 0)
@@ -21,7 +21,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获取ConnectionMultiplexer
+        /// Get the ConnectionMultiplexer
         /// </summary>
         /// <returns></returns>
         private ConnectionMultiplexer GetConnect()
@@ -35,10 +35,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获取数据库
+        /// Get the database
         /// </summary>
         /// <param name="configName"></param>
-        /// <param name="db">默认为0：优先代码的db配置，其次config中的配置</param>
+        /// <param name="db">defaults to 0: the db configured in code takes priority, then the one in config</param>
         /// <returns></returns>
         public IDatabase GetDatabase()
         {
@@ -57,9 +57,9 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 根据匹配表达式获取RedisKey
+        /// Get RedisKeys by a match pattern
         /// </summary>
-        /// <param name="pattern">匹配表达式</param>
+        /// <param name="pattern">the match pattern</param>
         /// <returns></returns>
         public IEnumerable<RedisKey> GetRedisKeysByPattern(string pattern)
         {
@@ -76,19 +76,19 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 异步分布式锁
+        /// Asynchronous distributed lock
         /// </summary>
-        /// <param name="lockKey">锁名称，不可重复</param>
-        /// <param name="lockFunc">任务</param>
+        /// <param name="lockKey">the lock name; must be unique</param>
+        /// <param name="lockFunc">the task</param>
         /// <returns>bool</returns>
         public async Task<bool> LockTakeAsync(string lockKey, Func<Task> lockFunc)
         {
             var result = false;
 
             var database = GetDatabase();
-            //token用来标识谁拥有该锁并用来释放锁。
+            // The token identifies who owns the lock and is used to release it.
             RedisValue token = Environment.MachineName;
-            //TimeSpan表示该锁的有效时间。10秒后自动释放，避免死锁。
+            // TimeSpan is the lock's validity period. Auto-released after 10 seconds to avoid deadlock.
             if (database.LockTake(lockKey, token, TimeSpan.FromSeconds(10)))
             {
                 try
@@ -98,7 +98,7 @@ namespace Zentin.Payment.Common.Utils
                 }
                 finally
                 {
-                    database.LockRelease(lockKey, token);//释放锁
+                    database.LockRelease(lockKey, token);// release the lock
                     Dispose();
                 }
             }
@@ -107,19 +107,19 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 分布式锁
+        /// Distributed lock
         /// </summary>
-        /// <param name="lockKey">锁名称，不可重复</param>
-        /// <param name="action">委托事件</param>
+        /// <param name="lockKey">the lock name; must be unique</param>
+        /// <param name="action">the delegate</param>
         /// <returns>bool</returns>
         public bool LockTake(string lockKey, Action action)
         {
             var result = false;
 
             var database = GetDatabase();
-            //token用来标识谁拥有该锁并用来释放锁。
+            // The token identifies who owns the lock and is used to release it.
             RedisValue token = Environment.MachineName;
-            //TimeSpan表示该锁的有效时间。10秒后自动释放，避免死锁。
+            // TimeSpan is the lock's validity period. Auto-released after 10 seconds to avoid deadlock.
             if (database.LockTake(lockKey, token, TimeSpan.FromSeconds(10)))
             {
                 try
@@ -129,7 +129,7 @@ namespace Zentin.Payment.Common.Utils
                 }
                 finally
                 {
-                    database.LockRelease(lockKey, token);//释放锁
+                    database.LockRelease(lockKey, token);// release the lock
                     Dispose();
                 }
             }

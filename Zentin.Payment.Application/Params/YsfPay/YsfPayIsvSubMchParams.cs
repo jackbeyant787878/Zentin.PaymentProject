@@ -3,12 +3,12 @@
 namespace Zentin.Payment.Application.YsfPay
 {
     /// <summary>
-    /// 云闪付 配置信息
+    /// UnionPay QuickPass configuration
     /// </summary>
     public class YsfPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 商户编号
+        /// Merchant number
         /// </summary>
         public string MerId { get; set; }
     }

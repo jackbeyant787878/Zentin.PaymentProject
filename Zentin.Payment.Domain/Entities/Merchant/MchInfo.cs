@@ -106,7 +106,7 @@ namespace Zentin.Payment.Domain.Entities.Merchant
             AddDomainEvent(new MchInfoStatusChangedDomainEvent(MchNo, (int)oldState, (int)State, DateTime.UtcNow));
         }
 
-        // 聚合内操作：添加应用
+        // Intra-aggregate operation: add application
         public void AddApp(MchApp app)
         {
             if (State != MchState.Normal)

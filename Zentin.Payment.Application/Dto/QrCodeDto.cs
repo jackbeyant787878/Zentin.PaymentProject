@@ -5,102 +5,102 @@ using Zentin.Payment.Application.Contracts;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 码牌信息表
+    /// QR code plate info
     /// </summary>
     public class QrCodeDto : ExtensibleDto
     {
         /// <summary>
-        /// 码牌ID
+        /// QR code plate ID
         /// </summary>
         public string QrcId { get; set; }
 
         /// <summary>
-        /// 码牌模板ID
+        /// QR code plate template ID
         /// </summary>
         public long? QrConstantshellId { get; set; }
 
         /// <summary>
-        /// 批次号
+        /// Batch ID
         /// </summary>
         public string BatchId { get; set; }
 
         /// <summary>
-        /// 是否固定金额: 0-任意金额, 1-固定金额
+        /// Whether fixed amount: 0-any amount, 1-fixed amount
         /// </summary>
         public byte? FixedFlag { get; set; }
 
         /// <summary>
-        /// 固定金额
+        /// Fixed amount
         /// </summary>
         public int? FixedPayAmount { get; set; }
 
         /// <summary>
-        /// 选择页面类型: default-默认(未指定，取决于二维码是否绑定到微信侧), h5-固定H5页面, lite-固定小程序页面
+        /// Entry page type: default-default (unspecified, depends on whether the QR code is bound on the WeChat side), h5-fixed H5 page, lite-fixed mini program page
         /// </summary>
         public string EntryPage { get; set; }
 
         /// <summary>
-        /// 支付宝支付方式(仅H5呈现时生效)
+        /// Alipay pay way (effective only for H5 presentation)
         /// </summary>
         public string AlipayWayCode { get; set; }
 
         /// <summary>
-        /// 码牌别名
+        /// QR code plate alias
         /// </summary>
         public string QrcAlias { get; set; }
 
         /// <summary>
-        /// 码牌绑定状态: 0-未绑定, 1-已绑定
+        /// QR code plate binding state: 0-unbound, 1-bound
         /// </summary>
         public byte? BindState { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 门店ID
+        /// Store ID
         /// </summary>
         public long? StoreId { get; set; }
 
         /// <summary>
-        /// Url占位符
+        /// URL placeholder
         /// </summary>
         public string UrlPlaceholder { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 所属系统: MGR-运营平台, AGENT-代理商平台, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent platform, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
 
         /// <summary>
-        /// 所属商户ID / 代理商ID / 0(平台)
+        /// Owning merchant ID / agent ID / 0 (platform)
         /// </summary>
         public string BelongInfoId { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

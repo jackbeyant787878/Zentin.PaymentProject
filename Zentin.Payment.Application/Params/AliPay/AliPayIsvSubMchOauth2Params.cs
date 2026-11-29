@@ -5,17 +5,17 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.AliPay
 {
     /// <summary>
-    /// 支付宝 oauth2 配置参数
+    /// Alipay oauth2 configuration params
     /// </summary>
     public class AliPayIsvSubMchOauth2Params : IsvSubMchOauth2Params
     {
         /// <summary>
-        /// 特约商户小程序支付跳转的选择
+        /// Choice of special merchant mini program payment redirect
         /// </summary>
         public byte? IsUseSubmchAccount { get; set; }
 
         /// <summary>
-        /// 小程序参数配置
+        /// Mini program params configuration
         /// </summary>
         public AliLiteParams LiteParams { get; set; }
 

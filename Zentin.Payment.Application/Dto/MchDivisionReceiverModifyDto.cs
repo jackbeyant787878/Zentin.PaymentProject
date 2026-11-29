@@ -1,32 +1,32 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户分账接收者账号绑定关系表
+    /// Merchant division receiver account binding modify DTO
     /// </summary>
     public class MchDivisionReceiverModifyDto
     {
         /// <summary>
-        /// 分账接收者ID
+        /// Division receiver ID
         /// </summary>
         public long? ReceiverId { get; set; }
 
         /// <summary>
-        /// 接收者账号别名
+        /// Receiver account alias
         /// </summary>
         public string ReceiverAlias { get; set; }
 
         /// <summary>
-        /// 组ID（便于商户接口使用）
+        /// Group ID (for merchant API convenience)
         /// </summary>
         public long? ReceiverGroupId { get; set; }
 
         /// <summary>
-        /// 分账比例
+        /// Division ratio
         /// </summary>
         public decimal? DivisionProfit { get; set; }
 
         /// <summary>
-        /// 分账状态（本系统状态，并不调用上游关联关系）: 1-正常分账, 0-暂停分账
+        /// Division state (local system state, does not call upstream binding): 1-normal division, 0-division paused
         /// </summary>
         public byte State { get; set; }
     }

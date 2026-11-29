@@ -3,7 +3,7 @@
 namespace Zentin.Payment.Application.AliPay
 {
     /// <summary>
-    /// 支付宝 特约商户参数定义
+    /// Alipay special merchant (ISV sub-merchant) params definition
     /// </summary>
     public class AliPayIsvSubMchParams : IsvSubMchParams
     {

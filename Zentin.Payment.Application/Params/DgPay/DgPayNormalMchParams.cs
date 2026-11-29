@@ -4,27 +4,27 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.DgPay
 {
     /// <summary>
-    /// 斗拱 普通商户参数定义
+    /// Dougong normal merchant params definition
     /// </summary>
     public class DgPayNormalMchParams : NormalMchParams
     {
         /// <summary>
-        /// 汇付客户Id
+        /// Huifu customer Id
         /// </summary>
         public string HuifuId { get; set; }
 
         /// <summary>
-        /// 分配的产品号
+        /// Assigned product number
         /// </summary>
         public string ProductId { get; set; }
 
         /// <summary>
-        /// 商户私钥
+        /// Merchant private key
         /// </summary>
         public string RsaPrivateKey { get; set; }
 
         /// <summary>
-        /// 斗拱公钥
+        /// Dougong public key
         /// </summary>
         public string RsaPublicKey { get; set; }
 

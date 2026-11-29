@@ -5,7 +5,7 @@ namespace Zentin.Payment.Application.Commands.AgentInfos
     public class RemoveAgentInfoCommand : CommandBase
     {
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 

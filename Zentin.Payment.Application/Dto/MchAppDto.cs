@@ -5,72 +5,72 @@ using Zentin.Payment.Application.Contracts;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户应用表
+    /// Merchant app
     /// </summary>
     public class MchAppDto : ExtensibleDto
     {
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 应用名称
+        /// App name
         /// </summary>
         public string AppName { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 应用状态: 0-停用, 1-正常
+        /// App state: 0-disabled, 1-normal
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 是否默认: 0-否, 1-是
+        /// Whether default: 0-no, 1-yes
         /// </summary>
         public byte DefaultFlag { get; set; }
 
         /// <summary>
-        /// 支持的签名方式 ["MD5", "RSA2"]
+        /// Supported signature types ["MD5", "RSA2"]
         /// </summary>
         public JArray AppSignType { get; set; }
 
         /// <summary>
-        /// 应用私钥
+        /// App private key
         /// </summary>
         public string AppSecret { get; set; }
 
         /// <summary>
-        /// RSA2应用公钥
+        /// RSA2 app public key
         /// </summary>
         public string AppRsa2PublicKey { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         public string Remark { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

@@ -5,12 +5,12 @@ using Zentin.Payment.Application.Params;
 namespace Zentin.Payment.Application.DgPay
 {
     /// <summary>
-    /// 斗拱 特约商户参数定义
+    /// Dougong special merchant (ISV sub-merchant) params definition
     /// </summary>
     public class DgPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 汇付客户Id
+        /// Huifu customer Id
         /// </summary>
         public string HuifuId { get; set; }
     }

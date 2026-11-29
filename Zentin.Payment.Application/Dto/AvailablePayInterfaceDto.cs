@@ -5,57 +5,57 @@ namespace Zentin.Payment.Application.Dto
     public class AvailablePayInterfaceDto
     {
         /// <summary>
-        /// 接口代码 全小写  wxpay alipay 
+        /// Interface code, all lowercase, e.g. wxpay alipay 
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 接口名称
+        /// Interface name
         /// </summary>
         public string IfName { get; set; }
 
         /// <summary>
-        /// 支付参数配置页面类型:1-JSON渲染,2-自定义
+        /// Payment parameter config page type: 1-JSON rendering, 2-custom
         /// </summary>
         public sbyte ConfigPageType { get; set; }
 
         /// <summary>
-        /// 页面展示：卡片-图标
+        /// UI display: card icon
         /// </summary>
         public string Icon { get; set; }
 
         /// <summary>
-        /// 页面展示：卡片-背景色
+        /// UI display: card background color
         /// </summary>
         public string BgColor { get; set; }
 
         /// <summary>
-        /// 接口配置参数,json字符串
+        /// Interface config parameters, JSON string
         /// </summary>
         public string IfParams { get; set; }
 
         /// <summary>
-        /// 支付接口费率
+        /// Pay interface fee rate
         /// </summary>
         public decimal? IfRate { get; set; }
 
         /// <summary>
-        /// 通道ID
+        /// Passage ID
         /// </summary>
         public long? PassageId { get; set; }
 
         /// <summary>
-        /// 通道费率
+        /// Passage fee rate
         /// </summary>
         public decimal? Rate { get; set; }
 
         /// <summary>
-        /// 通道状态: 0-停用, 1-启用
+        /// Passage state: 0-disabled, 1-enabled
         /// </summary>
         public sbyte? State { get; set; }
 
         /// <summary>
-        /// 支付方式费率
+        /// Pay way fee rate
         /// </summary>
         public PayRateConfigItem PayWayFee { get; set; }
     }

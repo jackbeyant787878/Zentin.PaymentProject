@@ -7,7 +7,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
 {
     public static class ApplicationBuilderExtensions
     {
-        // 异常处理须最先注册（最外层），才能兜住内层中间件与端点抛出的异常
+        // Exception handling must be registered first (outermost) so it can catch exceptions thrown by inner middleware and endpoints
         public static IApplicationBuilder UseZentinExceptionHandling(this IApplicationBuilder app)
         {
             ArgumentNullException.ThrowIfNull(app);
@@ -26,7 +26,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
             return app.UseCors(CorsServiceCollectionExtensions.PolicyName);
         }
 
-        // 端点映射类扩展作用于 IEndpointRouteBuilder（WebApplication 实现它）
+        // Endpoint-mapping extensions operate on IEndpointRouteBuilder (implemented by WebApplication)
         public static IEndpointRouteBuilder UseZentinSwagger(this IEndpointRouteBuilder endpoints)
         {
             ArgumentNullException.ThrowIfNull(endpoints);

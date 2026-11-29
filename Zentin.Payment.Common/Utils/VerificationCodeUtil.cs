@@ -6,19 +6,19 @@ namespace Zentin.Payment.Common.Utils
     public class VerificationCodeUtil
     {
         /// <summary>
-        ///  随机生成验证码
+        ///  Generate a random verification code
         /// </summary>
         /// <param name="len"></param>
         /// <returns></returns>
         public static string GenerateValidateCode(int len)
         {
-            // 可选字符集  
+            // Character set to choose from  
             const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
-            // 创建一个新的随机数生成器  
+            // Create a new random number generator  
             Random random = new();
 
-            // 生成验证码  
+            // Generate the code  
             string code = new string(Enumerable.Repeat(chars, len)
                 .Select(s => s[random.Next(s.Length)]).ToArray());
             return code;
@@ -52,10 +52,10 @@ namespace Zentin.Payment.Common.Utils
 
             var random = new Random();
             var fonts = new[] { "verdana.ttf", "micross.ttf", "comic.ttf", "arial.ttf", "simsun.ttc" };
-            // 获取字体文件的完整路径
+            // Get the full path of the font file
             string fontFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "fonts", fonts[random.Next(fonts.Length)]);
 
-            // 加载字体文件
+            // Load the font file
             SKTypeface typeface = SKTypeface.FromFile(fontFilePath);
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
@@ -63,14 +63,14 @@ namespace Zentin.Payment.Common.Utils
                 typeface = SKTypeface.FromFamilyName(fonts[random.Next(fonts.Length)], SKFontStyle.Bold);
             }
 
-            // 创建一个 SKBitmap 对象
+            // Create an SKBitmap object
             var bitmap = new SKBitmap(width, imageHeight);
             using (var canvas = new SKCanvas(bitmap))
             {
-                // 将图片背景填充成白色
+                // Fill the image background with white
                 canvas.Clear(SKColors.White);
 
-                // 绘制验证码噪点
+                // Draw verification code noise
                 for (int i = 0; i < random.Next(60, 80); i++)
                 {
                     int pointX = random.Next(width);
@@ -78,13 +78,13 @@ namespace Zentin.Payment.Common.Utils
                     canvas.DrawLine(pointX, pointY, pointX + 1, pointY, new SKPaint() { Color = SKColors.LightGray });
                 }
 
-                // 绘制随机线条 1 条
+                // Draw 1 random line
                 canvas.DrawLine(
                     new SKPoint(random.Next(width), random.Next(imageHeight)),
                     new SKPoint(random.Next(width), random.Next(imageHeight)),
                     new SKPaint() { Color = colors[random.Next(colors.Length)], StrokeWidth = random.Next(3) });
 
-                // 绘制验证码
+                // Draw the verification code
                 for (int i = 0; i < code.Length; i++)
                 {
                     float x = (width - fontSize * code.Length) / 2 + fontSize * i + random.Next(fontSize / 2);
@@ -95,7 +95,7 @@ namespace Zentin.Payment.Common.Utils
                         new SKPaint() { Color = colors[random.Next(colors.Length)], TextSize = fontSize, Typeface = typeface });
                 }
 
-                // 绘制验证码噪点
+                // Draw verification code noise
                 for (int i = 0; i < random.Next(30, 50); i++)
                 {
                     int pointX = random.Next(width);
@@ -103,7 +103,7 @@ namespace Zentin.Payment.Common.Utils
                     canvas.DrawLine(pointX, pointY, pointX, pointY + 1, new SKPaint() { Color = colors[random.Next(colors.Length)], StrokeWidth = 1 });
                 }
 
-                // 绘制随机线条 1 条
+                // Draw 1 random line
                 canvas.DrawLine(
                     new SKPoint(random.Next(width), random.Next(imageHeight)),
                     new SKPoint(random.Next(width), random.Next(imageHeight)),

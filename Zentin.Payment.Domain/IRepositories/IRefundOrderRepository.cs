@@ -10,5 +10,7 @@ namespace Zentin.Payment.Domain.IRepositories
         Task<bool> IsExistByMchRefundNoAsync(string mchNo, string mchRefundNo, CancellationToken cancellationToken = default);
 
         Task<bool> HasRefundingOrderAsync(string payOrderId, CancellationToken cancellationToken = default);
+
+        Task<long> SumSuccessRefundAmountAsync(string payOrderId, CancellationToken cancellationToken = default);
     }
 }

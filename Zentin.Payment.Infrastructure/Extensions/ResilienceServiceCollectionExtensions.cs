@@ -6,9 +6,9 @@ namespace Zentin.Payment.Infrastructure.Extensions
 {
     public static class ResilienceServiceCollectionExtensions
     {
-        // AddStandardResilienceHandler 是微软官方的 Polly v8 DI 封装，内部由以下 Polly 策略组合：
+        // AddStandardResilienceHandler is Microsoft's official Polly v8 DI wrapper, internally composed of these Polly strategies:
         //   RetryStrategy(CircuitBreakerStrategy(TimeoutStrategy)) + RateLimiter + TotalRequestTimeout
-        // 以下把各策略关键参数显式展开为配置项，参数类型即 Polly 策略选项（Retry/CircuitBreaker/Timeout）
+        // Below, the key parameters of each strategy are explicitly exposed as configuration items; parameter types are the Polly strategy options (Retry/CircuitBreaker/Timeout)
         public static IServiceCollection AddZentinResilience(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddResilienceEnricher();
@@ -31,7 +31,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
                 options.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(samplingDurationSeconds);
                 options.CircuitBreaker.BreakDuration = TimeSpan.FromSeconds(breakDurationSeconds);
 
-                // Polly.Timeout.TimeoutStrategyOptions（整条链路总超时）
+                // Polly.Timeout.TimeoutStrategyOptions (total timeout for the whole pipeline)
                 options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(totalTimeoutSeconds);
             }));
 

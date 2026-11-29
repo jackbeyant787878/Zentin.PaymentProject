@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Params
 {
     /// <summary>
-    /// 抽象类 mch oauth2参数定义
+    /// Abstract class: merchant oauth2 params definition
     /// </summary>
     public abstract class IsvSubMchOauth2Params
     {
@@ -11,7 +11,7 @@
         }
 
         /// <summary>
-        /// 敏感数据脱敏
+        /// Mask sensitive data
         /// </summary>
         /// <returns></returns>
         public abstract string DeSenData();

@@ -5,12 +5,12 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 码牌模板信息表
+    /// QR code plate template query
     /// </summary>
     public class QrCodeShellQueryDto : PagedQuery
     {
         /// <summary>
-        /// 模板别名
+        /// Template alias
         /// </summary>
         public string ShellAlias { get; set; }
     }

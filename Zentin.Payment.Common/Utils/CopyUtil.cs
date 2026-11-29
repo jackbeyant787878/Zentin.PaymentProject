@@ -8,10 +8,10 @@ namespace Zentin.Payment.Common.Utils
     public static class CopyUtil
     {
         /// <summary>
-        /// 深度克隆对象
+        /// Deep-clone an object
         /// </summary>
-        /// <param name="obj">要克隆的对象(该对象需可序列化)</param>
-        /// <returns>克隆所得新对象</returns>
+        /// <param name="obj">the object to clone (must be serializable)</param>
+        /// <returns>the cloned new object</returns>
         public static T DeepClone<T>(T obj) where T : class
         {
             if (obj == null) return default(T);
@@ -26,10 +26,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 深度克隆对象
+        /// Deep-clone an object
         /// </summary>
-        /// <param name="obj">要克隆的对象(该对象需可序列化)</param>
-        /// <returns>克隆所得新对象</returns>
+        /// <param name="obj">the object to clone (must be serializable)</param>
+        /// <returns>the cloned new object</returns>
         public static T DeepCloneByEmit<T>(T obj) where T : class
         {
             try
@@ -38,17 +38,17 @@ namespace Zentin.Payment.Common.Utils
             }
             catch (Exception e)
             {
-                LogUtil<GmUtil>.Error($"深度克隆对象方法报错，错误：{e.Message}", e);
+                LogUtil<GmUtil>.Error($"Deep-clone method failed, error: {e.Message}", e);
                 return default(T);
             }
         }
 
         /// <summary>
-        /// 复制对象,并转化为指定类型
+        /// Copy an object and convert it to the specified type
         /// </summary>
-        /// <typeparam name="TSource">原实体类型</typeparam>
-        /// <typeparam name="TResult">转化后的实体类型</typeparam>
-        /// <param name="source">数据源</param>
+        /// <typeparam name="TSource">the source entity type</typeparam>
+        /// <typeparam name="TResult">the converted entity type</typeparam>
+        /// <param name="source">the data source</param>
         /// <returns></returns>
         public static TResult CopyFrom<TSource, TResult>(TSource source) where TResult : class, new()
         {
@@ -62,12 +62,12 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 从指定类型复制对象
+        /// Copy an object from the specified source type
         /// </summary>
-        /// <typeparam name="TSource">原实体类型</typeparam>
-        /// <typeparam name="TResult">转化后的实体类型</typeparam>
-        /// <param name="source">数据源</param>
-        /// <param name="result">目标实体</param>
+        /// <typeparam name="TSource">the source entity type</typeparam>
+        /// <typeparam name="TResult">the converted entity type</typeparam>
+        /// <param name="source">the data source</param>
+        /// <param name="result">the target entity</param>
         /// <returns></returns>
         public static TResult CopyFrom<TSource, TResult>(TSource source, TResult result) where TResult : class
         {

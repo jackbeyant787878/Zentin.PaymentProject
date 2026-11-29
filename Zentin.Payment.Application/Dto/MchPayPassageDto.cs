@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户支付通道表
+    /// Merchant pay passage
     /// </summary>
     public class MchPayPassageDto
     {
@@ -11,52 +11,52 @@
         public long? Id { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 应用Id
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 支付接口
+        /// Pay interface
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 支付方式
+        /// Pay way
         /// </summary>
         public string WayCode { get; set; }
 
         /// <summary>
-        /// 支付方式费率
+        /// Pay way fee rate
         /// </summary>
         public decimal Rate { get; set; }
 
         /// <summary>
-        /// 支付方式费率描述
+        /// Pay way fee rate description
         /// </summary>
         public string RateDesc { get; set; }
 
         /// <summary>
-        /// 风控数据
+        /// Risk control data
         /// </summary>
         public string RiskConfig { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

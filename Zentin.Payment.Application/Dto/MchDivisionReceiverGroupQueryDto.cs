@@ -3,50 +3,50 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 分账账号组
+    /// Division receiver group query
     /// </summary>
     public class MchDivisionReceiverGroupQueryDto : DatePagedQuery
     {
         /// <summary>
-        /// 组ID
+        /// Group ID
         /// </summary>
         public long? ReceiverGroupId { get; set; }
 
         /// <summary>
-        /// 组名称
+        /// Group name
         /// </summary>
         public string ReceiverGroupName { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 自动分账组（当订单分账模式为自动分账，改组将完成分账逻辑） 0-否 1-是
+        /// Auto division group (when the order division mode is auto division, this group performs the division logic) 0-no 1-yes
         /// </summary>
         public byte? AutoDivisionFlag { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         [BindNever]
         public long CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         [BindNever]
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         [BindNever]
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         [BindNever]
         public DateTime? UpdatedAt { get; set; }

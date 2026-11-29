@@ -1,12 +1,12 @@
 ﻿namespace Zentin.Payment.Application.SxfPay
 {
     /// <summary>
-    /// 随行付 通用配置信息
+    /// Suixingpay common configuration
     /// </summary>
     public class SxfPayConfig
     {
         /// <summary>
-        /// 网关地址
+        /// Gateway URL
         /// </summary>
         public const string PROD_SERVER_URL = "https://openapi.tianquetech.com";
         public const string SANDBOX_SERVER_URL = "https://openapi-test.tianquetech.com";

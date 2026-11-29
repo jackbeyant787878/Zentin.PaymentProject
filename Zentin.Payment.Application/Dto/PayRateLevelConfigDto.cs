@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付费率阶梯配置表
+    /// Pay fee rate tier config
     /// </summary>
     public class PayRateLevelConfigDto
     {
@@ -11,52 +11,52 @@
         public long Id { get; set; }
 
         /// <summary>
-        /// 支付费率配置ID
+        /// Pay fee rate config ID
         /// </summary>
         public long RateConfigId { get; set; }
 
         /// <summary>
-        /// 银行卡类型: DEBIT-借记卡（储蓄卡）, CREDIT-贷记卡（信用卡）
+        /// Bank card type: DEBIT-debit card, CREDIT-credit card
         /// </summary>
         public string BankCardType { get; set; }
 
         /// <summary>
-        /// 最小金额: 计算时大于此值
+        /// Minimum amount: calculation applies when greater than this value
         /// </summary>
         public int MinAmount { get; set; }
 
         /// <summary>
-        /// 最大金额: 计算时小于或等于此值
+        /// Maximum amount: calculation applies when less than or equal to this value
         /// </summary>
         public int MaxAmount { get; set; }
 
         /// <summary>
-        /// 保底费用
+        /// Minimum fee
         /// </summary>
         public int MinFee { get; set; }
 
         /// <summary>
-        /// 封顶费用
+        /// Maximum (capped) fee
         /// </summary>
         public int MaxFee { get; set; }
 
         /// <summary>
-        /// 支付方式费率
+        /// Pay way fee rate
         /// </summary>
         public decimal? FeeRate { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

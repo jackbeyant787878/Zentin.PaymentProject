@@ -4,22 +4,22 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.XxPay
 {
     /// <summary>
-    /// 小新支付 普通商户参数定义
+    /// Xiaoxin Pay normal merchant params definition
     /// </summary>
     public class XxPayNormalMchParams : NormalMchParams
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchId { get; set; }
 
         /// <summary>
-        /// 私钥
+        /// Private key
         /// </summary>
         public string Key { get; set; }
 
         /// <summary>
-        /// 支付网关地址
+        /// Payment gateway URL
         /// </summary>
         public string PayUrl { get; set; }
 

@@ -7,97 +7,97 @@ namespace Zentin.Payment.Application.Commands.MchInfos
     public abstract class MchInfoCommand : CommandBase
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         public string MchName { get; set; }
 
         /// <summary>
-        /// 商户简称
+        /// Merchant short name
         /// </summary>
         public string MchShortName { get; set; }
 
         /// <summary>
-        /// 类型: 1-普通商户, 2-特约商户(服务商模式)
+        /// Type: 1-normal merchant, 2-special merchant (ISV mode)
         /// </summary>
         public byte Type { get; set; }
 
         /// <summary>
-        /// 商户级别: M0商户-简单模式（页面简洁，仅基础收款功能）, M1商户-高级模式（支持api调用，支持配置应用及分账、转账功能）
+        /// Merchant level: M0-simple mode (minimal pages, basic collection only), M1-advanced mode (supports API calls, app configuration, profit sharing and transfer features)
         /// </summary>
         public string MchLevel { get; set; }
 
         /// <summary>
-        /// 退款方式["plat", "api"],平台退款、接口退款，平台退款方式必须包含接口退款。
+        /// Refund modes ["plat", "api"]: platform refund, API refund; the platform refund mode must include API refund.
         /// </summary>
         public JArray RefundMode { get; set; }
 
         /// <summary>
-        /// 支付密码
+        /// Payment password
         /// </summary>
         public string Sipw { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 联系人姓名
+        /// Contact name
         /// </summary>
         public string ContactName { get; set; }
 
         /// <summary>
-        /// 联系人手机号
+        /// Contact mobile number
         /// </summary>
         public string ContactTel { get; set; }
 
         /// <summary>
-        /// 联系人邮箱
+        /// Contact email
         /// </summary>
         public string ContactEmail { get; set; }
 
         /// <summary>
-        /// 商户状态: 0-停用, 1-正常
+        /// Merchant state: 0-disabled, 1-active
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 商户备注
+        /// Merchant remark
         /// </summary>
         public string Remark { get; set; }
 
         /// <summary>
-        /// 初始用户ID（创建商户时，允许商户登录的用户）
+        /// Initial user ID (the user allowed to log in for the merchant when the merchant is created)
         /// </summary>
         public long? InitUserId { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long? CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

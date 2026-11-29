@@ -45,7 +45,7 @@ namespace Zentin.Payment.Infrastructure.Tests
             services.AddLogging();
             services.AddZentinRabbitMQ(BuildConfiguration());
 
-            // RabbitMQPersistentConnection 只实现 IAsyncDisposable，同步 Dispose 容器会抛异常
+            // RabbitMQPersistentConnection only implements IAsyncDisposable; synchronous disposal by the container would throw
             await using var provider = services.BuildServiceProvider();
 
             Assert.IsNotNull(provider.GetRequiredService<IRabbitMQProducer>());

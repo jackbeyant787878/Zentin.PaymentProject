@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application
 {
     /// <summary>
-    /// 抽象类 isv oauth2参数定义
+    /// Abstract class: ISV oauth2 params definition
     /// </summary>
     public abstract class IsvOauth2Params
     {
@@ -11,7 +11,7 @@
         }
 
         /// <summary>
-        /// 敏感数据脱敏
+        /// Mask sensitive data
         /// </summary>
         /// <returns></returns>
         public abstract string DeSenData();

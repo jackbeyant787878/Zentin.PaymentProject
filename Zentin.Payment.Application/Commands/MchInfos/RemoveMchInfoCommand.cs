@@ -6,7 +6,7 @@ namespace Zentin.Payment.Application.Commands.MchInfos
     public class RemoveMchInfoCommand : CommandBase
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 

@@ -1,12 +1,12 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 系统用户表
+    /// System user list item
     /// </summary>
     public class SysUserListDto : SysUserDto
     {
         /// <summary>
-        /// 团队名称
+        /// Team name
         /// </summary>
         public string TeamName { get; set; }
     }

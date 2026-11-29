@@ -1,17 +1,17 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付方式表
+    /// Pay way with passage info
     /// </summary>
     public class MchPayPassagePayWayDto : PayWayDto
     {
         /// <summary>
-        /// 状态 0-停用 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte PassageState { get; set; }
 
         /// <summary>
-        /// 状态 0-未配置 1-已配置
+        /// State: 0-not configured, 1-configured
         /// </summary>
         public byte IsConfig { get; set; }
     }

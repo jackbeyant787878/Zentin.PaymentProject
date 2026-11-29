@@ -113,265 +113,265 @@ namespace Zentin.Payment.Common.Enumerator
     }
 
     /// <summary>
-    /// 商户类型
+    /// Merchant type
     /// </summary>
     public enum MchInfoType
     {
         /// <summary>
-        /// 商户类型： 1-普通商户
+        /// Merchant type: 1-normal merchant
         /// </summary>
-        [Description("普通商户")]
+        [Description("Normal merchant")]
         TYPE_NORMAL = 1,
         /// <summary>
-        /// 商户类型： 2-特约商户
+        /// Merchant type: 2-ISV sub-merchant
         /// </summary>
-        [Description("特约商户")]
+        [Description("ISV sub-merchant")]
         TYPE_ISVSUB = 2,
     }
 
     /// <summary>
-    /// 支付类型: WECHAT-微信, ALIPAY-支付宝, YSFPAY-云闪付, UNIONPAY-银联, DCEPPAY-数字人民币, OTHER-其他
+    /// Payment type: WECHAT-WeChat, ALIPAY-Alipay, YSFPAY-QuickPass, UNIONPAY-UnionPay, DCEPPAY-e-CNY, OTHER-Other
     /// </summary>
     public enum PayWayType
     {
         /// <summary>
-        /// 支付类型： WECHAT-微信
+        /// Payment type: WECHAT-WeChat
         /// </summary>
-        [Description("微信")]
+        [Description("WeChat")]
         WECHAT,
         /// <summary>
-        /// 支付类型： ALIPAY-支付宝
+        /// Payment type: ALIPAY-Alipay
         /// </summary>
-        [Description("支付宝")]
+        [Description("Alipay")]
         ALIPAY,
         /// <summary>
-        /// 支付类型： YSFPAY-支付宝
+        /// Payment type: YSFPAY-Alipay
         /// </summary>
-        [Description("云闪付")]
+        [Description("QuickPass")]
         YSFPAY,
         /// <summary>
-        /// 支付类型： UNIONPAY-银联
+        /// Payment type: UNIONPAY-UnionPay
         /// </summary>
-        [Description("银联")]
+        [Description("UnionPay")]
         UNIONPAY,
         /// <summary>
-        /// 支付类型： DCEPPAY-数字人民币
+        /// Payment type: DCEPPAY-e-CNY
         /// </summary>
-        [Description("数字人民币")]
+        [Description("e-CNY")]
         DCEPPAY,
         /// <summary>
-        /// 支付类型：OTHER-其他
+        /// Payment type: OTHER-Other
         /// </summary>
-        [Description("其他")]
+        [Description("Other")]
         OTHER,
     }
 
     /// <summary>
-    /// 订单类型:1-支付,2-退款, 3-转账
+    /// Order types: 1-payment, 2-refund, 3-transfer
     /// </summary>
     public enum MchNotifyRecordType
     {
         /// <summary>
-        /// 支付
+        /// Payment
         /// </summary>
-        [Description("支付")]
+        [Description("Payment")]
         TYPE_PAY_ORDER = 1,
         /// <summary>
-        /// 退款
+        /// Refund
         /// </summary>
-        [Description("退款")]
+        [Description("Refund")]
         TYPE_REFUND_ORDER = 2,
         /// <summary>
-        /// 转账
+        /// Transfer
         /// </summary>
-        [Description("转账")]
+        [Description("Transfer")]
         TYPE_TRANSFER_ORDER = 3,
     }
 
     /// <summary>
-    /// 通知状态,1-通知中,2-通知成功,3-通知失败
+    /// Notification state: 1-notifying, 2-notification succeeded, 3-notification failed
     /// </summary>
     public enum MchNotifyRecordState
     {
         /// <summary>
-        /// 通知中
+        /// Notifying
         /// </summary>
-        [Description("通知中")]
+        [Description("Notifying")]
         STATE_ING = 1,
         /// <summary>
-        /// 通知成功
+        /// Notification succeeded
         /// </summary>
-        [Description("通知成功")]
+        [Description("Notification succeeded")]
         STATE_SUCCESS = 2,
         /// <summary>
-        /// 通知失败
+        /// Notification failed
         /// </summary>
-        [Description("通知失败")]
+        [Description("Notification failed")]
         STATE_FAIL = 3,
     }
 
     /// <summary>
-    /// 支付状态: 0-订单生成, 1-支付中, 2-支付成功, 3-支付失败, 4-已撤销, 5-已退款, 6-订单关闭
+    /// Payment state: 0-order created, 1-paying, 2-payment succeeded, 3-payment failed, 4-canceled, 5-refunded, 6-order closed
     /// </summary>
     public enum PayOrderState
     {
         /// <summary>
-        /// 订单生成
+        /// Order created
         /// </summary>
-        [Description("订单生成")]
+        [Description("Order created")]
         STATE_INIT = 0,
         /// <summary>
-        /// 支付中
+        /// Paying
         /// </summary>
-        [Description("支付中")]
+        [Description("Paying")]
         STATE_ING = 1,
         /// <summary>
-        /// 支付成功
+        /// Payment succeeded
         /// </summary>
-        [Description("支付成功")]
+        [Description("Payment succeeded")]
         STATE_SUCCESS = 2,
         /// <summary>
-        /// 支付失败
+        /// Payment failed
         /// </summary>
-        [Description("支付失败")]
+        [Description("Payment failed")]
         STATE_FAIL = 3,
         /// <summary>
-        /// 已撤销
+        /// Canceled
         /// </summary>
-        [Description("已撤销")]
+        [Description("Canceled")]
         STATE_CANCEL = 4,
         /// <summary>
-        /// 已退款
+        /// Refunded
         /// </summary>
-        [Description("已退款")]
+        [Description("Refunded")]
         STATE_REFUND = 5,
         /// <summary>
-        /// 订单关闭
+        /// Order closed
         /// </summary>
-        [Description("订单关闭")]
+        [Description("Order closed")]
         STATE_CLOSED = 6,
     }
 
     public enum PayOrderRefund
     {
         /// <summary>
-        /// 未发生实际退款
+        /// No actual refund has occurred
         /// </summary>
-        [Description("未退款")]
+        [Description("Not refunded")]
         REFUND_STATE_NONE = 0,
         /// <summary>
-        /// 部分退款
+        /// Partially refunded
         /// </summary>
-        [Description("部分退款")]
+        [Description("Partially refunded")]
         REFUND_STATE_SUB = 1,
         /// <summary>
-        /// 全额退款
+        /// Fully refunded
         /// </summary>
-        [Description("全额退款")]
+        [Description("Fully refunded")]
         REFUND_STATE_ALL = 2,
     }
 
     public enum PayOrderDivisionMode
     {
         /// <summary>
-        /// 该笔订单不允许分账
+        /// This order does not allow profit sharing
         /// </summary>
-        [Description("禁止分账")]
+        [Description("Profit sharing forbidden")]
         DIVISION_MODE_FORBID = 0,
         /// <summary>
-        /// 支付成功按配置自动完成分账
+        /// Automatically complete profit sharing per configuration after payment succeeds
         /// </summary>
-        [Description("自动分账")]
+        [Description("Automatic profit sharing")]
         DIVISION_MODE_AUTO = 1,
         /// <summary>
-        /// 商户手动分账(解冻商户金额)
+        /// Merchant manual profit sharing (unfreeze merchant amount)
         /// </summary>
-        [Description("手动分账")]
+        [Description("Manual profit sharing")]
         DIVISION_MODE_MANUAL = 2,
     }
 
     public enum PayOrderDivisionState
     {
         /// <summary>
-        /// 未发生分账
+        /// No profit sharing has occurred
         /// </summary>
-        [Description("未分账")]
+        [Description("Not shared")]
         DIVISION_STATE_UNHAPPEN = 0,
         /// <summary>
-        /// 等待分账任务处理
+        /// Waiting for profit sharing task processing
         /// </summary>
-        [Description("等待分账")]
+        [Description("Waiting for profit sharing")]
         DIVISION_STATE_WAIT_TASK = 1,
         /// <summary>
-        /// 分账处理中
+        /// Profit sharing in progress
         /// </summary>
-        [Description("分账中")]
+        [Description("Sharing in progress")]
         DIVISION_STATE_ING = 2,
         /// <summary>
-        /// 分账任务已结束(不体现状态)
+        /// Profit sharing task finished (state not reflected)
         /// </summary>
-        [Description("已分账")]
+        [Description("Shared")]
         DIVISION_STATE_FINISH = 3,
     }
 
     public enum PayOrderDivisionRecordState
     {
         /// <summary>
-        /// 待分账
+        /// Pending profit sharing
         /// </summary>
-        [Description("待分账")]
+        [Description("Pending profit sharing")]
         STATE_WAIT = 0,
         /// <summary>
-        /// 分账成功（明确成功）
+        /// Profit sharing succeeded (explicit success)
         /// </summary>
-        [Description("分账成功")]
+        [Description("Profit sharing succeeded")]
         STATE_SUCCESS = 1,
         /// <summary>
-        /// 分账失败（明确失败）
+        /// Profit sharing failed (explicit failure)
         /// </summary>
-        [Description("分账失败")]
+        [Description("Profit sharing failed")]
         STATE_FAIL = 2,
         /// <summary>
-        /// 分账已受理（上游受理）
+        /// Profit sharing accepted (accepted by upstream)
         /// </summary>
-        [Description("分账已受理")]
+        [Description("Profit sharing accepted")]
         STATE_ACCEPT = 3,
     }
 
     /// <summary>
-    /// 退款状态:0-订单生成,1-退款中,2-退款成功,3-退款失败
+    /// Refund state: 0-order created, 1-refunding, 2-refund succeeded, 3-refund failed
     /// </summary>
     public enum RefundOrderState
     {
         /// <summary>
-        /// 订单生成
+        /// Order created
         /// </summary>
-        [Description("订单生成")]
+        [Description("Order created")]
         STATE_INIT = 0,
         /// <summary>
-        /// 退款中
+        /// Refunding
         /// </summary>
-        [Description("退款中")]
+        [Description("Refunding")]
         STATE_ING = 1,
         /// <summary>
-        /// 退款成功
+        /// Refund succeeded
         /// </summary>
-        [Description("退款成功")]
+        [Description("Refund succeeded")]
         STATE_SUCCESS = 2,
         /// <summary>
-        /// 退款失败
+        /// Refund failed
         /// </summary>
-        [Description("退款失败")]
+        [Description("Refund failed")]
         STATE_FAIL = 3,
         /// <summary>
-        /// 退款任务关闭
+        /// Refund task closed
         /// </summary>
-        [Description("退款关闭")]
+        [Description("Refund closed")]
         STATE_CLOSED = 4,
     }
 
     /// <summary>
-    /// 入账方式
+    /// Entry method
     /// </summary>
     public enum TransferOrderEntry
     {
@@ -381,112 +381,112 @@ namespace Zentin.Payment.Common.Enumerator
     }
 
     /// <summary>
-    /// 支付状态: 0-订单生成, 1-转账中, 2-转账成功, 3-转账失败, 4-订单关闭
+    /// Transfer state: 0-order created, 1-transferring, 2-transfer succeeded, 3-transfer failed, 4-order closed
     /// </summary>
     public enum TransferOrderState
     {
         /// <summary>
-        /// 订单生成
+        /// Order created
         /// </summary>
-        [Description("订单生成")]
+        [Description("Order created")]
         STATE_INIT = 0,
         /// <summary>
-        /// 转账中
+        /// Transferring
         /// </summary>
-        [Description("转账中")]
+        [Description("Transferring")]
         STATE_ING = 1,
         /// <summary>
-        /// 转账成功
+        /// Transfer succeeded
         /// </summary>
-        [Description("转账成功")]
+        [Description("Transfer succeeded")]
         STATE_SUCCESS = 2,
         /// <summary>
-        /// 转账失败
+        /// Transfer failed
         /// </summary>
-        [Description("转账失败")]
+        [Description("Transfer failed")]
         STATE_FAIL = 3,
         /// <summary>
-        /// 转账关闭
+        /// Transfer closed
         /// </summary>
-        [Description("转账关闭")]
+        [Description("Transfer closed")]
         STATE_CLOSED = 4,
     }
 
     /// <summary>
-    /// 业务类型: 1-订单佣金计算, 2-退款轧差, 3-佣金提现, 4-人工调账
+    /// Business types: 1-order commission calculation, 2-refund offset, 3-commission withdrawal, 4-manual account adjustment
     /// </summary>
     public enum AccountBillBizType
     {
         /// <summary>
-        /// 订单佣金计算
+        /// Order commission calculation
         /// </summary>
-        [Description("订单佣金计算")]
+        [Description("Order commission calculation")]
         ORDER_PROFIT_CALCULATE = 1,
         /// <summary>
-        /// 退款轧差
+        /// Refund offset
         /// </summary>
-        [Description("退款轧差")]
+        [Description("Refund offset")]
         REFUND_OFFSET = 2,
         /// <summary>
-        /// 佣金提现
+        /// Commission withdrawal
         /// </summary>
-        [Description("佣金提现")]
+        [Description("Commission withdrawal")]
         PROFIT_CASHOUT = 3,
         /// <summary>
-        /// 人工调账
+        /// Manual account adjustment
         /// </summary>
-        [Description("人工调账")]
+        [Description("Manual account adjustment")]
         MANUAL_ACCOUNT_ADJUSTMENT = 4,
     }
 
     /// <summary>
-    /// 账户类型: 1-钱包账户, 2-在途账户
+    /// Account types: 1-wallet account, 2-in-transit account
     /// </summary>
     public enum AccountBillAccountType
     {
         /// <summary>
-        /// 钱包账户
+        /// Wallet account
         /// </summary>
-        [Description("钱包账户")]
+        [Description("Wallet account")]
         WALLET_ACCOUNT = 1,
         /// <summary>
-        /// 在途账户
+        /// In-transit account
         /// </summary>
-        [Description("在途账户")]
+        [Description("In-transit account")]
         IN_TRANSIT_ACCOUNT = 2,
     }
 
     /// <summary>
-    /// 关联订单类型: 1-支付订单, 2-退款订单, 3-提现申请订单
+    /// Related order types: 1-pay order, 2-refund order, 3-withdrawal request order
     /// </summary>
     public enum AccountBillRelaBizOrderType
     {
         /// <summary>
-        /// 支付订单
+        /// Pay order
         /// </summary>
-        [Description("支付订单")]
+        [Description("Pay order")]
         PAY_ORDER = 1,
         /// <summary>
-        /// 退款订单
+        /// Refund order
         /// </summary>
-        [Description("退款订单")]
+        [Description("Refund order")]
         REFUND_ORDER = 2,
         /// <summary>
-        /// 提现申请订单
+        /// Withdrawal request order
         /// </summary>
-        [Description("提现申请订单")]
+        [Description("Withdrawal request order")]
         CASHOUT_ORDER = 3,
     }
 
     /// <summary>
-    /// 文章类型
+    /// Article type
     /// </summary>
     public enum ArticleType
     {
         /// <summary>
-        /// 文章类型： 1-公告
+        /// Article type: 1-announcement
         /// </summary>
-        [Description("公告")]
+        [Description("Announcement")]
         NOTICE = 1,
     }
 }

@@ -35,21 +35,21 @@ namespace Zentin.Payment.Common.Utils
                 [".xlsx"] = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 [".ppt"] = "application/vnd.ms-powerpoint",
                 [".pptx"] = "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-                // 可以继续添加更多类型...
+                // More types can be added here...
             };
 
         private const string DefaultMimeType = "application/octet-stream";
 
         /// <summary>
-        /// 获取文件的 MIME 类型
+        /// Get the MIME type of a file
         /// </summary>
-        /// <param name="filePath">文件路径</param>
-        /// <returns>MIME 类型</returns>
+        /// <param name="filePath">the file path</param>
+        /// <returns>the MIME type</returns>
         public static string GetMimeType(string filePath)
         {
             if (string.IsNullOrEmpty(filePath))
             {
-                throw new ArgumentException("文件路径不能为空", nameof(filePath));
+                throw new ArgumentException("File path cannot be empty", nameof(filePath));
             }
 
             string extension = Path.GetExtension(filePath);
@@ -64,34 +64,34 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 添加或更新 MIME 类型
+        /// Add or update a MIME type
         /// </summary>
-        /// <param name="extension">文件扩展名（例如：".mp4"）</param>
-        /// <param name="mimeType">MIME 类型（例如："video/mp4"）</param>
+        /// <param name="extension">the file extension (e.g. ".mp4")</param>
+        /// <param name="mimeType">the MIME type (e.g. "video/mp4")</param>
         public static void AddOrUpdateMimeType(string extension, string mimeType)
         {
             if (string.IsNullOrEmpty(extension))
             {
-                throw new ArgumentException("文件扩展名不能为空", nameof(extension));
+                throw new ArgumentException("File extension cannot be empty", nameof(extension));
             }
 
             if (string.IsNullOrEmpty(mimeType))
             {
-                throw new ArgumentException("MIME 类型不能为空", nameof(mimeType));
+                throw new ArgumentException("MIME type cannot be empty", nameof(mimeType));
             }
 
             MimeTypes.AddOrUpdate(extension, mimeType, (_, _) => mimeType);
         }
 
         /// <summary>
-        /// 移除 MIME 类型
+        /// Remove a MIME type
         /// </summary>
-        /// <param name="extension">文件扩展名</param>
+        /// <param name="extension">the file extension</param>
         public static bool RemoveMimeType(string extension)
         {
             if (string.IsNullOrEmpty(extension))
             {
-                throw new ArgumentException("文件扩展名不能为空", nameof(extension));
+                throw new ArgumentException("File extension cannot be empty", nameof(extension));
             }
 
             return MimeTypes.TryRemove(extension, out _);

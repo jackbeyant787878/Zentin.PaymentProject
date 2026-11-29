@@ -5,7 +5,7 @@ namespace Zentin.Payment.Common.Utils
     public class RenameUtil
     {
         /// <summary>
-        /// 将大驼峰命名转为小驼峰命名
+        /// Convert UpperCamelCase to lowerCamelCase
         /// </summary>
         public static string UpperCamelCaseToLowerCamelCase(string str)
         {
@@ -23,7 +23,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 将蛇形命名转为大驼峰命名
+        /// Convert snake_case to UpperCamelCase
         /// </summary>
         /// <param name="str"></param>
         /// <returns></returns>
@@ -41,7 +41,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 将大驼峰命名转为蛇形命名
+        /// Convert UpperCamelCase to snake_case
         /// </summary>
         public static string UpperCamelCaseToSnakeCase(string str)
         {

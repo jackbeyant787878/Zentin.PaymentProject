@@ -5,60 +5,60 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 系统操作日志表
+    /// System operation log query
     /// </summary>
     public class SysLogQueryDto : DatePagedQuery
     {
         /// <summary>
-        /// 系统用户ID
+        /// System user ID
         /// </summary>
         public long? UserId { get; set; }
 
         /// <summary>
-        /// 用户姓名
+        /// User name
         /// </summary>
         public string UserName { get; set; }
 
         /// <summary>
-        /// 用户IP
+        /// User IP
         /// </summary>
         public string UserIp { get; set; }
 
         /// <summary>
-        /// 所属系统： MGR-运营平台, AGENT-代理商中心, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent center, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
 
         /// <summary>
-        /// 方法名
+        /// Method name
         /// </summary>
         [BindNever]
         public string MethodName { get; set; }
 
         /// <summary>
-        /// 日志类型
+        /// Log type
         /// </summary>
         public byte? LogType { get; set; }
 
         /// <summary>
-        /// 方法描述
+        /// Method description
         /// </summary>
         public string MethodRemark { get; set; }
 
         /// <summary>
-        /// 请求地址
+        /// Request URL
         /// </summary>
         [BindNever]
         public string ReqUrl { get; set; }
 
         /// <summary>
-        /// 操作请求参数
+        /// Operation request parameters
         /// </summary>
         [BindNever]
         public string OptReqParam { get; set; }
 
         /// <summary>
-        /// 操作响应结果
+        /// Operation response result
         /// </summary>
         [BindNever]
         public string OptResInfo { get; set; }

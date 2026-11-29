@@ -5,17 +5,17 @@ namespace Zentin.Payment.Common.Utils
     public sealed class Base64Util
     {
         /// <summary>
-        /// Base64加密，采用utf8编码方式加密
+        /// Base64 encode using UTF-8
         /// </summary>
-        /// <param name="source">待加密的明文</param>
-        /// <returns>加密后的字符串</returns>
+        /// <param name="source">the plaintext to encode</param>
+        /// <returns>the encoded string</returns>
         public static string EncodeBase64(string source) => EncodeBase64(Encoding.UTF8, source);
 
         /// <summary>
-        /// Base64加密
+        /// Base64 encode
         /// </summary>
-        /// <param name="codeName">加密采用的编码方式</param>
-        /// <param name="source">待加密的明文</param>
+        /// <param name="codeName">the encoding used for encoding</param>
+        /// <param name="source">the plaintext to encode</param>
         /// <returns></returns>
         public static string EncodeBase64(Encoding encode, string source)
         {
@@ -33,18 +33,18 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// Base64解密，采用utf8编码方式解密
+        /// Base64 decode using UTF-8
         /// </summary>
-        /// <param name="result">待解密的密文</param>
-        /// <returns>解密后的字符串</returns>
+        /// <param name="result">the ciphertext to decode</param>
+        /// <returns>the decoded string</returns>
         public static string DecodeBase64(string result) => DecodeBase64(Encoding.UTF8, result);
 
         /// <summary>
-        /// Base64解密
+        /// Base64 decode
         /// </summary>
-        /// <param name="codeName">解密采用的编码方式，注意和加密时采用的方式一致</param>
-        /// <param name="result">待解密的密文</param>
-        /// <returns>解密后的字符串</returns>
+        /// <param name="codeName">the encoding used for decoding; must match the encoding used for encoding</param>
+        /// <param name="result">the ciphertext to decode</param>
+        /// <returns>the decoded string</returns>
         public static string DecodeBase64(Encoding encode, string result)
         {
             string decode;

@@ -3,17 +3,17 @@
 namespace Zentin.Payment.Application.WxPay
 {
     /// <summary>
-    /// 微信官方支付 配置参数
+    /// WeChat official payment configuration params
     /// </summary>
     public class WxPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 子商户ID
+        /// Sub-merchant ID
         /// </summary>
         public string SubMchId { get; set; }
 
         /// <summary>
-        /// 子账户AppId
+        /// Sub-account AppId
         /// </summary>
         public string SubMchAppId { get; set; }
     }

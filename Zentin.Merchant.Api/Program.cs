@@ -11,7 +11,7 @@ builder.Services.AddZentinSwagger("Zentin.Merchant.Api");
 
 var app = builder.Build();
 
-// 异常处理最外层兜底，请求日志记录方法/路径/状态码/耗时
+// Exception handling as the outermost safety net; request logging records method/path/status code/elapsed time
 app.UseZentinExceptionHandling();
 app.UseZentinRequestLogging();
 app.UseZentinCors();

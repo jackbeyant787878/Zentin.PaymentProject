@@ -3,119 +3,119 @@
     public class SysEntitlementDto
     {
         /// <summary>
-        /// 权限ID[ENT_功能模块_子模块_操作], eg: ENT_ROLE_LIST_ADD
+        /// Entitlement ID [ENT_module_submodule_action], eg: ENT_ROLE_LIST_ADD
         /// </summary>
         public string EntId { get; set; }
 
         /// <summary>
-        /// 权限名称
+        /// Entitlement name
         /// </summary>
         public string EntName { get; set; }
 
         /// <summary>
-        /// 菜单图标
+        /// Menu icon
         /// </summary>
         public string MenuIcon { get; set; }
 
         /// <summary>
-        /// 菜单uri/路由地址
+        /// Menu URI / route path
         /// </summary>
         public string MenuUri { get; set; }
 
         /// <summary>
-        /// 组件Name（前后端分离使用）
+        /// Component name (for front-end/back-end separation)
         /// </summary>
         public string ComponentName { get; set; }
 
         /// <summary>
-        /// 权限类型 ML-左侧显示菜单, MO-其他菜单, PB-页面/按钮
+        /// Entitlement type: ML-left-side menu, MO-other menu, PB-page/button
         /// </summary>
         public string EntType { get; set; }
 
         /// <summary>
-        /// 快速开始菜单 0-否, 1-是
+        /// Quick start menu: 0-no, 1-yes
         /// </summary>
         public byte? QuickJump { get; set; }
 
         /// <summary>
-        /// 权限匹配规则
+        /// Entitlement match rule
         /// </summary>
         public EntMatchRule MatchRule { get; set; }
 
         /// <summary>
-        /// 状态 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 父ID
+        /// Parent ID
         /// </summary>
         public string Pid { get; set; }
 
         /// <summary>
-        /// 排序字段, 规则：正序
+        /// Sort field, rule: ascending
         /// </summary>
         public int? EntSort { get; set; }
 
         /// <summary>
-        /// 所属系统： MGR-运营平台, AGENT-代理商中心, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent center, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
 
         /// <summary>
-        /// 匹配规则
+        /// Match rule
         /// </summary>
         public class EntMatchRule
         {
 
             /// <summary>
-            /// 拓展员
+            /// Extender user
             /// </summary>
             public bool? EpUserEnt { get; set; }
 
             /// <summary>
-            /// 用户权限规则
+            /// User entitlement rules
             /// ["USER_TYPE_11_INIT","USER_TYPE_12_INIT"]
-            /// USER_TYPE_11_INIT-店长默认权限
-            /// STORE-门店管理权限
-            /// USER_TYPE_12_INIT-店员默认权限
-            /// QUICK_PAY-快捷收银权限
-            /// REFUND-退款权限
-            /// DEVICE-设备管理权限
-            /// STATS-统计报表权限
+            /// USER_TYPE_11_INIT-store manager default entitlements
+            /// STORE-store management entitlement
+            /// USER_TYPE_12_INIT-store clerk default entitlements
+            /// QUICK_PAY-quick cashier entitlement
+            /// REFUND-refund entitlement
+            /// DEVICE-device management entitlement
+            /// STATS-statistics report entitlement
             /// </summary>
             public List<string> UserEntRules { get; set; }
 
             /// <summary>
-            /// 便捷收银台配置
+            /// Quick cashier config
             /// </summary>
             public bool? MchSelfCashierEnt { get; set; }
 
             /// <summary>
-            /// 商户会员
+            /// Merchant member
             /// </summary>
             public bool? MchMemberEnt { get; set; }
 
             /// <summary>
-            /// 商户类型: 1-普通商户, 2-特约商户(服务商模式)
+            /// Merchant type: 1-normal merchant, 2-special merchant (ISV mode)
             /// </summary>
             public byte? MchType { get; set; }
 
             /// <summary>
-            /// 商户级别
+            /// Merchant level
             /// ["M1"]
-            /// M0商户-简单模式（页面简洁，仅基础收款功能）
-            /// M1商户-高级模式（支持api调用，支持配置应用及分账、转账功能）
+            /// M0-simple mode (simplified UI, basic collection only)
+            /// M1-advanced mode (supports API calls, app config, division and transfer features)
             /// </summary>
             public List<string> MchLevelArray { get; set; }
         }

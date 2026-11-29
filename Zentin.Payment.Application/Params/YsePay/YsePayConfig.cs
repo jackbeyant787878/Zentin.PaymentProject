@@ -1,12 +1,12 @@
 ﻿namespace Zentin.Payment.Application.YsePay
 {
     /// <summary>
-    /// 银盛 通用配置信息
+    /// Ysepay common configuration
     /// </summary>
     public class YsePayConfig
     {
         /// <summary>
-        /// 网关地址
+        /// Gateway URL
         /// </summary>
         public const string QRCODE_GATEWAY = "https://openapi.ysepay.com/gateway.do";
         public const string OPENAPI_GATEWAY = "https://qrcode.ysepay.com/gateway.do";

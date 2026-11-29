@@ -1,22 +1,22 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付费率配置表
+    /// Pay fee rate config with info
     /// </summary>
     public class PayRateConfigInfoDto : PayRateConfigDto
     {
         /// <summary>
-        /// 名称
+        /// Name
         /// </summary>
         public string InfoName { get; set; }
 
         /// <summary>
-        /// 代理商等级: 1-一级, 2-二级, 3-三级 ...
+        /// Agent level: 1-first level, 2-second level, 3-third level ...
         /// </summary>
         public byte? AgentLevel { get; set; }
 
         /// <summary>
-        /// 支付方式费率描述
+        /// Pay way fee rate description
         /// </summary>
         public string FeeRateDesc { get; set; }
     }

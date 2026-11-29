@@ -1,6 +1,6 @@
 namespace Zentin.Payment.Domain.ValueObjects
 {
-    /// <summary>值对象基类：按分量判等，无标识。</summary>
+    /// <summary>Value object base class: equality by components, no identity.</summary>
     public abstract class ValueObject<T> where T : ValueObject<T>
     {
         public override bool Equals(object? obj)

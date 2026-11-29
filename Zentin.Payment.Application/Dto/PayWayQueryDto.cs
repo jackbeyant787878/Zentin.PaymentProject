@@ -5,22 +5,22 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付方式表
+    /// Pay way query
     /// </summary>
     public class PayWayQueryDto : PagedQuery
     {
         /// <summary>
-        /// 支付方式代码  例如： wxpay_jsapi
+        /// Pay way code, e.g. wxpay_jsapi
         /// </summary>
         public string WayCode { get; set; }
 
         /// <summary>
-        /// 支付方式名称
+        /// Pay way name
         /// </summary>
         public string WayName { get; set; }
 
         /// <summary>
-        /// 支付类型: WECHAT-微信, ALIPAY-支付宝, YSFPAY-云闪付, UNIONPAY-银联, DCEPPAY-数字人民币, OTHER-其他
+        /// Pay type: WECHAT-WeChat, ALIPAY-Alipay, YSFPAY-UnionPay QuickPass, UNIONPAY-UnionPay, DCEPPAY-digital RMB, OTHER-other
         /// </summary>
         public string WayType { get; set; }
     }

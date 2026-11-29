@@ -4,47 +4,47 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.WxPay
 {
     /// <summary>
-    /// 微信 isv oauth2参数定义
+    /// WeChat ISV oauth2 params definition
     /// </summary>
     public class WxPayIsvOauth2Params : IsvOauth2Params
     {
         /// <summary>
-        /// 服务商的公众号AppId
+        /// ISV's official account AppId
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 服务商的公众号AppSecret
+        /// ISV's official account AppSecret
         /// </summary>
         public string AppSecret { get; set; }
 
         /// <summary>
-        /// Oauth2地址（置空将使用官方）
+        /// Oauth2 URL (leave empty to use the official one)
         /// </summary>
         public string Oauth2Url { get; set; }
 
         /// <summary>
-        /// 服务商的小程序AppID
+        /// ISV's mini program AppID
         /// </summary>
         public string LiteAppId { get; set; }
 
         /// <summary>
-        /// 服务商的小程序AppSecret
+        /// ISV's mini program AppSecret
         /// </summary>
         public string LiteAppSecret { get; set; }
 
         /// <summary>
-        /// 服务商的小程序原始ID
+        /// ISV's mini program original ID
         /// </summary>
         public string LiteGhid { get; set; }
 
         /// <summary>
-        /// 服务商的小程序版本
+        /// ISV's mini program version
         /// </summary>
         public string LiteEnv { get; set; }
 
         /// <summary>
-        /// 服务商的小程序路径
+        /// ISV's mini program path
         /// </summary>
         public string LitePagePath { get; set; }
 

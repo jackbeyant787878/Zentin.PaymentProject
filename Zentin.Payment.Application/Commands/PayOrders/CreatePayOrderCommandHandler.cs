@@ -11,13 +11,13 @@ namespace Zentin.Payment.Application.Commands.PayOrders
     {
         public async Task<CreatePayOrderResult> Handle(CreatePayOrderCommand request, CancellationToken cancellationToken)
         {
-            // 供体 AbstractPayOrderController.cs:133 商户单号防重；DB 唯一索引 UniMchNoMchOrderNo 兜底并发窗口
+            // Donor AbstractPayOrderController.cs:133: merchant order number dedup; DB unique index UniMchNoMchOrderNo covers the concurrency window
             if (await payOrderRepository.IsExistByMchOrderNoAsync(request.MchNo, request.MchOrderNo, cancellationToken))
-                throw new InvalidOperationException($"商户订单号已存在: {request.MchOrderNo}");
+                throw new InvalidOperationException($"Merchant order number already exists: {request.MchOrderNo}");
 
-            // 供体 AmountUtil.cs:20：金额×费率四舍五入到分
+            // Donor AmountUtil.cs:20: amount x fee rate, rounded to cents (away from zero)
             var feeAmount = (long)decimal.Round(request.Amount * request.MchFeeRate, 0, MidpointRounding.AwayFromZero);
-            // 供体 SeqUtil.cs:25-33：订单号 = "P" + 雪花 ID
+            // Donor SeqUtil.cs:25-33: order number = "P" + snowflake ID
             var payOrderId = "P" + SnowflakeIdGenerator.GetSnowflakeId();
 
             var order = PayOrder.Create(

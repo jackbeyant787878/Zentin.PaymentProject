@@ -5,32 +5,32 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.WxPay
 {
     /// <summary>
-    /// 微信 oauth2 配置参数
+    /// WeChat oauth2 configuration params
     /// </summary>
     public class WxPayIsvSubMchOauth2Params : IsvSubMchOauth2Params
     {
         /// <summary>
-        /// 特约商户小程序支付跳转的选择
+        /// Choice of special merchant mini program payment redirect
         /// </summary>
         public byte? IsUseSubmchAccount { get; set; }
         /// <summary>
-        /// 特约商户的小程序AppID
+        /// Special merchant's mini program AppID
         /// </summary>
         public string LiteAppId { get; set; }
         /// <summary>
-        /// 特约商户的小程序appSecret
+        /// Special merchant's mini program appSecret
         /// </summary>
         public string LiteAppSecret { get; set; }
         /// <summary>
-        /// 特约商户的小程序原始ID
+        /// Special merchant's mini program original ID
         /// </summary>
         public string LiteGhid { get; set; }
         /// <summary>
-        /// 特约商户的小程序版本
+        /// Special merchant's mini program version
         /// </summary>
         public string LiteEnv { get; set; }
         /// <summary>
-        /// 特约商户的小程序路径
+        /// Special merchant's mini program path
         /// </summary>
         public string LitePagePath { get; set; }
 

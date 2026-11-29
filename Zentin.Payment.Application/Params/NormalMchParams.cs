@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application
 {
     /// <summary>
-    /// 抽象类 普通商户参数定义
+    /// Abstract class: normal merchant params definition
     /// </summary>
     public abstract class NormalMchParams
     {
@@ -11,7 +11,7 @@
         }
 
         /// <summary>
-        /// 敏感数据脱敏
+        /// Mask sensitive data
         /// </summary>
         /// <returns></returns>
         public abstract string DeSenData();

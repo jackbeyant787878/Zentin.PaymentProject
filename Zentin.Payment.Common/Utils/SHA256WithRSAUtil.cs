@@ -8,13 +8,13 @@ namespace Zentin.Payment.Common.Utils
 {
     public class SHA256WithRSAUtil
     {
-        #region 加解密
+        #region Signing/Verification
         /// <summary>
-        /// 加密
+        /// Sign
         /// </summary>
-        /// <param name="contentForSign">待加密数据</param>
-        /// <param name="privateKey">私钥</param>
-        /// <param name="isHandleKey">是否需要处理私钥</param>
+        /// <param name="contentForSign">the data to sign</param>
+        /// <param name="privateKey">the private key</param>
+        /// <param name="isHandleKey">whether the private key needs processing</param>
         /// <returns></returns>
         public static string Sign(string contentForSign, string privateKey, bool isHandleKey = false)
         {
@@ -25,7 +25,7 @@ namespace Zentin.Payment.Common.Utils
 
             var rsa = new RSACryptoServiceProvider();
             rsa.FromXmlString(privateKey);
-            //签名返回
+            // Return the signature
             using (var sha256 = SHA256.Create())
             {
                 var signData = rsa.SignData(Encoding.UTF8.GetBytes(contentForSign), sha256);
@@ -34,12 +34,12 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 验签
+        /// Signature verification
         /// </summary>
-        /// <param name="sEncryptSource">加密的数据</param>
-        /// <param name="sCompareString">未加密原数据</param>
-        /// <param name="sPublicKey">公开密钥</param>
-        /// <param name="isHandleKey">是否需要处理私钥</param>
+        /// <param name="sEncryptSource">the encrypted data</param>
+        /// <param name="sCompareString">the original unencrypted data</param>
+        /// <param name="sPublicKey">the public key</param>
+        /// <param name="isHandleKey">whether the private key needs processing</param>
         /// <returns></returns>
         public static bool VerifySign(string sEncryptSource, string sCompareString, string sPublicKey, bool isHandleKey = false)
         {
@@ -56,22 +56,22 @@ namespace Zentin.Payment.Common.Utils
         }
         #endregion
 
-        #region 证书签名/验签
+        #region Certificate signing/verification
         /// <summary>
-        /// 签名
+        /// Sign
         /// </summary>
-        /// <param name="contentForSign">待加密数据</param>
-        /// <param name="certPath">证书路径</param>
-        /// <param name="certPassword">证书密码</param>
+        /// <param name="contentForSign">the data to sign</param>
+        /// <param name="certPath">the certificate path</param>
+        /// <param name="certPassword">the certificate password</param>
         /// <returns></returns>
         public static string CertSign(string contentForSign, string certPath, string certPassword)
         {
-            //证书
+            // Certificate
             var cert = new X509Certificate2(certPath, certPassword);
-            //创建RSA对象并载入[公钥]
+            // Create the RSA object and load the [public key]
             RSACryptoServiceProvider rsa = cert.GetRSAPrivateKey() as RSACryptoServiceProvider;
             rsa.ExportParameters(false);
-            //签名返回
+            // Return the signature
             using (var sha256 = SHA256.Create())
             {
                 var signData = rsa.SignData(Encoding.UTF8.GetBytes(contentForSign), sha256);
@@ -80,18 +80,18 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 验签
+        /// Signature verification
         /// </summary>
-        /// <param name="sEncryptSource">加密的数据</param>
-        /// <param name="sCompareString">未加密原数据</param>
-        /// <param name="certPath">证书路径</param>
-        /// <param name="certPassword">证书密码</param>
+        /// <param name="sEncryptSource">the encrypted data</param>
+        /// <param name="sCompareString">the original unencrypted data</param>
+        /// <param name="certPath">the certificate path</param>
+        /// <param name="certPassword">the certificate password</param>
         /// <returns></returns>
         public static bool CertVerifySign(string sEncryptSource, string sCompareString, string certPath, string certPassword)
         {
-            //证书
+            // Certificate
             var cert = new X509Certificate2(certPath, certPassword);
-            //创建RSA对象并载入[公钥]
+            // Create the RSA object and load the [public key]
             RSACryptoServiceProvider rsa = cert.GetRSAPublicKey() as RSACryptoServiceProvider;
             rsa.PersistKeyInCsp = false;
             bool bVerifyResultOriginal = rsa.VerifyData(Encoding.UTF8.GetBytes(sCompareString), "SHA256", Convert.FromBase64String(sEncryptSource));
@@ -100,7 +100,7 @@ namespace Zentin.Payment.Common.Utils
         #endregion
 
         /// <summary>
-        /// rsa私钥格式转换
+        /// RSA private key format conversion
         /// </summary>
         /// <param name="privateKey"></param>
         /// <returns></returns>
@@ -121,9 +121,9 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// RSA公钥格式转换
+        /// RSA public key format conversion
         /// </summary>
-        /// <param name="publicKey">java生成的公钥</param>
+        /// <param name="publicKey">the public key generated by Java</param>
         /// <returns></returns>
         public static string RSAPublicKeyJava2DotNet(string publicKey)
         {

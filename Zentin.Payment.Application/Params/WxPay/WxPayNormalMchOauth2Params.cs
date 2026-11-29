@@ -4,40 +4,40 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.WxPay
 {
     /// <summary>
-    /// 微信 oauth2 配置参数
+    /// WeChat oauth2 configuration params
     /// </summary>
     public class WxPayNormalMchOauth2Params : NormalMchOauth2Params
     {
         /// <summary>
-        /// 商户的公众号AppId
+        /// Merchant's official account AppId
         /// </summary>
         public string AppId { get; set; }
         /// <summary>
-        /// 商户的公众号AppSecret
+        /// Merchant's official account AppSecret
         /// </summary>
         public string AppSecret { get; set; }
         /// <summary>
-        /// oauth2地址（置空将使用官方）
+        /// oauth2 URL (leave empty to use the official one)
         /// </summary>
         public string Oauth2Url { get; set; }
         /// <summary>
-        /// 商户的小程序AppID
+        /// Merchant's mini program AppID
         /// </summary>
         public string LiteAppId { get; set; }
         /// <summary>
-        /// 商户的小程序appSecret
+        /// Merchant's mini program appSecret
         /// </summary>
         public string LiteAppSecret { get; set; }
         /// <summary>
-        /// 商户的小程序原始ID
+        /// Merchant's mini program original ID
         /// </summary>
         public string LiteGhid { get; set; }
         /// <summary>
-        /// 商户的小程序版本
+        /// Merchant's mini program version
         /// </summary>
         public string LiteEnv { get; set; }
         /// <summary>
-        /// 商户的小程序路径
+        /// Merchant's mini program path
         /// </summary>
         public string LitePagePath { get; set; }
 

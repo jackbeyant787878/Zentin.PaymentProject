@@ -2,7 +2,7 @@
 
 绑定 skill：add-domain-slice（见 08-domain-module-plan.md）
 
-- 波次：W1（P1W4）· 模块 M2 · 状态：**契约待确认**（确认后才写代码）
+- 波次：W1（P1W4）· 模块 M2 · 状态：**代码已落地**（2026-11-29 用户确认契约后实施；非 broker 测试 48/48 绿，broker 依赖集成用例待环境）
 - 边界依据：ADR-0007（已采纳）；接口面对照：legacy-parity/0003
 - 基线：e06d8ab，守卫+集成 50/50 绿（2026-11-29 实测）
 
@@ -30,7 +30,7 @@
 | 超时关闭 STATE_CLOSED | 同上 :277-287 |
 | 退款查询二选一 | `QueryRefundOrderController.cs:41-46` |
 
-待确认：`RefundOrderService.QueryMchOrderAsync` 实现未读 → 开工第一步补读（mchNo 隔离语义）。
+已确认（2026-11-29 补读）：`RefundOrderService.QueryMchOrderAsync:58-65` = MchNo 强制隔离 + (refundOrderId OR mchRefundNo) 匹配，FirstOrDefault。Zentin 查询 Handler 同语义。
 
 ## 2. 命令/查询契约（Application.Contracts）
 

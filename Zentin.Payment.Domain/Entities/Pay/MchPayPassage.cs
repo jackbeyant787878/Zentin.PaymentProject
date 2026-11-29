@@ -48,7 +48,7 @@ namespace Zentin.Payment.Domain.Entities.Pay
         }
         #endregion
 
-        #region 业务方法
+        #region Business methods
         /// <summary>
         ///  update fee rate
         /// </summary>

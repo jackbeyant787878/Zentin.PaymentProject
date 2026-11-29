@@ -41,8 +41,8 @@ namespace Zentin.Payment.Infrastructure.Http
             }
             catch (Exception e)
             {
-                // 供体语义：传输异常转为响应文本，进入重试判定（PayOrderMchNotifyMQReceiver.cs:88-92）
-                return $"连接[{notifyUrl}]异常:【{e.Message}】";
+                // Donor semantics: transport exceptions are converted to response text and feed the retry decision (PayOrderMchNotifyMQReceiver.cs:88-92)
+                return $"Connection to [{notifyUrl}] failed: [{e.Message}]";
             }
         }
     }

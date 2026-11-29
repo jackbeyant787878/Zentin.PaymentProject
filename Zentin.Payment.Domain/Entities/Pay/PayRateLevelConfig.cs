@@ -23,21 +23,21 @@ namespace Zentin.Payment.Domain.Entities.Pay
         }
 
 
-        #region 工厂方法
+        #region Factory methods
         /// <summary>
-        /// 创建阶梯费率配置
+        /// Create tiered fee rate configuration
         /// </summary>
         public static PayRateLevelConfig Create(long rateConfigId, decimal feeRate, int minAmount = 0, int maxAmount = 0,
             int minFee = 0, int maxFee = 0, BankCardType? bankCardType = null, bool state = true)
         {
             if (feeRate < 0)
-                throw new ArgumentException("费率不能为负数", nameof(feeRate));
+                throw new ArgumentException("Fee rate cannot be negative", nameof(feeRate));
             if (minAmount < 0)
-                throw new ArgumentException("最小金额不能为负数", nameof(minAmount));
+                throw new ArgumentException("Minimum amount cannot be negative", nameof(minAmount));
             if (maxAmount < 0)
-                throw new ArgumentException("最大金额不能为负数", nameof(maxAmount));
+                throw new ArgumentException("Maximum amount cannot be negative", nameof(maxAmount));
             if (maxAmount > 0 && minAmount >= maxAmount)
-                throw new ArgumentException("最小金额必须小于最大金额");
+                throw new ArgumentException("Minimum amount must be less than maximum amount");
 
             return new PayRateLevelConfig
             {

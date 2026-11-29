@@ -3,28 +3,28 @@
 namespace Zentin.Payment.Common.Response
 {
     /// <summary>
-    /// 接口返回分页对象
+    /// Paginated API response object
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public class ApiPageRes<T> : ApiRes
     {
         /// <summary>
-        /// 业务数据
+        /// Business data
         /// </summary>
         public new PageBean<T> Data { get; set; }
 
         /// <summary>
-        /// 业务处理成功， 封装分页数据， 仅返回必要参数
+        /// Business processing succeeded; wraps paginated data and returns only the necessary fields
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
         public static ApiPageRes<T> Pages(PaginatedResult<T> data)
         {
             PageBean<T> innerPage = new PageBean<T>();
-            innerPage.Records = data.Items; //记录明细
-            innerPage.Total = data.TotalCount; //总条数
-            innerPage.Current = data.PageIndex; //当前页码
-            innerPage.HasNext = data.HasNextPage; //是否有下一页
+            innerPage.Records = data.Items; // record details
+            innerPage.Total = data.TotalCount; // total count
+            innerPage.Current = data.PageIndex; //current page number
+            innerPage.HasNext = data.HasNextPage; // whether there is a next page
 
             ApiPageRes<T> result = new ApiPageRes<T>();
             result.Data = innerPage;
@@ -38,22 +38,22 @@ namespace Zentin.Payment.Common.Response
     public class PageBean<T>
     {
         /// <summary>
-        /// 数据列表
+        /// Data list
         /// </summary>
         public IList<T> Records { get; set; }
 
         /// <summary>
-        /// 总数量
+        /// Total count
         /// </summary>
         public long Total { get; set; }
 
         /// <summary>
-        /// 当前页码
+        /// current page number
         /// </summary>
         public long Current { get; set; }
 
         /// <summary>
-        /// 是否包含下一页， true:包含 ，false: 不包含
+        /// Whether a next page exists; true: yes, false: no
         /// </summary>
         public bool HasNext { get; set; }
     }

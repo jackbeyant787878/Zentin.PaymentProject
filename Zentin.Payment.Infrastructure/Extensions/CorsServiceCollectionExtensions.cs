@@ -7,7 +7,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
     {
         public const string PolicyName = "CorsPolicy";
 
-        // 配置了 Cors:AllowedOrigins 白名单则严格校验；未配置则放行所有来源（本地开发）
+        // If the Cors:AllowedOrigins whitelist is configured, validate strictly; otherwise allow all origins (local development)
         public static IServiceCollection AddZentinCors(this IServiceCollection services, IConfiguration configuration)
         {
             var origins = configuration.GetSection("Cors:AllowedOrigins").GetChildren()

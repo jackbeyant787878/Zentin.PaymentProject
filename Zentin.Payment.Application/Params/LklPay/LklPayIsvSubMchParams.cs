@@ -3,22 +3,22 @@
 namespace Zentin.Payment.Application.LklPay
 {
     /// <summary>
-    /// 拉卡拉 特约商户参数定义
+    /// Lakala special merchant (ISV sub-merchant) params definition
     /// </summary>
     public class LklPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MerchantNo { get; set; }
 
         /// <summary>
-        /// 终端号
+        /// Terminal number
         /// </summary>
         public string TermNo { get; set; }
 
         /// <summary>
-        /// 微信子商户号（subMchId）
+        /// WeChat sub-merchant number (subMchId)
         /// </summary>
         public string SubMchId { get; set; }
     }

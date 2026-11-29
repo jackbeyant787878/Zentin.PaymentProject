@@ -4,59 +4,59 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 账户帐单表
+    /// Account bill query
     /// </summary>
     public class AccountBillQueryDto : DatePagedQuery
     {
         /// <summary>
-        /// 流水号
+        /// Sequence number
         /// </summary>
         public long? Id { get; set; }
 
         /// <summary>
-        /// 帐单单号
+        /// Bill ID
         /// </summary>
         public string BillId { get; set; }
 
         /// <summary>
-        /// PLATFORM_PROFIT-运营平台利润账户, PLATFORM_INACCOUNT-运营平台入账账户, 代理商号
+        /// PLATFORM_PROFIT - platform profit account, PLATFORM_INACCOUNT - platform incoming account, or agent ID
         /// </summary>
         public string InfoId { get; set; }
 
         /// <summary>
-        /// 运营平台, 代理商名称
+        /// Platform or agent name
         /// </summary>
         [BindNever]
         public string InfoName { get; set; }
 
         /// <summary>
-        /// PLATFORM-运营平台, AGENT-代理商
+        /// PLATFORM - operating platform, AGENT - agent
         /// </summary>
         public string InfoType { get; set; }
 
         /// <summary>
-        /// 业务类型: 1-订单佣金计算, 2-退款轧差, 3-佣金提现, 4-人工调账
+        /// Business type: 1-order commission calculation, 2-refund netting, 3-commission withdrawal, 4-manual adjustment
         /// </summary>
         public byte? BizType { get; set; }
 
         /// <summary>
-        /// 账户类型: 1-钱包账户, 2-在途账户
+        /// Account type: 1-wallet account, 2-in-transit account
         /// </summary>
         public byte? AccountType { get; set; }
 
         /// <summary>
-        /// 关联订单类型: 1-支付订单, 2-退款订单, 3-提现申请订单
+        /// Related order type: 1-pay order, 2-refund order, 3-withdrawal request order
         /// </summary>
         [BindNever]
         public byte? RelaBizOrderType { get; set; }
 
         /// <summary>
-        /// 关联订单号
+        /// Related order ID
         /// </summary>
         public string RelaBizOrderId { get; set; }
 
         /// <summary>
-        /// 帐单备注
+        /// Bill remark
         /// </summary>
         [BindNever]
         public string Remark { get; set; }

@@ -4,42 +4,42 @@ using Newtonsoft.Json;
 namespace Zentin.Payment.Application.YsePay
 {
     /// <summary>
-    /// 银盛 配置信息
+    /// Ysepay configuration
     /// </summary>
     public class YsePayIsvParams : IsvParams
     {
         /// <summary>
-        /// 发起方商户号（服务商商户号）
+        /// Initiating merchant number (ISV merchant number)
         /// </summary>
         public string PartnerId { get; set; }
 
         /// <summary>
-        /// 业务代码
+        /// Business code
         /// </summary>
         public string BusinessCode { get; set; }
 
         /// <summary>
-        /// 私钥密码
+        /// Private key password
         /// </summary>
         public string PrivateKeyPassword { get; set; }
 
         /// <summary>
-        /// 私钥证书（.pfx/.sm2）
+        /// Private key certificate (.pfx/.sm2)
         /// </summary>
         public string PrivateKeyFile { get; set; }
 
         /// <summary>
-        /// 银盛公钥证书（.cer格式）
+        /// Ysepay public key certificate (.cer format)
         /// </summary>
         public string PublicKeyFile { get; set; }
 
         /// <summary>
-        /// 微信渠道号[服务商通过海科在(微信)申请的渠道编号]
+        /// WeChat channel number [channel number the ISV applied for at WeChat via Haike]
         /// </summary>
         public string ChannelNoWx { get; set; }
 
         /// <summary>
-        /// 支付宝渠道号[服务商自行申请的支付宝渠道号(PID)]
+        /// Alipay channel number [Alipay channel number (PID) the ISV applied for on its own]
         /// </summary>
         public string ChannelNoAli { get; set; }
 

@@ -1,32 +1,32 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 代理商信息表
+    /// Agent info modify DTO
     /// </summary>
     public class AgentInfoModifyDto : AgentInfoDto
     {
         /// <summary>
-        /// 系统用户ID
+        /// System user ID
         /// </summary>
         public long SysUserId { get; set; }
 
         /// <summary>
-        /// 默认密码
+        /// Default password
         /// </summary>
         public bool DefaultPass { get; set; }
 
         /// <summary>
-        /// 重置密码
+        /// Reset password
         /// </summary>
         public bool ResetPass { get; set; }
 
         /// <summary>
-        /// 确认密码
+        /// Confirm password
         /// </summary>
         public string ConfirmPwd { get; set; }
 
         /// <summary>
-        /// 当前系统用户ID
+        /// Current system user ID
         /// </summary>
         public long CurrentSysUserId { get; set; }
     }

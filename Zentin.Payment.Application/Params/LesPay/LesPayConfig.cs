@@ -1,12 +1,12 @@
 ﻿namespace Zentin.Payment.Application.Params.LesPay
 {
     /// <summary>
-    /// 乐刷 通用配置信息
+    /// Leshua common configuration
     /// </summary>
     public class LesPayConfig
     {
         /// <summary>
-        /// 网关地址
+        /// Gateway URL
         /// </summary>
         public const string PROD_SERVER_URL = "https://paygate.leshuazf.com";
         public const string SANDBOX_SERVER_URL = "https://t-paygate.lepass.cn";

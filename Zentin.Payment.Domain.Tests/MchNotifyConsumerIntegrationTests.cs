@@ -65,8 +65,8 @@ namespace Zentin.Payment.Infrastructure.Tests
         {
             using var scope = _factory.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<PaymentDbContext>();
-            var mchInfo = MchInfo.Create(mchNo, "通知测试商户", "通知商户", MchType.Normal, "联系人", "13800000000");
-            mchInfo.AddApp(MchApp.Create(appId, "通知测试应用", "test-secret-001", defaultFlag: 1));
+            var mchInfo = MchInfo.Create(mchNo, "Notify Test Merchant", "Notify Merchant", MchType.Normal, "Contact", "13800000000");
+            mchInfo.AddApp(MchApp.Create(appId, "Notify Test App", "test-secret-001", defaultFlag: 1));
             db.MchInfos.Add(mchInfo);
             await db.SaveChangesAsync();
         }
@@ -76,15 +76,15 @@ namespace Zentin.Payment.Infrastructure.Tests
             var createBody = new
             {
                 mchNo,
-                mchName = "通知测试商户",
+                mchName = "Notify Test Merchant",
                 appId,
                 mchOrderNo = "MO-" + Guid.NewGuid().ToString("N"),
                 wayCode = "WX_NATIVE",
                 wayType = "WX",
                 amount = 10000L,
                 mchFeeRate = 0.0055m,
-                subject = "通知测试商品",
-                body = "通知测试描述",
+                subject = "Notify test product",
+                body = "Notify test description",
                 notifyUrl = "https://merchant.example.com/notify",
                 expiredTime = DateTime.UtcNow.AddHours(1)
             };
@@ -207,7 +207,7 @@ namespace Zentin.Payment.Infrastructure.Tests
             Assert.AreEqual("SUCCESS", res);
             Assert.IsTrue(await ReadPayOrderNotifyStateAsync(payOrderId));
 
-            // 终态后重投幂等：状态与计数不变
+            // Redelivery after terminal state is idempotent: state and count unchanged
             await RunDispatchConsumerAsync(notifyId);
             var (stateAfter, countAfter, _) = await ReadRecordAsync(notifyId);
             Assert.AreEqual((int)NotifyState.Success, stateAfter);
@@ -234,7 +234,7 @@ namespace Zentin.Payment.Infrastructure.Tests
                 Assert.AreEqual((int)NotifyState.Notifying, state);
                 Assert.AreEqual(1, count);
                 Assert.AreEqual("FAIL", res);
-                // 首次尝试无论成败都回写 NotifyState
+                // The first attempt writes back NotifyState regardless of success or failure
                 Assert.IsTrue(await ReadPayOrderNotifyStateAsync(payOrderId));
                 Assert.AreEqual(2, await CountDispatchMessagesAsync(notifyId));
                 var retryRow = await ReadLatestDispatchRowAsync(notifyId);

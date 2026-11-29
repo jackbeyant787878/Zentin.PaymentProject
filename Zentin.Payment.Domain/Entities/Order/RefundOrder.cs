@@ -74,7 +74,13 @@ namespace Zentin.Payment.Domain.Entities.Order
             int mchType = 1,
             string? clientIp = null,
             string? channelExtra = null,
-            DateTime? expiredTime = null)
+            DateTime? expiredTime = null,
+            string? channelPayOrderNo = null,
+            long? storeId = null,
+            string? storeName = null,
+            string? agentNo = null,
+            string? isvNo = null,
+            string? extParam = null)
         {
             if (string.IsNullOrWhiteSpace(refundOrderId))
                 throw new ArgumentException("Refund order ID cannot be empty", nameof(refundOrderId));
@@ -83,7 +89,7 @@ namespace Zentin.Payment.Domain.Entities.Order
             if (refundAmount > payAmount)
                 throw new InvalidOperationException("Refund amount cannot exceed original payment amount");
 
-            return new RefundOrder
+            var refund = new RefundOrder
             {
                 RefundOrderId = refundOrderId,
                 PayOrderId = payOrderId,
@@ -104,8 +110,16 @@ namespace Zentin.Payment.Domain.Entities.Order
                 ClientIp = clientIp,
                 ChannelExtra = channelExtra,
                 ExpiredTime = expiredTime,
+                ChannelPayOrderNo = channelPayOrderNo,
+                StoreId = storeId,
+                StoreName = storeName,
+                AgentNo = agentNo,
+                IsvNo = isvNo,
+                ExtParam = extParam,
                 State = RefundOrderStatus.Created
             };
+            refund.AddDomainEvent(new RefundOrderCreatedDomainEvent(refundOrderId, payOrderId, refundAmount, DateTime.UtcNow));
+            return refund;
         }
 
         /// <summary>
@@ -123,16 +137,18 @@ namespace Zentin.Payment.Domain.Entities.Order
         /// <summary>
         /// Mark refund confirmed successful (idempotent under channel callback redelivery)
         /// </summary>
-        public void MarkSuccess()
+        public void MarkSuccess(string? channelOrderNo = null)
         {
             if (State == RefundOrderStatus.Success)
-                return; // 渠道回调重复投递幂等
+                return; // Idempotent under channel callback redelivery
 
             if (State != RefundOrderStatus.Processing)
                 throw new InvalidOperationException("Only processing refund can be marked success");
 
             State = RefundOrderStatus.Success;
             SuccessTime = DateTime.UtcNow;
+            if (!string.IsNullOrWhiteSpace(channelOrderNo))
+                ChannelOrderNo = channelOrderNo;
             AddDomainEvent(new RefundSuccessDomainEvent(RefundOrderId, PayOrderId, RefundAmount, DateTime.UtcNow));
         }
 
@@ -150,6 +166,7 @@ namespace Zentin.Payment.Domain.Entities.Order
             State = RefundOrderStatus.Failed;
             ErrCode = errCode;
             ErrMsg = errMsg;
+            AddDomainEvent(new RefundFailedDomainEvent(RefundOrderId, PayOrderId, RefundAmount, errCode, errMsg, DateTime.UtcNow));
         }
 
         /// <summary>

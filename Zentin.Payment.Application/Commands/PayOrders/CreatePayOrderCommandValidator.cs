@@ -16,11 +16,11 @@ namespace Zentin.Payment.Application.Commands.PayOrders
             RuleFor(x => x.MchFeeRate).InclusiveBetween(0m, 1m);
             RuleFor(x => x.Subject).NotEmpty().MaximumLength(64);
             RuleFor(x => x.Body).NotEmpty().MaximumLength(256);
-            // 供体 AbstractPayOrderController.cs:138-145 对通知/返回地址做 URL 合法性校验
+            // Donor AbstractPayOrderController.cs:138-145: URL validity check for notify/return URLs
             RuleFor(x => x.NotifyUrl).NotEmpty().MaximumLength(128)
                 .Must(url => Uri.TryCreate(url, UriKind.Absolute, out var uri)
                     && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
-                .WithMessage("NotifyUrl 必须是 http/https 绝对地址");
+                .WithMessage("NotifyUrl must be an absolute http/https URL");
             RuleFor(x => x.ExpiredTime).GreaterThan(DateTime.UtcNow);
         }
     }

@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Common.Utils
 {
     /// <summary>
-    /// 序列号生成 工具类
+    /// Sequence number generation utility
     /// </summary>
     public class SeqUtil
     {
@@ -19,7 +19,7 @@
         }
 
         /// <summary>
-        /// 生成支付订单号
+        /// Generate a payment order ID
         /// </summary>
         /// <returns></returns>
         public static string GenPayOrderId()
@@ -33,7 +33,7 @@
         }
 
         /// <summary>
-        /// 生成退款订单号
+        /// Generate a refund order ID
         /// </summary>
         /// <returns></returns>
         public static string GenRefundOrderId()
@@ -47,7 +47,7 @@
         }
 
         /// <summary>
-        /// 模拟生成商户订单号
+        /// Simulate generating a merchant order ID
         /// </summary>
         /// <returns></returns>
         public static string GenMhoOrderId()
@@ -61,7 +61,7 @@
         }
 
         /// <summary>
-        /// 模拟生成转账订单号
+        /// Simulate generating a transfer order ID
         /// </summary>
         /// <returns></returns>
         public static string GenTransferId()
@@ -75,7 +75,7 @@
         }
 
         /// <summary>
-        /// 模拟生成分账批次号
+        /// Simulate generating a profit sharing batch ID
         /// </summary>
         /// <returns></returns>
         public static string GenDivisionBatchId()
@@ -89,7 +89,7 @@
         }
 
         /// <summary>
-        /// 模拟生成帐单单号
+        /// Simulate generating a bill ID
         /// </summary>
         /// <returns></returns>
         public static string GenBillId()
@@ -103,7 +103,7 @@
         }
 
         /// <summary>
-        /// 生成商户号
+        /// Generate a merchant number
         /// </summary>
         /// <returns></returns>
         public static string GenMchNo()
@@ -112,7 +112,7 @@
         }
 
         /// <summary>
-        /// 生成AppId
+        /// Generate an AppId
         /// </summary>
         /// <returns></returns>
         public static string GenAppId()
@@ -121,7 +121,7 @@
         }
 
         /// <summary>
-        /// 生成代理商号
+        /// Generate an agent number
         /// </summary>
         /// <returns></returns>
         public static string GenAgentNo()
@@ -130,7 +130,7 @@
         }
 
         /// <summary>
-        /// 生成服务商号
+        /// Generate an ISV number
         /// </summary>
         /// <returns></returns>
         public static string GenIsvNo()

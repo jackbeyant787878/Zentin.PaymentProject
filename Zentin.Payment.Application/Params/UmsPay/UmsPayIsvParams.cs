@@ -4,22 +4,22 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.UmsPay
 {
     /// <summary>
-    /// 随行付 配置信息
+    /// Suixingpay configuration
     /// </summary>
     public class UmsPayIsvParams : IsvParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
         /// <summary>
-        /// 产品ID，由银联商务方提供
+        /// Product ID, provided by ChinaUMS
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 产品密钥，由银联商务方提供
+        /// Product key, provided by ChinaUMS
         /// </summary>
         public string AppKey { get; set; }
 

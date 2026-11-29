@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.SDK.Exceptions
 {
     /// <summary>
-    /// API异常
+    /// API exception
     /// </summary>
     public class APIException : AgPayException
     {

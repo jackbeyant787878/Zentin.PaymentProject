@@ -4,16 +4,16 @@ using System.Text;
 namespace Zentin.Payment.Common.Utils
 {
     /// <summary>
-    /// 安全帮助类，提供SHA-1算法等
+    /// Security helper class providing SHA-1 and other algorithms
     /// </summary>
     public class EnDecryptUtil
     {
         #region AES
         /// <summary>
-        /// AES加密
+        /// AES encryption
         /// </summary>
-        /// <param name="plainText">明文</param>
-        /// <param name="key">密钥</param>
+        /// <param name="plainText">the plaintext</param>
+        /// <param name="key">the key</param>
         /// <returns></returns>
         public static string AESEncryptToHex(string plainText, string key)
         {
@@ -23,10 +23,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// AES解密
+        /// AES decryption
         /// </summary>
-        /// <param name="cipherText">被解密的密文</param>
-        /// <param name="key">密钥</param>
+        /// <param name="cipherText">the ciphertext to decrypt</param>
+        /// <param name="key">the key</param>
         /// <returns></returns>
         public static string AESDecryptFromHex(string cipherText, string key)
         {
@@ -36,10 +36,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// AES加密
+        /// AES encryption
         /// </summary>
-        /// <param name="plainBytes">明文</param>
-        /// <param name="key">密钥</param>
+        /// <param name="plainBytes">the plaintext</param>
+        /// <param name="key">the key</param>
         /// <returns></returns>
         private static byte[] AESEncrypt(byte[] plainBytes, string key)
         {
@@ -60,10 +60,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// AES解密
+        /// AES decryption
         /// </summary>
-        /// <param name="cipherBytes">被解密的密文</param>
-        /// <param name="key">密钥</param>
+        /// <param name="cipherBytes">the ciphertext to decrypt</param>
+        /// <param name="key">the key</param>
         /// <returns></returns>
         private static byte[] AESDecrypt(byte[] cipherBytes, string key)
         {
@@ -87,10 +87,10 @@ namespace Zentin.Payment.Common.Utils
 
         #region SHA
         /// <summary>
-        /// HMAC SHA256 加密
+        /// HMAC SHA256 hashing
         /// </summary>
-        /// <param name="message">加密消息原文。当为小程序SessionKey签名提供服务时，其中message为本次POST请求的数据包（通常为JSON）。特别地，对于GET请求，message等于长度为0的字符串。</param>
-        /// <param name="secret">秘钥（如小程序的SessionKey）</param>
+        /// <param name="message">the original message to hash. When used for mini program SessionKey signing, message is the data packet of this POST request (usually JSON). In particular, for GET requests, message is a zero-length string.</param>
+        /// <param name="secret">the secret key (e.g. the mini program SessionKey)</param>
         /// <returns></returns>
         public static string GetHmaConstantsha256(string message, string secret)
         {
@@ -114,9 +114,9 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 采用SHA-1算法加密字符串（小写）
+        /// Hash a string with the SHA-1 algorithm (lowercase)
         /// </summary>
-        /// <param name="encypStr">需要加密的字符串</param>
+        /// <param name="encypStr">the string to encrypt</param>
         /// <returns></returns>
         public static string GetSha1(string encypStr)
         {
@@ -133,10 +133,10 @@ namespace Zentin.Payment.Common.Utils
 
         #region MD5
         /// <summary>
-        /// 获取小写的MD5签名结果
+        /// Get the lowercase MD5 signature result
         /// </summary>
-        /// <param name="encypStr">需要加密的字符串</param>
-        /// <param name="encoding">编码</param>
+        /// <param name="encypStr">the string to encrypt</param>
+        /// <param name="encoding">the encoding</param>
         /// <returns></returns>
         public static string GetLowerMD5(string encypStr, Encoding encoding)
         {
@@ -144,10 +144,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获取大写的MD5签名结果
+        /// Get the uppercase MD5 signature result
         /// </summary>
-        /// <param name="encypStr">需要加密的字符串</param>
-        /// <param name="encoding">编码</param>
+        /// <param name="encypStr">the string to encrypt</param>
+        /// <param name="encoding">the encoding</param>
         /// <returns></returns>
         public static string GetMD5(string encypStr, Encoding encoding)
         {
@@ -164,10 +164,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获取大写的MD5签名结果
+        /// Get the uppercase MD5 signature result
         /// </summary>
-        /// <param name="encypStr">需要加密的字符串</param>
-        /// <param name="charset">编码</param>
+        /// <param name="encypStr">the string to encrypt</param>
+        /// <param name="charset">the encoding</param>
         /// <returns></returns>
         public static string GetMD5(string encypStr, string charset = "utf-8")
         {

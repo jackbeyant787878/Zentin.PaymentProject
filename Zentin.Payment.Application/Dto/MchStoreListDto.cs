@@ -1,13 +1,13 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户门店表
+    /// Merchant store list item
     /// </summary>
     public class MchStoreListDto : MchStoreDto
     {
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         public string MchName { get; set; }
     }

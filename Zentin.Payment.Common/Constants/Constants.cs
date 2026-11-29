@@ -3,22 +3,22 @@
     public class Constants
     {
         /// <summary>
-        /// 登录图形验证码缓存时间，单位：s
+        /// Login image captcha cache TTL, unit: seconds
         /// </summary>
         public const int VERCODE_CACHE_TIME = 60;
 
         /// <summary>
-        /// 登录二维码缓存时间，单位：s
+        /// Login QR code cache TTL, unit: seconds
         /// </summary>
         public const int LOGIN_QR_CACHE_TIME = 60;
 
         /// <summary>
-        /// 短信验证码缓存时间，单位：s
+        /// SMS verification code cache TTL, unit: seconds
         /// </summary>
         public const int SMSCODE_CACHE_TIME = 60;
 
         /// <summary>
-        /// 系统类型定义
+        /// System type definitions
         /// </summary>
         public interface SYS_TYPE
         {
@@ -28,20 +28,20 @@
         }
 
         /// <summary>
-        /// 短信类型定义
+        /// SMS type definitions
         /// </summary>
         public interface SMS_TYPE
         {
             /// <summary>
-            /// 登录验证码
+            /// Login verification code
             /// </summary>
             public const string AUTH = "auth";
             /// <summary>
-            /// 注册验证码
+            /// Registration verification code
             /// </summary>
             public const string REGISTER = "register";
             /// <summary>
-            /// 找回密码验证码
+            /// Password retrieval verification code
             /// </summary>
             public const string RETRIEVE = "retrieve";
         }
@@ -57,13 +57,13 @@
         public const byte NO = 0;
         public const byte YES = 1;
 
-        #region 通用 可用 / 禁用 
+        #region Common: enabled / disabled 
         /// <summary>
-        /// 正常
+        /// Normal
         /// </summary>
         public const int PUB_USABLE = 1;
         /// <summary>
-        /// 停用
+        /// Disabled
         /// </summary>
         public const int PUB_DISABLE = 0;
         #endregion
@@ -71,357 +71,357 @@
         public interface PAY_ORDER_PROFIT_INFO_TYPE
         {
             /// <summary>
-            /// 运营平台
+            /// Operations platform
             /// </summary>
             public const string PLATFORM = "PLATFORM";
             /// <summary>
             /// <summary>
-            /// 代理商
+            /// Agent
             /// </summary>
             public const string AGENT = "AGENT";
         }
         public interface PAY_ORDER_PROFIT_INFO_ID
         {
             /// <summary>
-            /// 运营平台利润账户
+            /// Operations platform profit account
             /// </summary>
             public const string PLATFORM_PROFIT = "PLATFORM_PROFIT";
             /// <summary>
             /// <summary>
-            /// 运营平台入账账户
+            /// Operations platform incoming account
             /// </summary>
             public const string PLATFORM_INACCOUNT = "PLATFORM_INACCOUNT";
         }
 
-        #region 账号类型:1-服务商 2-商户 3-商户应用
+        #region Account types: 1-ISV 2-merchant 3-merchant app
         /// <summary>
-        /// 账号类型
+        /// Account type
         /// </summary>
         public interface INFO_TYPE
         {
             /// <summary>
-            /// 服务商
+            /// ISV
             /// </summary>
             public const string ISV = "ISV";
             /// <summary>
-            /// 服务商oauth2
+            /// ISV oauth2
             /// </summary>
             public const string ISV_OAUTH2 = "ISV_OAUTH2";
             /// <summary>
-            /// 商户
+            /// Merchant
             /// </summary>
             public const string MCH = "MCH";
             /// <summary>
-            /// 商户应用
+            /// Merchant app
             /// </summary>
             public const string MCH_APP = "MCH_APP";
             /// <summary>
-            /// 商户进件
+            /// Merchant onboarding
             /// </summary>
             public const string MCH_APPLY = "MCH_APPLY";
             /// <summary>
-            /// 商户应用oauth2
+            /// Merchant app oauth2
             /// </summary>
             public const string MCH_APP_OAUTH2 = "MCH_APP_OAUTH2";
             /// <summary>
-            /// 代理商
+            /// Agent
             /// </summary>
             public const string AGENT = "AGENT";
         }
         #endregion
 
-        #region 配置类型:ISVCOST-服务商低价, AGENTRATE-代理商费率, AGENTDEF-代理商默认费率, MCHAPPLYDEF-商户进件默认费率, MCHRATE-商户费率
+        #region Config types: ISVCOST-ISV floor price, AGENTRATE-agent rate, AGENTDEF-agent default rate, MCHAPPLYDEF-merchant onboarding default rate, MCHRATE-merchant rate
         /// <summary>
-        /// 配置类型
+        /// Config type
         /// </summary>
         public interface CONFIG_TYPE
         {
             /// <summary>
-            /// 服务商低价
+            /// ISV floor price
             /// </summary>
             public const string ISVCOST = "ISVCOST";
             /// <summary>
-            /// 代理商费率
+            /// Agent rate
             /// </summary>
             public const string AGENTRATE = "AGENTRATE";
             /// <summary>
-            /// 代理商默认费率
+            /// Agent default rate
             /// </summary>
             public const string AGENTDEF = "AGENTDEF";
             /// <summary>
-            /// 商户进件默认费率
+            /// Merchant onboarding default rate
             /// </summary>
             public const string MCHAPPLYDEF = "MCHAPPLYDEF";
             /// <summary>
-            /// 商户费率
+            /// Merchant rate
             /// </summary>
             public const string MCHRATE = "MCHRATE";
 
             /// <summary>
-            /// 只读服务商底价
+            /// Read-only ISV floor price
             /// </summary>
             public const string READONLYISVCOST = "READONLYISVCOST";
             /// <summary>
-            /// 只读上级代理商费
+            /// Read-only parent agent rate
             /// </summary>
             public const string READONLYPARENTAGENT = "READONLYPARENTAGENT";
             /// <summary>
-            /// 只读上级默认费率
+            /// Read-only parent default rate
             /// </summary>
             public const string READONLYPARENTDEFRATE = "READONLYPARENTDEFRATE";
         }
         #endregion
 
-        #region 配置模式
+        #region Config mode
         /// <summary>
-        /// 配置模式
+        /// Config mode
         /// </summary>
         public interface CONFIG_MODE
         {
             /// <summary>
-            /// 运营平台-服务商
+            /// Operations platform - ISV
             /// </summary>
             public const string MGR_ISV = "mgrIsv";
             /// <summary>
-            /// 运营平台-代理商
+            /// Operations platform - agent
             /// </summary>
             public const string MGR_AGENT = "mgrAgent";
             /// <summary>
-            /// 运营平台-商户
+            /// Operations platform - merchant
             /// </summary>
             public const string MGR_MCH = "mgrMch";
             /// <summary>
-            /// 运营平台-进件
+            /// Operations platform - onboarding
             /// </summary>
             public const string MGR_APPLYMENT = "mgrApplyment";
             /// <summary>
-            /// 代理商系统-子代理商
+            /// Agent system - sub-agent
             /// </summary>
             public const string AGENT_SUBAGENT = "agentSubagent";
             /// <summary>
-            /// 代理商系统-商户
+            /// Agent system - merchant
             /// </summary>
             public const string AGENT_MCH = "agentMch";
             /// <summary>
-            /// 代理商系统-Self[自身]
+            /// Agent system - Self [itself]
             /// </summary>
             public const string AGENT_SELF = "agentSelf";
             /// <summary>
-            /// 代理商系统-进件
+            /// Agent system - onboarding
             /// </summary>
             public const string AGENT_APPLYMENT = "agentApplyment";
             /// <summary>
-            /// 商户系统-SelfApp1[自身应用(普通商户)]
+            /// Merchant system - SelfApp1 [own app (normal merchant)]
             /// </summary>
             public const string MCH_SELF_APP1 = "mchSelfApp1";
             /// <summary>
-            /// 商户系统-SelfApp2[自身应用(特约商户)]
+            /// Merchant system - SelfApp2 [own app (ISV sub-merchant)]
             /// </summary>
             public const string MCH_SELF_APP2 = "mchSelfApp2";
             /// <summary>
-            /// 商户系统-进件
+            /// Merchant system - onboarding
             /// </summary>
             public const string MCH_APPLYMENT = "mchApplyment";
         }
         #endregion
 
-        #region 商户类型:1-普通商户 2-特约商户
+        #region Merchant types: 1-normal merchant 2-ISV sub-merchant
         /// <summary>
-        /// 普通商户
+        /// Normal merchant
         /// </summary>
         public const byte MCH_TYPE_NORMAL = 1;
         /// <summary>
-        /// 特约商户
+        /// ISV sub-merchant
         /// </summary>
         public const byte MCH_TYPE_ISVSUB = 2;
         #endregion
 
-        #region 费率类型: SINGLE-单笔费率, LEVEL-阶梯费率
+        #region Fee types: SINGLE-per-transaction rate, LEVEL-tiered rate
         /// <summary>
-        /// 单笔费率
+        /// Per-transaction rate
         /// </summary>
         public const string FEE_TYPE_SINGLE = "SINGLE";
         /// <summary>
-        /// 阶梯费率
+        /// Tiered rate
         /// </summary>
         public const string FEE_TYPE_LEVEL = "LEVEL";
         #endregion
 
-        #region 阶梯模式: 模式: NORMAL-普通模式, UNIONPAY-银联模式
+        #region Tiered modes: NORMAL-normal mode, UNIONPAY-UnionPay mode
         /// <summary>
-        /// 普通模式
+        /// Normal mode
         /// </summary>
         public const string LEVEL_MODE_NORMAL = "NORMAL";
         /// <summary>
-        /// 银联模式
+        /// UnionPay mode
         /// </summary>
         public const string LEVEL_MODE_UNIONPAY = "UNIONPAY";
         #endregion
 
-        #region 银行卡类型: DEBIT-借记卡（储蓄卡）, CREDIT-贷记卡（信用卡）
+        #region Bank card types: DEBIT-debit card (savings card), CREDIT-credit card
         /// <summary>
-        /// 借记卡（储蓄卡）
+        /// Debit card (savings card)
         /// </summary>
         public const string BANK_CARD_TYPE_DEBIT = "DEBIT";
         /// <summary>
-        /// 贷记卡（信用卡）
+        /// Credit card
         /// </summary>
         public const string BANK_CARD_TYPE_CREDIT = "CREDIT";
         #endregion
 
-        #region 代理商类型:1-普通代理商 2-特约代理商
+        #region Agent types: 1-normal agent 2-ISV sub-agent
         /// <summary>
-        /// 普通代理商
+        /// Normal agent
         /// </summary>
         public const byte AGENT_TYPE_NORMAL = 1;
         /// <summary>
-        /// 特约代理商
+        /// ISV sub-agent
         /// </summary>
         public const byte AGENT_TYPE_ISVSUB = 2;
         #endregion
 
-        #region 性别 1- 男， 2-女
+        #region Gender: 1-male, 2-female
         /// <summary>
-        /// 未知
+        /// Unknown
         /// </summary>
         public const byte SEX_UNKNOWN = 0;
         /// <summary>
-        /// 男
+        /// Male
         /// </summary>
         public const byte SEX_MALE = 1;
         /// <summary>
-        /// 女
+        /// Female
         /// </summary>
         public const byte SEX_FEMALE = 2;
         #endregion
 
         /// <summary>
-        /// 默认男头像地址
+        /// Default male avatar URL
         /// </summary>
         public const string DEFAULT_MALE_AVATAR_URL = "https://jeequan.oss-cn-beijing.aliyuncs.com/jeepay/img/defava_m.png";
 
         /// <summary>
-        /// 默认女头像地址
+        /// Default female avatar URL
         /// </summary>
         public const string DEFAULT_FEMALE_AVATAR_URL = "https://jeequan.oss-cn-beijing.aliyuncs.com/jeepay/img/defava_f.png";
 
         /// <summary>
-        /// 用户类型
+        /// User type
         /// </summary>
         public interface USER_TYPE
         {
             /// <summary>
-            /// 超级管理员
+            /// Super administrator
             /// </summary>
             public const byte ADMIN = 1;
             /// <summary>
-            /// 普通操作员
+            /// Regular operator
             /// </summary>
             public const byte OPERATOR = 2;
             /// <summary>
-            /// 商户拓展员
+            /// Merchant business developer
             /// </summary>
             public const byte Expand = 3;
             /// <summary>
-            /// 店长
+            /// Store manager
             /// </summary>
             public const byte DIRECTOR = 11;
             /// <summary>
-            /// 店员
+            /// Store clerk
             /// </summary>
             public const byte CLERK = 12;
         }
 
         /// <summary>
-        /// 密码类型
+        /// Password type
         /// </summary>
         public interface PASSWORD_TYPE
         {
             /// <summary>
-            /// 自定义
+            /// Custom
             /// </summary>
             public const string CUSTOM = "custom";
             /// <summary>
-            /// 默认
+            /// Default
             /// </summary>
             public const string DEFAULT = "default";
         }
 
         /// <summary>
-        /// 默认密码
+        /// Default password
         /// </summary>
         public const string DEFAULT_PWD = "agpay666";
 
         /// <summary>
-        /// 默认支付密码
+        /// Default payment password
         /// </summary>
         public const string DEFAULT_SIPW = "888666";
 
         /// <summary>
-        /// 样式代码
+        /// Style code
         /// </summary>
         public interface STYLE_CODE
         {
             /// <summary>
-            /// 样式A
+            /// Style A
             /// </summary>
             public const string A = "shellA";
             /// <summary>
-            /// 样式B
+            /// Style B
             /// </summary>
             public const string B = "shellB";
         }
 
         /// <summary>
-        /// 允许上传的的图片文件格式，需要与 WebSecurityConfig对应
+        /// Allowed image file formats for upload; must match WebSecurityConfig
         /// </summary>
         public static List<string> ALLOW_UPLOAD_IMG_SUFFIX => ["jpg", "png", "jpeg", "gif", "mp4"];
 
         /// <summary>
-        /// Token 有效期
+        /// Token validity period
         /// </summary>
-        public const int TOKEN_TIME = 60 * 60 * 2; //单位：s,  两小时
+        public const int TOKEN_TIME = 60 * 60 * 2; // unit: seconds, two hours
 
         /// <summary>
-        /// access_token 名称
+        /// access_token name
         /// </summary>
         public const string ACCESS_TOKEN_NAME = "authorization";
 
         /// <summary>
-        /// 二维码状态：waiting-待扫描，scanned-已扫描，expired-已过期，confirmed-已确认，canceled-已取消
+        /// QR code status: waiting-to be scanned, scanned-scanned, expired-expired, confirmed-confirmed, canceled-canceled
         /// </summary>
         public interface QR_CODE_STATUS
         {
             /// <summary>
-            /// 待扫描
+            /// Waiting to be scanned
             /// </summary>
             public const string WAITING = "waiting";
             /// <summary>
-            /// 已扫描
+            /// Scanned
             /// </summary>
             public const string SCANNED = "scanned";
             /// <summary>
-            /// 已过期
+            /// Expired
             /// </summary>
             public const string EXPIRED = "expired";
             /// <summary>
-            /// 已确认
+            /// Confirmed
             /// </summary>
             public const string CONFIRMED = "confirmed";
             /// <summary>
-            /// 已取消
+            /// Canceled
             /// </summary>
             public const string CANCELED = "canceled";
         }
 
-        #region 缓存Key
-        /** ！！不同系统请放置不同的redis库 ！！ **/
+        #region Cache keys
+        /** !! Use different Redis databases for different systems !! **/
         /// <summary>
-        /// 缓存key: 当前用户所有用户的token集合  example: TOKEN_1001_HcNheNDqHzhTIrT0lUXikm7xU5XY4Q
+        /// Cache key: token set of the current user  example: TOKEN_1001_HcNheNDqHzhTIrT0lUXikm7xU5XY4Q
         /// </summary>
         public const string CACHE_KEY_TOKEN = "Token:TOKEN_{0}_{1}";
         /// <summary>
-        /// 获取Token缓存key
+        /// Get token cache key
         /// </summary>
         /// <param name="sysUserId"></param>
         /// <param name="uuid"></param>
@@ -429,48 +429,48 @@
         public static string GetCacheKeyToken(long sysUserId, string uuid) => string.Format(CACHE_KEY_TOKEN, sysUserId, arg1: uuid);
 
         /// <summary>
-        /// 图片验证码 缓存key
+        /// Image captcha cache key
         /// </summary>
         private const string CACHE_KEY_IMG_CODE = "ImgCode:img_code_{0}";
         /// <summary>
-        /// 获取图片验证码缓存key
+        /// Get image captcha cache key
         /// </summary>
         /// <param name="imgToken"></param>
         /// <returns></returns>
         public static string GetCacheKeyImgCode(string imgToken) => string.Format(CACHE_KEY_IMG_CODE, imgToken);
 
         /// <summary>
-        /// 登录二维码内容
+        /// Login QR code content
         /// </summary>
         public static string LOGIN_QR_CODE_NO => $"AGPAY_LOGIN_QR_{Guid.NewGuid():N}";
         /// <summary>
-        /// 登录二维码 缓存key
+        /// Login QR code cache key
         /// </summary>
         private const string CACHE_KEY_LOGIN_QR = "LoginQR:login_qr_{0}";
         /// <summary>
-        /// 获取登录二维码缓存key
+        /// Get login QR code cache key
         /// </summary>
         /// <param name="qrcodeNo"></param>
         /// <returns></returns>
         public static string GetCacheKeyLoginQR(string qrcodeNo) => string.Format(CACHE_KEY_LOGIN_QR, qrcodeNo);
 
         /// <summary>
-        /// 短信验证码 缓存key
+        /// SMS verification code cache key
         /// </summary>
         private const string CACHE_KEY_SMS_CODE = "SmsCode:sms_code_{0}";
         /// <summary>
-        /// 获取短信验证码缓存key
+        /// Get SMS verification code cache key
         /// </summary>
         /// <param name="smsToken"></param>
         /// <returns></returns>
         public static string GetCacheKeySmsCode(string smsToken) => string.Format(CACHE_KEY_SMS_CODE, smsToken);
 
         /// <summary>
-        /// 任务分布式锁 缓存key
+        /// Task distributed lock cache key
         /// </summary>
         private const string CACHE_KEY_TAKE_LOCK = "TaskLock:Task_{0}";
         /// <summary>
-        /// 任务分布式锁缓存key
+        /// Task distributed lock cache key
         /// </summary>
         /// <param name="taskName"></param>
         /// <returns></returns>
@@ -478,35 +478,35 @@
         #endregion
 
         /// <summary>
-        /// 登录认证类型
+        /// Login authentication type
         /// </summary>
         public interface AUTH_TYPE
         {
             /// <summary>
-            /// 登录用户名
+            /// Login username
             /// </summary>
-            public const byte LOGIN_USER_NAME = 1;  //登录用户名
+            public const byte LOGIN_USER_NAME = 1;  //Login username
             /// <summary>
-            /// 手机号
+            /// Mobile phone number
             /// </summary>
-            public const byte TELPHONE = 2;         //手机号
+            public const byte TELPHONE = 2;         //Mobile phone number
             /// <summary>
-            /// 邮箱
+            /// Email
             /// </summary>
-            public const byte EMAIL = 3;            //邮箱
+            public const byte EMAIL = 3;            //Email
 
             /// <summary>
-            /// 微信unionId
+            /// WeChat unionId
             /// </summary>
-            public const byte WX_UNION_ID = 10;     //微信unionId
+            public const byte WX_UNION_ID = 10;     //WeChat unionId
             /// <summary>
-            /// 微信小程序
+            /// WeChat Mini Program
             /// </summary>
-            public const byte WX_MINI = 11;         //微信小程序
+            public const byte WX_MINI = 11;         //WeChat Mini Program
             /// <summary>
-            /// 微信公众号
+            /// WeChat Official Account
             /// </summary>
-            public const byte WX_MP = 12;           //微信公众号
+            public const byte WX_MP = 12;           //WeChat Official Account
 
             /// <summary>
             /// QQ
@@ -515,277 +515,277 @@
         }
 
         /// <summary>
-        /// 菜单类型
+        /// Menu type
         /// </summary>
         public interface ENT_TYPE
         {
             /// <summary>
-            /// 左侧显示菜单
+            /// Left-side display menu
             /// </summary>
-            public const string MENU_LEFT = "ML";   //左侧显示菜单
+            public const string MENU_LEFT = "ML";   //Left-side display menu
             /// <summary>
-            /// 其他菜单
+            /// Other menus
             /// </summary>
-            public const string MENU_OTHER = "MO";  //其他菜单
+            public const string MENU_OTHER = "MO";  //Other menus
             /// <summary>
-            /// 页面 or 按钮
+            /// Page or button
             /// </summary>
-            public const string PAGE_OR_BTN = "PB"; //页面 or 按钮
+            public const string PAGE_OR_BTN = "PB"; //Page or button
         }
 
         /// <summary>
-        /// 接口类型
+        /// Channel interface type
         /// </summary>
         public interface IF_CODE
         {
             /// <summary>
-            /// 支付宝官方支付
+            /// Alipay official payment
             /// </summary>
-            public const string ALIPAY = "alipay";   // 支付宝官方支付
+            public const string ALIPAY = "alipay";   // Alipay official payment
             /// <summary>
-            /// 微信官方支付
+            /// WeChat Pay official payment
             /// </summary>
-            public const string WXPAY = "wxpay";     // 微信官方支付
+            public const string WXPAY = "wxpay";     // WeChat Pay official payment
             /// <summary>
-            /// 云闪付开放平台
+            /// UnionPay QuickPass open platform
             /// </summary>
-            public const string YSFPAY = "ysfpay";   // 云闪付开放平台
+            public const string YSFPAY = "ysfpay";   // UnionPay QuickPass open platform
             /// <summary>
-            /// 小新支付
+            /// Xiaoxin Pay
             /// </summary>
-            public const string XXPAY = "xxpay";     // 小新支付
+            public const string XXPAY = "xxpay";     // Xiaoxin Pay
             /// <summary>
-            /// Paypal 支付
+            /// PayPal payment
             /// </summary>
-            public const string PPPAY = "pppay";     // Paypal 支付
+            public const string PPPAY = "pppay";     // PayPal payment
             /// <summary>
-            /// 随行付支付
+            /// Suixingpay payment
             /// </summary>
-            public const string SXFPAY = "sxfpay";   // 随行付支付
+            public const string SXFPAY = "sxfpay";   // Suixingpay payment
             /// <summary>
-            /// 乐刷支付
+            /// Leshua Pay
             /// </summary>
-            public const string LESPAY = "lespay";   // 乐刷支付
+            public const string LESPAY = "lespay";   // Leshua Pay
             /// <summary>
-            /// 海科融通支付
+            /// Haike Rongtong Pay
             /// </summary>
-            public const string HKRTPAY = "hkrtpay"; // 海科融通支付
+            public const string HKRTPAY = "hkrtpay"; // Haike Rongtong Pay
             /// <summary>
-            /// 银联商务支付
+            /// China UMS Pay
             /// </summary>
-            public const string UMSPAY = "umspay";   // 银联商务支付
+            public const string UMSPAY = "umspay";   // China UMS Pay
             /// <summary>
-            /// 利楚扫呗支付
+            /// Lichu Saobei Pay
             /// </summary>
-            public const string LCSWPAY = "lcswpay"; // 利楚扫呗支付
+            public const string LCSWPAY = "lcswpay"; // Lichu Saobei Pay
             /// <summary>
-            /// 斗拱支付
+            /// Dougong Pay
             /// </summary>
-            public const string DGPAY = "dgpay";     // 斗拱支付
+            public const string DGPAY = "dgpay";     // Dougong Pay
             /// <summary>
-            /// 拉卡拉支付
+            /// Lakala Pay
             /// </summary>
-            public const string LKLPAY = "lklpay";   // 拉卡拉支付
+            public const string LKLPAY = "lklpay";   // Lakala Pay
             /// <summary>
-            /// 银盛支付
+            /// Yinsheng Pay
             /// </summary>
-            public const string YSEPAY = "ysepay";   // 银盛支付
+            public const string YSEPAY = "ysepay";   // Yinsheng Pay
             /// <summary>
-            /// 通联支付
+            /// Allinpay
             /// </summary>
-            public const string ALLINPAY = "allinpay";   // 通联支付
+            public const string ALLINPAY = "allinpay";   // Allinpay
             /// <summary>
-            /// 嘉联支付
+            /// Jialian Pay
             /// </summary>
-            public const string JLPAY = "jlpay";   // 嘉联支付
+            public const string JLPAY = "jlpay";   // Jialian Pay
         }
 
         /// <summary>
-        /// 支付方式代码
+        /// Payment way codes
         /// </summary>
         public interface PAY_WAY_CODE
         {
-            #region 特殊支付方式
+            #region Special payment ways
             /// <summary>
-            /// 通过二维码跳转到收银台完成支付，已集成获取用户ID的实现。
+            /// Redirect to the cashier via QR code to complete payment; user ID acquisition is integrated.
             /// </summary>
-            public const string QR_CASHIER = "QR_CASHIER";  // 聚合二维码支付( 通过二维码跳转到收银台完成支付，已集成获取用户ID的实现。)
+            public const string QR_CASHIER = "QR_CASHIER";  // Aggregated QR code payment ( Redirect to the cashier via QR code to complete payment; user ID acquisition is integrated.)
             /// <summary>
-            /// 条码聚合支付（自动分类条码类型） 
+            /// Aggregated barcode payment (auto-detect barcode type) 
             /// </summary>
-            public const string AUTO_BAR = "AUTO_BAR";      // 条码聚合支付（自动分类条码类型） 
+            public const string AUTO_BAR = "AUTO_BAR";      // Aggregated barcode payment (auto-detect barcode type) 
             #endregion
 
             /// <summary>
-            /// 支付宝条码支付
+            /// Alipay barcode payment
             /// </summary>
-            public const string ALI_BAR = "ALI_BAR";        //支付宝条码支付
+            public const string ALI_BAR = "ALI_BAR";        //Alipay barcode payment
             /// <summary>
-            /// 支付宝服务窗支付
+            /// Alipay service window payment
             /// </summary>
-            public const string ALI_JSAPI = "ALI_JSAPI";    //支付宝服务窗支付
+            public const string ALI_JSAPI = "ALI_JSAPI";    //Alipay service window payment
             /// <summary>
-            /// 支付宝 app支付
+            /// Alipay app payment
             /// </summary>
-            public const string ALI_APP = "ALI_APP";        //支付宝 app支付
+            public const string ALI_APP = "ALI_APP";        //Alipay app payment
             /// <summary>
-            /// 付宝 电脑网站支付
+            /// Alipay desktop website payment
             /// </summary>
-            public const string ALI_PC = "ALI_PC";          //支付宝 电脑网站支付
+            public const string ALI_PC = "ALI_PC";          //Alipay desktop website payment
             /// <summary>
-            /// 支付宝 wap支付
+            /// Alipay WAP payment
             /// </summary>
-            public const string ALI_WAP = "ALI_WAP";        //支付宝 wap支付
+            public const string ALI_WAP = "ALI_WAP";        //Alipay WAP payment
             /// <summary>
-            /// 支付宝 二维码付款
+            /// Alipay QR code payment
             /// </summary>
-            public const string ALI_QR = "ALI_QR";          //支付宝 二维码付款
+            public const string ALI_QR = "ALI_QR";          //Alipay QR code payment
             /// <summary>
-            /// 支付宝 小程序
+            /// Alipay Mini Program
             /// </summary>
-            public const string ALI_LITE = "ALI_LITE";      //支付宝 小程序
+            public const string ALI_LITE = "ALI_LITE";      //Alipay Mini Program
             /// <summary>
-            /// 支付宝 订单码支付
+            /// Alipay order code payment
             /// </summary>
-            public const string ALI_OC = "ALI_OC";          //支付宝 订单码支付
+            public const string ALI_OC = "ALI_OC";          //Alipay order code payment
 
             /// <summary>
-            /// 银联App支付
+            /// UnionPay app payment
             /// </summary>
-            public const string UP_APP = "UP_APP";          //银联App支付
+            public const string UP_APP = "UP_APP";          //UnionPay app payment
             /// <summary>
-            /// 银联企业网银支付
+            /// UnionPay corporate online banking payment
             /// </summary>
-            public const string UP_B2B = "UP_B2B";          //银联企业网银支付
+            public const string UP_B2B = "UP_B2B";          //UnionPay corporate online banking payment
             /// <summary>
-            /// 银联二维码(被扫)
+            /// UnionPay QR code (passive scan)
             /// </summary>
-            public const string UP_BAR = "UP_BAR";          //银联二维码(被扫)
+            public const string UP_BAR = "UP_BAR";          //UnionPay QR code (passive scan)
             /// <summary>
-            /// 银联Js支付
+            /// UnionPay JS payment
             /// </summary>
-            public const string UP_JSAPI = "UP_JSAPI";      //银联Js支付
+            public const string UP_JSAPI = "UP_JSAPI";      //UnionPay JS payment
             /// <summary>
-            /// 银联网关支付
+            /// UnionPay gateway payment
             /// </summary>
-            public const string UP_PC = "UP_PC";            //银联网关支付
+            public const string UP_PC = "UP_PC";            //UnionPay gateway payment
             /// <summary>
-            /// 银联二维码(主扫)
+            /// UnionPay QR code (active scan)
             /// </summary>
-            public const string UP_QR = "UP_QR";            //银联二维码(主扫)
+            public const string UP_QR = "UP_QR";            //UnionPay QR code (active scan)
             /// <summary>
-            /// 银联手机网站支付
+            /// UnionPay mobile website payment
             /// </summary>
-            public const string UP_WAP = "UP_WAP";          //银联手机网站支付
+            public const string UP_WAP = "UP_WAP";          //UnionPay mobile website payment
 
             /// <summary>
-            /// 云闪付条码支付
+            /// QuickPass barcode payment
             /// </summary>
-            public const string YSF_BAR = "YSF_BAR";        //云闪付条码支付
+            public const string YSF_BAR = "YSF_BAR";        //QuickPass barcode payment
             /// <summary>
-            /// 云闪付服务窗支付
+            /// QuickPass service window payment
             /// </summary>
-            public const string YSF_JSAPI = "YSF_JSAPI";    //云闪付服务窗支付
+            public const string YSF_JSAPI = "YSF_JSAPI";    //QuickPass service window payment
 
             /// <summary>
-            /// 数字人民币条码
+            /// e-CNY barcode
             /// </summary>
-            public const string DCEP_BAR = "DCEP_BAR";      // 数字人民币条码
+            public const string DCEP_BAR = "DCEP_BAR";      // e-CNY barcode
             /// <summary>
-            /// 数字人民币二维码
+            /// e-CNY QR code
             /// </summary>
-            public const string DCEP_QR = "DCEP_QR";        // 数字人民币二维码
+            public const string DCEP_QR = "DCEP_QR";        // e-CNY QR code
 
             /// <summary>
-            /// 微信app支付
+            /// WeChat app payment
             /// </summary>
-            public const string WX_APP = "WX_APP";          //微信app支付
+            public const string WX_APP = "WX_APP";          //WeChat app payment
             /// <summary>
-            /// 微信jsapi支付
+            /// WeChat JSAPI payment
             /// </summary>
-            public const string WX_JSAPI = "WX_JSAPI";      //微信jsapi支付
+            public const string WX_JSAPI = "WX_JSAPI";      //WeChat JSAPI payment
             /// <summary>
-            /// 微信小程序支付
+            /// WeChat Mini Program payment
             /// </summary>
-            public const string WX_LITE = "WX_LITE";        //微信小程序支付
+            public const string WX_LITE = "WX_LITE";        //WeChat Mini Program payment
             /// <summary>
-            /// 微信条码支付
+            /// WeChat barcode payment
             /// </summary>
-            public const string WX_BAR = "WX_BAR";          //微信条码支付
+            public const string WX_BAR = "WX_BAR";          //WeChat barcode payment
             /// <summary>
-            /// 微信H5支付
+            /// WeChat H5 payment
             /// </summary>
-            public const string WX_H5 = "WX_H5";            //微信H5支付
+            public const string WX_H5 = "WX_H5";            //WeChat H5 payment
             /// <summary>
-            /// 微信扫码支付
+            /// WeChat Native scan payment
             /// </summary>
-            public const string WX_NATIVE = "WX_NATIVE";    //微信扫码支付
+            public const string WX_NATIVE = "WX_NATIVE";    //WeChat Native scan payment
 
             /// <summary>
-            /// Paypal 支付
+            /// PayPal payment
             /// </summary>
-            public const string PP_PC = "PP_PC";            // Paypal 支付
+            public const string PP_PC = "PP_PC";            // PayPal payment
         }
 
         /// <summary>
-        /// 支付数据包 类型
+        /// Payment data package type
         /// </summary>
         public interface PAY_DATA_TYPE
         {
             /// <summary>
-            /// 跳转链接的方式  redirectUrl
+            /// Redirect URL mode  redirectUrl
             /// </summary>
-            public const string PAY_URL = "payurl";             //跳转链接的方式  redirectUrl
+            public const string PAY_URL = "payurl";             //Redirect URL mode  redirectUrl
             /// <summary>
-            /// 表单提交
+            /// Form submission
             /// </summary>
-            public const string FORM = "form";                  //表单提交
+            public const string FORM = "form";                  //Form submission
             /// <summary>
-            /// 微信app参数
+            /// WeChat app parameters
             /// </summary>
-            public const string WX_APP = "wxapp";               //微信app参数
+            public const string WX_APP = "wxapp";               //WeChat app parameters
             /// <summary>
-            /// 支付宝app参数
+            /// Alipay app parameters
             /// </summary>
-            public const string ALI_APP = "aliapp";             //支付宝app参数
+            public const string ALI_APP = "aliapp";             //Alipay app parameters
             /// <summary>
-            /// 云闪付app参数
+            /// QuickPass app parameters
             /// </summary>
-            public const string YSF_APP = "ysfapp";             //云闪付app参数
+            public const string YSF_APP = "ysfapp";             //QuickPass app parameters
             /// <summary>
-            /// 二维码URL
+            /// QR code URL
             /// </summary>
-            public const string CODE_URL = "codeUrl";           //二维码URL
+            public const string CODE_URL = "codeUrl";           //QR code URL
             /// <summary>
-            /// 二维码图片显示URL
+            /// QR code image display URL
             /// </summary>
-            public const string CODE_IMG_URL = "codeImgUrl";    //二维码图片显示URL
+            public const string CODE_IMG_URL = "codeImgUrl";    //QR code image display URL
             /// <summary>
-            /// 无参数
+            /// No parameters
             /// </summary>
-            public const string NONE = "none";                  //无参数
-            //public const string QR_CONTENT = "qrContent";       //二维码实际内容
+            public const string NONE = "none";                  //No parameters
+            //public const string QR_CONTENT = "qrContent";       //Actual QR code content
         }
 
         /// <summary>
-        /// 接口版本
+        /// Interface version
         /// </summary>
         public interface PAY_IF_VERSION
         {
             /// <summary>
-            /// 微信接口版本V2
+            /// WeChat interface version V2
             /// </summary>
-            public const string WX_V2 = "V2";  //微信接口版本V2
+            public const string WX_V2 = "V2";  //WeChat interface version V2
             /// <summary>
-            /// 微信接口版本V3
+            /// WeChat interface version V3
             /// </summary>
-            public const string WX_V3 = "V3";  //微信接口版本V3
+            public const string WX_V3 = "V3";  //WeChat interface version V3
         }
 
         public interface TOKEN_DATA_TYPE
         {
-            public const byte PAY_ORDER_ID = 1;  //支付订单号
-            public const byte QRC_ID = 2;  //码牌ID
+            public const byte PAY_ORDER_ID = 1;  //Pay order ID
+            public const byte QRC_ID = 2;  //QR code plate ID
         }
         public static string GenTokenData(byte type, string id) => $"{{type: {type}, id: '{id}'}}";
     }

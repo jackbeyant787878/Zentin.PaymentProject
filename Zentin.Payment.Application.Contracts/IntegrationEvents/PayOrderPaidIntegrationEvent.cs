@@ -4,6 +4,9 @@ namespace Zentin.Payment.Application.Contracts.IntegrationEvents
     {
         public const string PayOrderPaid = "zentin.payorder.paid";
         public const string MchNotifyDispatch = "zentin.mchnotify.dispatch";
+        public const string RefundOrderCreated = "zentin.refundorder.created";
+        public const string RefundOrderSuccess = "zentin.refundorder.success";
+        public const string RefundOrderFailed = "zentin.refundorder.failed";
     }
 
     public sealed record PayOrderPaidIntegrationEvent(

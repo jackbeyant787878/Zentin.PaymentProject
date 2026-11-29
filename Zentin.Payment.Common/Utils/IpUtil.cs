@@ -7,7 +7,7 @@ namespace Zentin.Payment.Common.Utils
     public class IpUtil
     {
         /// <summary>
-        /// 是否为ip
+        /// Whether the string is an IP
         /// </summary>
         /// <param name="ip"></param>
         /// <returns></returns>
@@ -17,7 +17,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获得IP地址
+        /// Get the IP address
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
@@ -46,19 +46,19 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获得MAC地址
+        /// Get the MAC address
         /// </summary>
         /// <returns></returns>
         public static string GetMACIp()
         {
-            //本地计算机网络连接信息
+            // Local computer network connection information
             //IPGlobalProperties computerProperties = IPGlobalProperties.GetIPGlobalProperties();
-            //获取本机电脑名
+            // Get the local computer name
             //var HostName = computerProperties.HostName;
-            //获取域名
+            // Get the domain name
             //var DomainName = computerProperties.DomainName;
 
-            //获取本机所有网络连接
+            // Get all network connections of this machine
             NetworkInterface[] niConstants = NetworkInterface.GetAllNetworkInterfaces();
 
             if (niConstants == null || niConstants.Length < 1)

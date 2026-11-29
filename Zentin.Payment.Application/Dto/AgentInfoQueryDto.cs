@@ -5,61 +5,61 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 代理商信息表
+    /// Agent info query
     /// </summary>
     public class AgentInfoQueryDto : PagedQuery
     {
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 代理商名称
+        /// Agent name
         /// </summary>
         public string AgentName { get; set; }
 
         /// <summary>
-        /// 初始用户ID（创建代理商时，允许代理商登录的用户）
+        /// Initial user ID (the user allowed to log in as the agent when the agent is created)
         /// </summary>
         public string LoginUsername { get; set; }
 
         /// <summary>
-        /// 代理商类型: 1-个人, 2-企业
+        /// Agent type: 1-individual, 2-enterprise
         /// </summary>
         [BindNever]
         public byte AgentType { get; set; }
 
         /// <summary>
-        /// 上级代理商号
+        /// Parent agent number
         /// </summary>
         public string Pid { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 联系人姓名
+        /// Contact name
         /// </summary>
         [BindNever]
         public string ContactName { get; set; }
 
         /// <summary>
-        /// 联系人手机号
+        /// Contact mobile number
         /// </summary>
         [BindNever]
         public string ContactTel { get; set; }
 
         /// <summary>
-        /// 联系人邮箱
+        /// Contact email
         /// </summary>
         [BindNever]
         public string ContactEmail { get; set; }
 
         /// <summary>
-        /// 代理商状态: 0-停用, 1-正常
+        /// Agent state: 0-disabled, 1-normal
         /// </summary>
         public byte? State { get; set; }
     }

@@ -25,7 +25,7 @@ namespace Zentin.Payment.Domain.Entities.Pay
         }
 
 
-        #region 工厂创建方法
+        #region Factory creation methods
         /// <summary>
         ///  create single rate configuration
         /// </summary>

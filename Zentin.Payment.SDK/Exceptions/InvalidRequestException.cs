@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.SDK.Exceptions
 {
     /// <summary>
-    /// 无效请求异常
+    /// Invalid request exception
     /// </summary>
     public class InvalidRequestException : AgPayException
     {

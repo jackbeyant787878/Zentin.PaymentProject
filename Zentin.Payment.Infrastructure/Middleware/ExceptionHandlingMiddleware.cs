@@ -16,7 +16,7 @@ namespace Zentin.Payment.Infrastructure.Middleware
             {
                 logger.LogError(ex, "Unhandled exception: {Message}", ex.Message);
 
-                // 响应已开始写出就无法再改写为 ProblemDetails，交回服务器处理
+                // Once the response has started, it can no longer be rewritten as ProblemDetails; hand it back to the server
                 if (context.Response.HasStarted)
                 {
                     throw;

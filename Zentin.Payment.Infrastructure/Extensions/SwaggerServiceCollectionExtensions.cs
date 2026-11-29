@@ -4,7 +4,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
 {
     public static class SwaggerServiceCollectionExtensions
     {
-        // .NET 10 原生 OpenApi 文档 + Scalar UI，四宿主统一；title 由各宿主传入
+        // .NET 10 native OpenApi document + Scalar UI, unified across the four hosts; title is passed in by each host
         public static IServiceCollection AddZentinSwagger(this IServiceCollection services, string title)
         {
             services.AddEndpointsApiExplorer();

@@ -5,7 +5,7 @@ namespace Zentin.Payment.Common.Extensions
     public static class StringExtensions
     {
         /// <summary>
-        /// 字符串脱敏
+        /// Mask a string
         /// </summary>
         /// <param name="input"></param>
         /// <param name="mask"></param>
@@ -71,7 +71,7 @@ namespace Zentin.Payment.Common.Extensions
         }
 
         /// <summary>
-        /// 智能字符串脱敏
+        /// Smart string masking
         /// </summary>
         public static string IntellectMask(this string input, char mask = '*')
         {
@@ -80,7 +80,7 @@ namespace Zentin.Payment.Common.Extensions
 
             input = input.Trim();
 
-            // 优先处理已知格式
+            // Handle known formats first
             if (IsEmail(input))
                 return MaskEmail(input, mask);
 
@@ -90,11 +90,11 @@ namespace Zentin.Payment.Common.Extensions
             if (IsChineseMobile(input))
                 return MaskMobile(input, mask);
 
-            // 通用脱敏规则
+            // Generic masking rules
             return MaskGeneric(input, mask);
         }
 
-        #region 格式判断
+        #region Format checks
         private static bool IsEmail(string input)
         {
             try
@@ -115,11 +115,11 @@ namespace Zentin.Payment.Common.Extensions
             Regex.IsMatch(input, @"^[1-9]\d{5}(18|19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dXx]$");
         #endregion
 
-        #region 脱敏方法
+        #region Masking methods
         private static string MaskEmail(string input, char mask)
         {
             var atIndex = input.IndexOf('@');
-            if (atIndex <= 3) // 处理短用户名
+            if (atIndex <= 3) // handle short usernames
                 return new string(mask, input.Length);
 
             return input.Substring(0, 3) +
@@ -137,11 +137,11 @@ namespace Zentin.Payment.Common.Extensions
 
         private static string MaskGeneric(string input, char mask)
         {
-            // 保留首尾各20%字符（至少1个）
+            // Keep 20% of characters at each end (at least 1)
             int headLength = Math.Max(input.Length / 5, 1);
             int tailLength = Math.Max(input.Length / 5, 1);
 
-            // 中间掩码部分
+            // Middle masked portion
             int maskLength = input.Length - headLength - tailLength;
             if (maskLength <= 0)
                 return new string(mask, input.Length);

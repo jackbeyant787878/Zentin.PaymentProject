@@ -4,37 +4,37 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.LesPay
 {
     /// <summary>
-    /// 乐刷 配置信息
+    /// Leshua configuration
     /// </summary>
     public class LesPayIsvParams : IsvParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
         /// <summary>
-        /// 服务商编号
+        /// ISV number
         /// </summary>
         public string AgentId { get; set; }
 
         /// <summary>
-        /// 交易私钥
+        /// Trade private key
         /// </summary>
         public string TradeKey { get; set; }
 
         /// <summary>
-        /// 异步通知回调密钥
+        /// Async notification callback key
         /// </summary>
         public string NoticeKey { get; set; }
 
         /// <summary>
-        /// 微信渠道号[服务商通过海科在(微信)申请的渠道编号]
+        /// WeChat channel number [channel number the ISV applied for at WeChat via Haike]
         /// </summary>
         public string ChannelNoWx { get; set; }
 
         /// <summary>
-        /// 支付宝渠道号[服务商自行申请的支付宝渠道号(PID)]
+        /// Alipay channel number [Alipay channel number (PID) the ISV applied for on its own]
         /// </summary>
         public string ChannelNoAli { get; set; }
 

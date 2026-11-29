@@ -4,37 +4,37 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.SxfPay
 {
     /// <summary>
-    /// 随行付 配置信息
+    /// Suixingpay configuration
     /// </summary>
     public class SxfPayIsvParams : IsvParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
         /// <summary>
-        /// 机构编号
+        /// Organization code
         /// </summary>
         public string OrgId { get; set; }
 
         /// <summary>
-        /// 平台私钥
+        /// Platform private key
         /// </summary>
         public string PrivateKey { get; set; }
 
         /// <summary>
-        /// 平台公钥
+        /// Platform public key
         /// </summary>
         public string PublicKey { get; set; }
 
         /// <summary>
-        /// 微信渠道号[服务商通过海科在(微信)申请的渠道编号]
+        /// WeChat channel number [channel number the ISV applied for at WeChat via Haike]
         /// </summary>
         public string ChannelNoWx { get; set; }
 
         /// <summary>
-        /// 支付宝渠道号[服务商自行申请的支付宝渠道号(PID)]
+        /// Alipay channel number [Alipay channel number (PID) the ISV applied for on its own]
         /// </summary>
         public string ChannelNoAli { get; set; }
 

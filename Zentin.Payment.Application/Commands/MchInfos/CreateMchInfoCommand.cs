@@ -5,22 +5,22 @@ namespace Zentin.Payment.Application.Commands.MchInfos
     public class CreateMchInfoCommand : MchInfoCommand
     {
         /// <summary>
-        /// 登录名
+        /// Login username
         /// </summary>
         public string LoginUsername { get; set; }
 
         /// <summary>
-        /// 密码类型
+        /// Password type
         /// </summary>
         public string PasswordType { get; set; }
 
         /// <summary>
-        /// 登录密码
+        /// Login password
         /// </summary>
         public string LoginPassword { get; set; }
 
         /// <summary>
-        /// 是否发送开通提醒
+        /// Whether to send an activation reminder
         /// </summary>
         public byte IsNotify { get; set; }
 

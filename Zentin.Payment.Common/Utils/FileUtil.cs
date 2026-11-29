@@ -3,15 +3,15 @@ using Zentin.Payment.Common.Exceptions;
 namespace Zentin.Payment.Common.Utils
 {
     /// <summary>
-    /// 文件工具类
+    /// File utility class
     /// </summary>
     public class FileUtil
     {
         /// <summary>
-        /// 获取文件的后缀名
+        /// Get the file extension
         /// </summary>
         /// <param name="fullFileName"></param>
-        /// <param name="appendDot">是否拼接</param>
+        /// <param name="appendDot">whether to prepend the dot</param>
         /// <returns></returns>
         public static string GetFileSuffix(string fullFileName, bool appendDot)
         {
@@ -24,7 +24,7 @@ namespace Zentin.Payment.Common.Utils
 
 
         /// <summary>
-        /// 获取有效的图片格式， 返回null： 不支持的图片类型
+        /// Get a valid image format; returns null for unsupported image types
         /// </summary>
         /// <param name="filePath"></param>
         /// <returns></returns>
@@ -36,7 +36,7 @@ namespace Zentin.Payment.Common.Utils
             {
                 return suffix;
             }
-            throw new BizException("不支持的图片类型");
+            throw new BizException("Unsupported image type");
         }
     }
 }

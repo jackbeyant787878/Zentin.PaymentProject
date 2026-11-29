@@ -6,52 +6,52 @@ using Zentin.Payment.Common.Response;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 码牌模板信息表
+    /// QR code plate template info
     /// </summary>
     public class QrCodeShellDto : ExtensibleDto
     {
         /// <summary>
-        /// 码牌模板ID
+        /// QR code plate template ID
         /// </summary>
         public long? Id { get; set; }
 
         /// <summary>
-        /// 样式代码: shellA, shellB
+        /// Style code: shellA, shellB
         /// </summary>
         public string StyleCode { get; set; }
 
         /// <summary>
-        /// 模板别名
+        /// Template alias
         /// </summary>
         public string ShellAlias { get; set; }
 
         /// <summary>
-        /// 模板配置信息,json字符串
+        /// Template config info, JSON string
         /// </summary>
         public JObject ConfigInfo { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 所属系统： MGR-运营平台, AGENT-代理商中心, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent center, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
 
         /// <summary>
-        /// 所属商户ID / 代理商ID / 0(平台)
+        /// Owning merchant ID / agent ID / 0 (platform)
         /// </summary>
         public string BelongInfoId { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

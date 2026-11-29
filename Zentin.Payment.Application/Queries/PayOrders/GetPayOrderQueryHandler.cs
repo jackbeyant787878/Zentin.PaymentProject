@@ -11,7 +11,7 @@ namespace Zentin.Payment.Application.Queries.PayOrders
         public async Task<PayOrderDto> Handle(GetPayOrderQuery request, CancellationToken cancellationToken)
         {
             var order = await payOrderRepository.GetByIdAsync(request.PayOrderId, cancellationToken)
-                ?? throw new KeyNotFoundException($"支付订单不存在: {request.PayOrderId}");
+                ?? throw new KeyNotFoundException($"Pay order does not exist: {request.PayOrderId}");
 
             return order.ToDto();
         }

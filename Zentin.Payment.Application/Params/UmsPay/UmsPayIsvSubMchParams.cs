@@ -5,12 +5,12 @@ namespace Zentin.Payment.Application.UmsPay
     public class UmsPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string Mid { get; set; }
 
         /// <summary>
-        /// 终端号
+        /// Terminal number
         /// </summary>
         public string Tid { get; set; }
     }

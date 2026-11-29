@@ -6,16 +6,16 @@ namespace Zentin.Payment.Infrastructure.Extensions
     public static class CapServiceCollectionExtensions
     {
         /// <summary>
-        /// CAP 本地消息表（outbox）：SqlServer 存储与业务同库同事务，RabbitMQ 传输，至少一次投递。
-        /// Cap.Published / Cap.Received 表由 CAP 启动时自建自管，不走 EF 迁移。
+        /// CAP local message table (outbox): SqlServer storage shares the business database and transaction, RabbitMQ transport, at-least-once delivery.
+        /// The Cap.Published / Cap.Received tables are created and managed by CAP at startup, not via EF migrations.
         /// </summary>
         public static IServiceCollection AddZentinCap(this IServiceCollection services, IConfiguration configuration)
         {
             var connectionString = configuration.GetConnectionString("DefaultConnection")
-                ?? throw new InvalidOperationException("缺少配置 ConnectionStrings:DefaultConnection。");
+                ?? throw new InvalidOperationException("Missing configuration ConnectionStrings:DefaultConnection.");
 
             var hostName = configuration["RabbitMQ:HostName"]
-                ?? throw new InvalidOperationException("缺少配置 RabbitMQ:HostName。");
+                ?? throw new InvalidOperationException("Missing configuration RabbitMQ:HostName.");
 
             services.AddCap(options =>
             {
@@ -31,7 +31,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
                     mq.ExchangeName = configuration["Cap:ExchangeName"] ?? "zentin.cap";
                 });
 
-                // 每服务独立消费组，四宿主共用一份配置时按服务名区分
+                // Independent consumer group per service; when the four hosts share one configuration, distinguish by service name
                 options.DefaultGroupName = configuration["Cap:GroupName"] ?? "zentin.payment";
                 options.FailedRetryCount = int.TryParse(configuration["Cap:FailedRetryCount"], out var r) ? r : 5;
 

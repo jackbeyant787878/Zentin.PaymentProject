@@ -11,20 +11,20 @@ namespace Zentin.Payment.Common.Utils
     {
         public static SKColor LightenColor(SKColor color, float hueShift)
         {
-            // 将给定颜色转换为 HSL 颜色模型
+            // Convert the given color to the HSL color model
             ColorToHSL(color, out float hue, out float saturation, out float lightness);
 
-            // 降低色相
+            // Decrease the hue
             hue -= hueShift;
             if (hue < 0)
             {
                 hue += 360;
             }
 
-            // 提高亮度
+            // Increase the lightness
             lightness = Math.Min(lightness + 0.45f, lightness < 0.9f ? 0.9f : (lightness + (1f - lightness) / 2f));
 
-            // 将 HSL 颜色模型转换回 RGB 颜色模型
+            // Convert the HSL color model back to the RGB color model
             SKColor newColor = HSLToColor(hue, saturation, lightness);
 
             return newColor;
@@ -34,28 +34,28 @@ namespace Zentin.Payment.Common.Utils
         {
             using (var originalBitmap = QrCodeBuilder.GetSKBitmapAsync(imgPath).Result)
             {
-                // 创建一个新的位图对象，作为更新后的图像
+                // Create a new bitmap object as the updated image
                 SKBitmap updatedBitmap = new SKBitmap(originalBitmap.Width, originalBitmap.Height);
 
                 var oldColor = SKColor.Parse(originColor);
                 var newColor = SKColor.Parse(targetColor);
-                // 遍历图像的每个像素
+                // Iterate over every pixel of the image
                 for (int x = 0; x < originalBitmap.Width; x++)
                 {
                     for (int y = 0; y < originalBitmap.Height; y++)
                     {
-                        // 获取当前像素的颜色
+                        // Get the color of the current pixel
                         SKColor pixelColor = originalBitmap.GetPixel(x, y);
 
-                        // 检查是否与旧颜色匹配
+                        // Check whether it matches the old color
                         if (pixelColor == oldColor)
                         {
-                            // 替换为新颜色
+                            // Replace with the new color
                             updatedBitmap.SetPixel(x, y, newColor);
                         }
                         else
                         {
-                            // 保留原始颜色
+                            // Keep the original color
                             updatedBitmap.SetPixel(x, y, pixelColor);
                         }
                     }
@@ -65,23 +65,23 @@ namespace Zentin.Payment.Common.Utils
             }
         }
 
-        // 将 RGB 颜色模型转换为 HSL 颜色模型
+        // Convert the RGB color model to the HSL color model
         public static void ColorToHSL(SKColor color, out float hue, out float saturation, out float lightness)
         {
             float r = color.Red / 255f;
             float g = color.Green / 255f;
             float b = color.Blue / 255f;
 
-            // 找出 RGB 三原色中的最大值和最小值
+            // Find the max and min among the RGB components
             float max = Math.Max(r, Math.Max(g, b));
             float min = Math.Min(r, Math.Min(g, b));
 
-            // 计算亮度
+            // Compute the lightness
             hue = 0;
             saturation = 0;
             lightness = (max + min) / 2;
 
-            // 如果最大值和最小值相等，表示颜色为灰色
+            // If max equals min, the color is gray
             if (max == min)
             {
                 hue = 0;
@@ -89,11 +89,11 @@ namespace Zentin.Payment.Common.Utils
             }
             else
             {
-                // 计算饱和度
+                // Compute the saturation
                 float d = max - min;
                 saturation = lightness > 0.5f ? d / (2 - max - min) : d / (max + min);
 
-                // 计算色相
+                // Compute the hue
                 switch (max)
                 {
                     case var _ when max == r:
@@ -112,12 +112,12 @@ namespace Zentin.Payment.Common.Utils
             }
         }
 
-        // 将 HSL 颜色模型转换为 RGB 颜色模型
+        // Convert the HSL color model to the RGB color model
         public static SKColor HSLToColor(float hue, float saturation, float lightness)
         {
             float r, g, b;
 
-            // 如果饱和度为 0，颜色为灰色
+            // If saturation is 0, the color is gray
             if (saturation == 0)
             {
                 r = g = b = lightness;
@@ -134,7 +134,7 @@ namespace Zentin.Payment.Common.Utils
             return new SKColor((byte)(r * 255), (byte)(g * 255), (byte)(b * 255));
         }
 
-        // 辅助函数，将色相值转换为 RGB 颜色模型中的值
+        // Helper that converts a hue value to a value in the RGB color model
         private static float HueToRGB(float p, float q, float t)
         {
             if (t < 0) t += 1;
@@ -174,13 +174,13 @@ namespace Zentin.Payment.Common.Utils
                         {
                             canvas.Clear(SKColors.Transparent);
 
-                            // 创建圆角路径
+                            // Create a rounded-rectangle path
                             var path = new SKPath();
                             var rect = new SKRect(0, 0, iconWidth, iconHeight);
                             float cornerRadius = iconWidth * 0.1f;
                             path.AddRoundRect(rect, cornerRadius, cornerRadius);
 
-                            // 在剪切区域内绘制图像
+                            // Draw the image within the clipped region
                             canvas.ClipPath(path);
                             canvas.DrawBitmap(image, rect);
                         }
@@ -313,8 +313,8 @@ namespace Zentin.Payment.Common.Utils
 
             if (isUrl)
             {
-                // logoPath 是一个 URL 地址
-                // 可以使用 HttpClient 对象来获取图像流
+                // logoPath is a URL
+                // Use an HttpClient to fetch the image stream
                 using (HttpClient client = new HttpClient())
                 using (HttpResponseMessage response = await client.GetAsync(path))
                 using (Stream stream = await response.Content.ReadAsStreamAsync())
@@ -324,12 +324,12 @@ namespace Zentin.Payment.Common.Utils
             }
             else
             {
-                // logoPath 不是一个 URL 地址
-                // 可以使用 Image.FromFile 方法从磁盘上的文件加载图像
+                // logoPath is not a URL
+                // Use Image.FromFile to load the image from a file on disk
                 bitmap = SKBitmap.Decode(path);
             }
 
-            // 在这里使用图像对象 logo
+            // Use the image object (logo) here
             return bitmap;
         }
     }
@@ -342,12 +342,12 @@ namespace Zentin.Payment.Common.Utils
             {
                 using (var canvas = new SKCanvas(bitmap))
                 {
-                    // 清空画布绘制背景色
+                    // Clear the canvas and draw the background color
                     canvas.Clear(SKColors.White);
 
-                    // 获取字体文件的完整路径
+                    // Get the full path of the font file
                     string fontFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "fonts", "arial.ttf");
-                    // 加载字体文件
+                    // Load the font file
                     SKTypeface typeface = SKTypeface.FromFile(fontFilePath);
                     if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                     {
@@ -361,7 +361,7 @@ namespace Zentin.Payment.Common.Utils
                     int middleTop = topMargin;
                     int middleRight = middleLeft + middleWidth;
 
-                    // 绘制二维码
+                    // Draw the QR code
                     var qrCodeByte = QrCodeBuilder.Generate(content);
                     using (var stream = new MemoryStream(qrCodeByte))
                     using (var qrCodeImage = SKBitmap.Decode(stream))
@@ -372,12 +372,12 @@ namespace Zentin.Payment.Common.Utils
                             {
                                 qrCodeCanvas.Clear(SKColors.Transparent);
 
-                                // 创建圆角路径
+                                // Create a rounded-rectangle path
                                 var path = new SKPath();
                                 var qrCodeRect = new SKRect(0, 0, middleWidth, middleWidth);
                                 path.AddRoundRect(qrCodeRect, cornerRadius, cornerRadius);
 
-                                // 在剪切区域内绘制图像
+                                // Draw the image within the clipped region
                                 qrCodeCanvas.ClipPath(path);
                                 qrCodeCanvas.DrawBitmap(qrCodeImage, qrCodeRect);
                             }
@@ -388,7 +388,7 @@ namespace Zentin.Payment.Common.Utils
                         }
                     }
 
-                    // 创建画笔对象
+                    // Create a paint object
                     using (var paint = new SKPaint
                     {
                         TextSize = 24,
@@ -398,11 +398,11 @@ namespace Zentin.Payment.Common.Utils
                         Typeface = typeface
                     })
                     {
-                        // 在画布上绘制文本
+                        // Draw text on the canvas
                         canvas.DrawText(text, width / 2, topMargin + middleWidth, paint);
                     }
                 }
-                // 将绘制的图像保存到内存流中
+                // Save the drawn image to a memory stream
                 using (var image = SKImage.FromBitmap(bitmap))
                 using (var data = image.Encode(SKEncodedImageFormat.Jpeg, 100))
                 {
@@ -418,13 +418,13 @@ namespace Zentin.Payment.Common.Utils
                 using (var canvas = new SKCanvas(bitmap))
                 {
                     var bgColor = SKColor.Parse(backgroundColor);
-                    // 清空画布绘制背景色
+                    // Clear the canvas and draw the background color
                     canvas.Clear(bgColor);
 
-                    // 获取字体文件的完整路径
+                    // Get the full path of the font file
                     string fontFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "fonts", "arial.ttf");
                     string simsunfontFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "fonts", "simsun.ttc");
-                    // 加载字体文件
+                    // Load the font file
                     SKTypeface typeface = SKTypeface.FromFile(fontFilePath);
                     SKTypeface simsunTypeface = SKTypeface.FromFile(simsunfontFilePath);
                     if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -439,7 +439,7 @@ namespace Zentin.Payment.Common.Utils
                     int topMargin = (int)(width * 0.3);
                     int bottomMargin = (int)(width * 0.1);
 
-                    // 创建中间的白色圆角矩形
+                    // Create the white rounded rectangle in the middle
                     int middleWidth = width - (leftMargin * 2);
                     int middleHeight = height - topMargin - bottomMargin;
                     int middleLeft = leftMargin;
@@ -468,7 +468,7 @@ namespace Zentin.Payment.Common.Utils
 
                     if (string.IsNullOrWhiteSpace(logoPath) && !string.IsNullOrWhiteSpace(title))
                     {
-                        // 创建画笔对象
+                        // Create a paint object
                         using (var paint = new SKPaint
                         {
                             TextSize = 48,
@@ -478,14 +478,14 @@ namespace Zentin.Payment.Common.Utils
                             Typeface = simsunTypeface
                         })
                         {
-                            // 在画布上绘制文本
+                            // Draw text on the canvas
                             canvas.DrawText(title, width / 2, topMargin / 2, paint);
                         }
                     }
 
                     if (!string.IsNullOrWhiteSpace(logoPath))
                     {
-                        // 在画布上绘制Logo图片
+                        // Draw the logo image on the canvas
                         using (var logoBitmap = QrCodeBuilder.GetSKBitmapAsync(logoPath).Result)
                         {
                             int logoX = (width - logoBitmap.Width) / 2;
@@ -494,7 +494,7 @@ namespace Zentin.Payment.Common.Utils
                         }
                     }
 
-                    // 绘制二维码
+                    // Draw the QR code
                     var qrCodeByte = QrCodeBuilder.Generate(content, iconPath);
                     using (var stream = new MemoryStream(qrCodeByte))
                     using (var qrCodeImage = SKBitmap.Decode(stream))
@@ -510,12 +510,12 @@ namespace Zentin.Payment.Common.Utils
                             {
                                 qrCodeCanvas.Clear(SKColors.Transparent);
 
-                                // 创建圆角路径
+                                // Create a rounded-rectangle path
                                 var path = new SKPath();
                                 var qrCodeRect = new SKRect(0, 0, qrCodeWidth, qrCodeWidth);
                                 path.AddRoundRect(qrCodeRect, cornerRadius, cornerRadius);
 
-                                // 在剪切区域内绘制图像
+                                // Draw the image within the clipped region
                                 qrCodeCanvas.ClipPath(path);
                                 qrCodeCanvas.DrawBitmap(qrCodeImage, qrCodeRect);
                             }
@@ -526,7 +526,7 @@ namespace Zentin.Payment.Common.Utils
                         }
                     }
 
-                    // 创建画笔对象
+                    // Create a paint object
                     using (var paint = new SKPaint
                     {
                         TextSize = 48,
@@ -536,14 +536,14 @@ namespace Zentin.Payment.Common.Utils
                         Typeface = typeface
                     })
                     {
-                        // 在画布上绘制文本
+                        // Draw text on the canvas
                         canvas.DrawText(text, width / 2, topMargin + middleWidth - cornerRadius / 2, paint);
                     }
 
                     payTypes = payTypes.Where(w => !string.IsNullOrWhiteSpace(w.ImgUrl)).ToList();
                     int payLogoWidth = (int)(width * 0.1);
                     int payTypeCount = payTypes.Count;
-                    int payLogoPadding = ((width - leftMargin * 2) - (int)(payTypeCount * (width * 0.1))) / (payTypeCount + 1); // 每个LOGO之间间距
+                    int payLogoPadding = ((width - leftMargin * 2) - (int)(payTypeCount * (width * 0.1))) / (payTypeCount + 1); // spacing between each logo
                     bool isExistAlias = payTypes.Any(a => !string.IsNullOrWhiteSpace(a.Alias));
                     int index = 0;
                     foreach (var item in payTypes)
@@ -572,7 +572,7 @@ namespace Zentin.Payment.Common.Utils
 
                                     if (!string.IsNullOrWhiteSpace(item.Alias))
                                     {
-                                        // 创建画笔对象
+                                        // Create a paint object
                                         using (var paint = new SKPaint
                                         {
                                             TextSize = 25,
@@ -582,7 +582,7 @@ namespace Zentin.Payment.Common.Utils
                                             Typeface = simsunTypeface,
                                         })
                                         {
-                                            // 在画布上绘制文本
+                                            // Draw text on the canvas
                                             pagLogoCanvas.DrawText(item.Alias, payLogoWidth / 2, payLogoWidth + (payLogoHeight - payLogoWidth) / 2, paint);
                                         }
                                     }
@@ -604,7 +604,7 @@ namespace Zentin.Payment.Common.Utils
                     }
                 }
 
-                // 将绘制的图像保存到内存流中
+                // Save the drawn image to a memory stream
                 using (var image = SKImage.FromBitmap(bitmap))
                 using (var data = image.Encode(SKEncodedImageFormat.Jpeg, 100))
                 {
@@ -620,13 +620,13 @@ namespace Zentin.Payment.Common.Utils
                 using (var canvas = new SKCanvas(bitmap))
                 {
                     var bgColor = SKColor.Parse(backgroundColor);
-                    // 清空画布绘制背景色
+                    // Clear the canvas and draw the background color
                     canvas.Clear(bgColor);
 
-                    // 获取字体文件的完整路径
+                    // Get the full path of the font file
                     string fontFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "fonts", "arial.ttf");
                     string simsunFontFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "fonts", "simsun.ttc");
-                    // 加载字体文件
+                    // Load the font file
                     SKTypeface typeface = SKTypeface.FromFile(fontFilePath);
                     SKTypeface simsunTypeface = SKTypeface.FromFile(simsunFontFilePath);
                     if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -641,7 +641,7 @@ namespace Zentin.Payment.Common.Utils
                     int topMargin = (int)(width * 0.1);
                     int bottomMargin = (int)(width * 0.1);
 
-                    // 创建中间的白色圆角矩形
+                    // Create the white rounded rectangle in the middle
                     int middleWidth = width - (leftMargin * 2);
                     int middleHeight = (int)((height - topMargin * 2) * 0.8);
                     int middleLeft = leftMargin;
@@ -666,7 +666,7 @@ namespace Zentin.Payment.Common.Utils
 
                     if (string.IsNullOrWhiteSpace(logoPath) && !string.IsNullOrWhiteSpace(title))
                     {
-                        // 创建画笔对象
+                        // Create a paint object
                         using (var paint = new SKPaint
                         {
                             TextSize = 48,
@@ -676,14 +676,14 @@ namespace Zentin.Payment.Common.Utils
                             Typeface = simsunTypeface
                         })
                         {
-                            // 在画布上绘制文本
+                            // Draw text on the canvas
                             canvas.DrawText(title, width / 2, middleTop + (middleHeight - middleWidth) / 2 + cornerRadius, paint);
                         }
                     }
 
                     if (!string.IsNullOrWhiteSpace(logoPath))
                     {
-                        // 在画布上绘制Logo图片
+                        // Draw the logo image on the canvas
                         using (var logoBitmap = QrCodeBuilder.GetSKBitmapAsync(logoPath).Result)
                         {
                             int logoX = (width - logoBitmap.Width) / 2;
@@ -692,7 +692,7 @@ namespace Zentin.Payment.Common.Utils
                         }
                     }
 
-                    // 绘制二维码
+                    // Draw the QR code
                     var qrCodeByte = QrCodeBuilder.Generate(content, iconPath);
                     using (var stream = new MemoryStream(qrCodeByte))
                     using (var qrCodeImage = SKBitmap.Decode(stream))
@@ -708,12 +708,12 @@ namespace Zentin.Payment.Common.Utils
                             {
                                 qrCodeCanvas.Clear(SKColors.Transparent);
 
-                                // 创建圆角路径
+                                // Create a rounded-rectangle path
                                 var path = new SKPath();
                                 var qrCodeRect = new SKRect(0, 0, qrCodeWidth, qrCodeWidth);
                                 path.AddRoundRect(qrCodeRect, cornerRadius, cornerRadius);
 
-                                // 在剪切区域内绘制图像
+                                // Draw the image within the clipped region
                                 qrCodeCanvas.ClipPath(path);
                                 qrCodeCanvas.DrawBitmap(qrCodeImage, qrCodeRect);
                             }
@@ -724,7 +724,7 @@ namespace Zentin.Payment.Common.Utils
                         }
                     }
 
-                    // 创建画笔对象
+                    // Create a paint object
                     using (var paint = new SKPaint
                     {
                         TextSize = 48,
@@ -734,14 +734,14 @@ namespace Zentin.Payment.Common.Utils
                         Typeface = typeface
                     })
                     {
-                        // 在画布上绘制文本
+                        // Draw text on the canvas
                         canvas.DrawText(text, width / 2, middleBottom - cornerRadius / 2, paint);
                     }
 
                     payTypes = payTypes.Where(w => !string.IsNullOrWhiteSpace(w.ImgUrl)).ToList();
                     int payLogoWidth = (int)(width * 0.1);
                     int payTypeCount = payTypes.Count;
-                    int payLogoPadding = ((width - leftMargin * 2) - (int)(payTypeCount * (width * 0.1))) / (payTypeCount + 1); // 每个LOGO之间间距
+                    int payLogoPadding = ((width - leftMargin * 2) - (int)(payTypeCount * (width * 0.1))) / (payTypeCount + 1); // spacing between each logo
                     bool isExistAlias = payTypes.Any(a => !string.IsNullOrWhiteSpace(a.Alias));
                     int index = 0;
                     foreach (var item in payTypes)
@@ -770,7 +770,7 @@ namespace Zentin.Payment.Common.Utils
 
                                     if (!string.IsNullOrWhiteSpace(item.Alias))
                                     {
-                                        // 创建画笔对象
+                                        // Create a paint object
                                         using (var paint = new SKPaint
                                         {
                                             TextSize = 25,
@@ -780,7 +780,7 @@ namespace Zentin.Payment.Common.Utils
                                             Typeface = simsunTypeface,
                                         })
                                         {
-                                            // 在画布上绘制文本
+                                            // Draw text on the canvas
                                             pagLogoCanvas.DrawText(item.Alias, payLogoWidth / 2, payLogoWidth + (payLogoHeight - payLogoWidth) / 2, paint);
                                         }
                                     }
@@ -802,7 +802,7 @@ namespace Zentin.Payment.Common.Utils
                     }
                 }
 
-                // 将绘制的图像保存到内存流中
+                // Save the drawn image to a memory stream
                 using (var image = SKImage.FromBitmap(bitmap))
                 using (var data = image.Encode(SKEncodedImageFormat.Jpeg, 100))
                 {

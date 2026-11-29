@@ -1,16 +1,16 @@
 ﻿namespace Zentin.Payment.SDK.Exceptions
 {
     /// <summary>
-    /// AgPay异常抽象类 
+    /// Abstract base class for AgPay exceptions 
     /// </summary>
     public abstract class AgPayException : Exception
     {
         public int StatusCode { get; private set; }
 
         /// <summary>
-        /// 初始化
+        /// Initializes a new instance
         /// </summary>
-        /// <param name="errorMessage">错误信息</param>
+        /// <param name="errorMessage">Error message</param>
         public AgPayException(string errorMessage)
             : base(errorMessage)
         {

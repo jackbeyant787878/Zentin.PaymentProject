@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application
 {
     /// <summary>
-    /// 抽象类 isv参数定义
+    /// Abstract class: ISV params definition
     /// </summary>
     public abstract class IsvParams
     {
@@ -12,7 +12,7 @@
         }
 
         /// <summary>
-        /// 敏感数据脱敏
+        /// Mask sensitive data
         /// </summary>
         /// <returns></returns>
         public abstract string DeSenData();

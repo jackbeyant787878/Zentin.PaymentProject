@@ -4,22 +4,22 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.AllinPay
 {
     /// <summary>
-    /// 通联 配置信息
+    /// Allinpay configuration
     /// </summary>
     public class AllinPayNormalMchParams : NormalMchParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
         /// <summary>
-        /// 签名类型
+        /// Signature type
         /// </summary>
         public string SignType { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string Cusid { get; set; }
 
@@ -29,22 +29,22 @@ namespace Zentin.Payment.Application.AllinPay
         public string AppId { get; set; }
 
         /// <summary>
-        /// 应用私钥
+        /// Application private key
         /// </summary>
         public string PrivateKey { get; set; }
 
         /// <summary>
-        /// 通联公钥
+        /// Allinpay public key
         /// </summary>
         public string PublicKey { get; set; }
 
         /// <summary>
-        /// 微信渠道号[服务商通过海科在(微信)申请的渠道编号]
+        /// WeChat channel number [channel number the ISV applied for at WeChat via Haike]
         /// </summary>
         public string ChannelNoWx { get; set; }
 
         /// <summary>
-        /// 支付宝渠道号[服务商自行申请的支付宝渠道号(PID)]
+        /// Alipay channel number [Alipay channel number (PID) the ISV applied for on its own]
         /// </summary>
         public string ChannelNoAli { get; set; }
 

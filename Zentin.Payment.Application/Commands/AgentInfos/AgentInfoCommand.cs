@@ -6,182 +6,182 @@ namespace Zentin.Payment.Application.Commands.AgentInfos
     public abstract class AgentInfoCommand : CommandBase
     {
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 代理商名称
+        /// Agent name
         /// </summary>
         public string AgentName { get; set; }
 
         /// <summary>
-        /// 代理商简称
+        /// Agent short name
         /// </summary>
         public string AgentShortName { get; set; }
 
         /// <summary>
-        /// 代理商类型: 1-个人, 2-企业
+        /// Agent type: 1-individual, 2-enterprise
         /// </summary>
         public byte AgentType { get; set; }
 
         /// <summary>
-        /// 等级: 1-一级, 2-二级, 3-三级 ...
+        /// Level: 1-first tier, 2-second tier, 3-third tier ...
         /// </summary>
         public byte Level { get; set; }
 
         /// <summary>
-        /// 上级代理商号
+        /// Parent agent number
         /// </summary>
         public string Pid { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 联系人姓名
+        /// Contact name
         /// </summary>
         public string ContactName { get; set; }
 
         /// <summary>
-        /// 联系人手机号
+        /// Contact mobile number
         /// </summary>
         public string ContactTel { get; set; }
 
         /// <summary>
-        /// 联系人邮箱
+        /// Contact email
         /// </summary>
         public string ContactEmail { get; set; }
 
         /// <summary>
-        /// 是否允许发展下级: 0-否, 1-是
+        /// Whether developing sub-agents is allowed: 0-no, 1-yes
         /// </summary>
         public byte AddAgentFlag { get; set; }
 
         /// <summary>
-        /// 支付密码
+        /// Payment password
         /// </summary>
         public string Sipw { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-正常
+        /// State: 0-disabled, 1-active
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         public string Remark { get; set; }
 
         /// <summary>
-        /// 初始用户ID（创建代理商时，允许代理商登录的用户）
+        /// Initial user ID (the user allowed to log in for the agent when the agent is created)
         /// </summary>
         public long InitUserId { get; set; }
 
         /// <summary>
-        /// 账户类型: ALIPAY_CASH-支付宝转账, WX_CASH-微信零钱, BANK_CARD-银行卡
+        /// Account type: ALIPAY_CASH-Alipay transfer, WX_CASH-WeChat balance, BANK_CARD-bank card
         /// </summary>
         public string SettAccountType { get; set; }
 
         /// <summary>
-        /// 结算账户名
+        /// Settlement account name
         /// </summary>
         public string SettAccountName { get; set; }
 
         /// <summary>
-        /// 结算人手机号
+        /// Settlement contact mobile number
         /// </summary>
         public string SettAccountTelphone { get; set; }
 
         /// <summary>
-        /// 结算账号
+        /// Settlement account number
         /// </summary>
         public string SettAccountNo { get; set; }
 
         /// <summary>
-        /// 开户行名称
+        /// Bank name
         /// </summary>
         public string SettAccountBank { get; set; }
 
         /// <summary>
-        /// 提现配置类型: 1-使用系统默认, 2-自定义
+        /// Withdrawal config type: 1-system default, 2-custom
         /// </summary>
         public byte CashoutFeeRuleType { get; set; }
 
         /// <summary>
-        /// 提现手续费规则
+        /// Withdrawal fee rule
         /// </summary>
         public string CashoutFeeRule { get; set; }
 
         /// <summary>
-        /// 营业执照照片
+        /// Business license photo
         /// </summary>
         public string LicenseImg { get; set; }
 
         /// <summary>
-        /// 开户许可证照片
+        /// Account opening permit photo
         /// </summary>
         public string PermitImg { get; set; }
 
         /// <summary>
-        /// 营业执照照片
+        /// Business license photo
         /// </summary>
         public string Idcard1Img { get; set; }
 
         /// <summary>
-        /// 营业执照照片
+        /// Business license photo
         /// </summary>
         public string Idcard2Img { get; set; }
 
         /// <summary>
-        /// 营业执照照片
+        /// Business license photo
         /// </summary>
         public string IdcardInHandImg { get; set; }
 
         /// <summary>
-        /// 营业执照照片
+        /// Business license photo
         /// </summary>
         public string BankCardImg { get; set; }
 
         /// <summary>
-        /// 不可用金额
+        /// Unavailable amount
         /// </summary>
         public long UnAmount { get; set; }
 
         /// <summary>
-        /// 钱包余额
+        /// Wallet balance
         /// </summary>
         public long BalanceAmount { get; set; }
 
         /// <summary>
-        /// 在途佣金
+        /// In-flight commission
         /// </summary>
         public long AuditProfitAmount { get; set; }
 
         /// <summary>
-        /// 冻结金额
+        /// Frozen amount
         /// </summary>
         public long FreezeAmount { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

@@ -5,7 +5,7 @@ using Zentin.Payment.Application.Contracts;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付接口配置参数表
+    /// Pay interface config parameters
     /// </summary>
     public class PayInterfaceConfigDto : ExtensibleDto
     {
@@ -15,102 +15,102 @@ namespace Zentin.Payment.Application.Dto
         public long? Id { get; set; }
 
         /// <summary>
-        /// 账号类型:ISV-服务商, ISV_OAUTH2-服务商oauth2, AGENT-代理商, MCH_APP-商户应用, MCH_APP_OAUTH2-商户应用oauth2
+        /// Account type: ISV-ISV, ISV_OAUTH2-ISV oauth2, AGENT-agent, MCH_APP-merchant app, MCH_APP_OAUTH2-merchant app oauth2
         /// </summary>
         public string InfoType { get; set; }
 
         /// <summary>
-        /// 服务商或商户No
+        /// ISV or merchant number
         /// </summary>
         public string InfoId { get; set; }
 
         /// <summary>
-        /// 支付接口
+        /// Pay interface
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 接口配置参数,json字符串
+        /// Interface config parameters, JSON string
         /// </summary>
         public string IfParams { get; set; }
 
         /// <summary>
-        /// 结算周期（自然日）
+        /// Settlement cycle (calendar days)
         /// </summary>
         public byte SettHoldDay { get; set; }
 
         /// <summary>
-        /// 支付接口费率
+        /// Pay interface fee rate
         /// </summary>
         public decimal? IfRate { get; set; }
 
         /// <summary>
-        /// 是否开启进件: 0-关闭, 1-开启
+        /// Whether applyment is enabled: 0-off, 1-on
         /// </summary>
         public byte IsOpenApplyment { get; set; }
 
         /// <summary>
-        /// 是否开启提现: 0-关闭, 1-开启
+        /// Whether withdrawal is enabled: 0-off, 1-on
         /// </summary>
         public byte IsOpenCashout { get; set; }
 
         /// <summary>
-        /// 是否开启对账: 0-关闭, 1-开启
+        /// Whether bill checking is enabled: 0-off, 1-on
         /// </summary>
         public byte IsOpenCheckBill { get; set; }
 
         /// <summary>
-        /// 对账过滤子商户
+        /// Sub-merchants excluded from bill checking
         /// </summary>
         public string IgnoreCheckBillMchNos { get; set; }
 
         /// <summary>
-        /// oauth2配置Id
+        /// OAuth2 config ID
         /// </summary>
         public string Oauth2InfoId { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         public string Remark { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long? CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新者用户ID
+        /// Updater user ID
         /// </summary>
         public long? UpdatedUid { get; set; }
 
         /// <summary>
-        /// 更新者姓名
+        /// Updater name
         /// </summary>
         public string UpdatedBy { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
 
         /// <summary>
-        /// 类型: 1-普通商户, 2-特约商户(服务商模式)
+        /// Type: 1-normal merchant, 2-special merchant (ISV mode)
         /// </summary>
         public byte? MchType { get; set; }
     }

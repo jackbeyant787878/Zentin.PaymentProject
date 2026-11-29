@@ -39,15 +39,41 @@ namespace Zentin.Payment.Application.Services
             return json.ToString(Newtonsoft.Json.Formatting.None);
         }
 
+        // Donor QueryRefundOrderRS.cs:9-85 field set + PayMchNotifyService.RefundOrderNotifyAsync:116-146
+        public static string BuildSignedJsonBody(RefundOrder refund, string appSecret)
+        {
+            var json = new JObject
+            {
+                ["RefundOrderId"] = refund.RefundOrderId,
+                ["PayOrderId"] = refund.PayOrderId,
+                ["MchNo"] = refund.MchNo,
+                ["AppId"] = refund.AppId,
+                ["MchRefundNo"] = refund.MchRefundNo,
+                ["PayAmount"] = refund.PayAmount,
+                ["RefundAmount"] = refund.RefundAmount,
+                ["Currency"] = refund.Currency,
+                ["State"] = (byte)refund.State,
+                ["ChannelOrderNo"] = refund.ChannelOrderNo,
+                ["ErrCode"] = refund.ErrCode,
+                ["ErrMsg"] = refund.ErrMsg,
+                ["ExtParam"] = refund.ExtParam,
+                ["SuccessTime"] = ToUnixSeconds(refund.SuccessTime),
+                ["CreatedAt"] = ToUnixSeconds(refund.CreatedOnUtc),
+                ["reqTime"] = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+            };
+            json["sign"] = GetSign(json, appSecret);
+            return json.ToString(Newtonsoft.Json.Formatting.None);
+        }
+
         private static long? ToUnixSeconds(DateTime? value)
         {
             if (value == null) return null;
-            // EF 取回的 DateTime Kind 为 Unspecified，须显式标记 UTC 再转 epoch
+            // DateTime values loaded by EF have Kind Unspecified; must explicitly mark UTC before converting to epoch
             return new DateTimeOffset(DateTime.SpecifyKind(value.Value, DateTimeKind.Utc)).ToUnixTimeSeconds();
         }
 
-        // 供体 AgPayUtil.GetStrSort/GetSign 原样移植：
-        // 跳过 null/空串/sign，默认字符串比较器排序，"&" 连接后直接追加 "key={secret}"（无 "&" 分隔），MD5 大写
+        // Donor AgPayUtil.GetStrSort/GetSign ported as-is:
+        // skip null/empty/sign, sort with the default string comparer, join with "&" then append "key={secret}" directly (no "&" separator), MD5 uppercase
         private static string GetSign(JObject json, string appSecret)
         {
             var sorted = json.Properties()

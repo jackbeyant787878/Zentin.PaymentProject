@@ -5,56 +5,56 @@ namespace Zentin.Payment.Common.Utils
     public class RandomUtil
     {
         /// <summary>
-        /// 用于随机选的数字
+        /// Digits used for random selection
         /// </summary>
         public const string BASE_NUMBER = "0123456789";
 
         /// <summary>
-        /// 用于随机选的字符
+        /// Characters used for random selection
         /// </summary>
         public const string BASE_CHAR = "abcdefghijklmnopqrstuvwxyz";
 
         /// <summary>
-        /// 用于随机选的字符和数字
+        /// Characters and digits used for random selection
         /// </summary>
         public const string BASE_CHAR_NUMBER = "abcdefghijklmnopqrstuvwxyz0123456789";
 
         /// <summary>
-        /// 获得一个随机的字符串（只包含数字和字符）
+        /// Get a random string (digits and letters only)
         /// </summary>
-        /// <param name="length">字符串的长度</param>
-        /// <returns>随机字符串</returns>
+        /// <param name="length">the length of the string</param>
+        /// <returns>the random string</returns>
         public static string RandomString(int length)
         {
             return RandomString(BASE_CHAR_NUMBER, length);
         }
 
         /// <summary>
-        /// 获得一个随机的字符串（只包含数字和大写字符）
+        /// Get a random string (digits and uppercase letters only)
         /// </summary>
-        /// <param name="length">字符串的长度</param>
-        /// <returns>随机字符串</returns>
+        /// <param name="length">the length of the string</param>
+        /// <returns>the random string</returns>
         public static string RandomStringUpper(int length)
         {
             return RandomString(BASE_CHAR_NUMBER, length).ToUpper();
         }
 
         /// <summary>
-        /// 获得一个只包含数字的字符串
+        /// Get a string containing digits only
         /// </summary>
-        /// <param name="length">字符串的长度</param>
-        /// <returns>随机字符串</returns>
+        /// <param name="length">the length of the string</param>
+        /// <returns>the random string</returns>
         public static string RandomNumbers(int length)
         {
             return RandomString(BASE_NUMBER, length);
         }
 
         /// <summary>
-        /// 获得一个随机的字符串
+        /// Get a random string
         /// </summary>
-        /// <param name="baseString">随机字符选取的样本</param>
-        /// <param name="length">字符串的长度</param>
-        /// <returns>随机字符串</returns>
+        /// <param name="baseString">the sample to pick random characters from</param>
+        /// <param name="length">the length of the string</param>
+        /// <returns>the random string</returns>
         public static string RandomString(string baseString, int length)
         {
             if (string.IsNullOrWhiteSpace(baseString))
@@ -82,11 +82,11 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 通过Linq方法获得一个随机的字符串
+        /// Get a random string via LINQ
         /// </summary>
-        /// <param name="baseString">随机字符选取的样本</param>
-        /// <param name="length">字符串的长度</param>
-        /// <returns>随机字符串</returns>
+        /// <param name="baseString">the sample to pick random characters from</param>
+        /// <param name="length">the length of the string</param>
+        /// <returns>the random string</returns>
         public static string RandomStringByLinq(string baseString, int length)
         {
             if (string.IsNullOrWhiteSpace(baseString))

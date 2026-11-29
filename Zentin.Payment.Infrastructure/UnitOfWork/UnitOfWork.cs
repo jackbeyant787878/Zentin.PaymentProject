@@ -35,11 +35,11 @@ namespace Zentin.Payment.Infrastructure.UnitOfWork
                 return await _dbContext.SaveChangesAsync(cancellationToken);
 
             var result = 0;
-            // EnableRetryOnFailure 的执行策略不允许裸用户事务，须整体包进策略以支持瞬时故障重试
+            // EnableRetryOnFailure's execution strategy disallows bare user transactions; wrap everything in the strategy to support transient-fault retries
             var strategy = _dbContext.Database.CreateExecutionStrategy();
             await strategy.ExecuteAsync(async () =>
             {
-                // outbox 与业务写入同事务：要么都提交要么都回滚（ADR-0006）
+                // Outbox and business writes share one transaction: both commit or both roll back (ADR-0006)
                 await using var transaction = _dbContext.Database.BeginTransaction(_capPublisher, autoCommit: false);
                 result = await _dbContext.SaveChangesAsync(cancellationToken);
 
@@ -57,7 +57,7 @@ namespace Zentin.Payment.Infrastructure.UnitOfWork
                 await transaction.CommitAsync(cancellationToken);
             });
 
-            // 进程内订阅者在提交之后派发，确保看到已提交状态
+            // In-process subscribers are dispatched after commit so they see committed state
             foreach (var @event in domainEvents)
                 await _publisher.Publish(new DomainEventNotification(@event), cancellationToken);
 
@@ -96,7 +96,7 @@ namespace Zentin.Payment.Infrastructure.UnitOfWork
             return events;
         }
 
-        // 显式映射表，禁止反射扫描（铁律 5 精神）；新领域事件需要出站时在此登记
+        // Explicit mapping table; reflection scanning is forbidden (spirit of iron rule 5); register new domain events here when they need outbound publishing
         private static (string Topic, object Payload, TimeSpan? Delay)? MapToIntegrationEvent(IDomainEvent @event) => @event switch
         {
             PayOrderPaidDomainEvent paid => (IntegrationEventTopics.PayOrderPaid,
@@ -105,19 +105,25 @@ namespace Zentin.Payment.Infrastructure.UnitOfWork
                 new MchNotifyDispatchIntegrationEvent(created.NotifyId), null),
             MchNotifyAttemptedDomainEvent attempted => (IntegrationEventTopics.MchNotifyDispatch,
                 new MchNotifyDispatchIntegrationEvent(attempted.NotifyId), TimeSpan.FromSeconds(attempted.DelaySeconds)),
+            RefundOrderCreatedDomainEvent refundCreated => (IntegrationEventTopics.RefundOrderCreated,
+                new RefundOrderCreatedIntegrationEvent(refundCreated.RefundOrderId, refundCreated.PayOrderId, refundCreated.RefundAmount, refundCreated.OccurredOnUtc), null),
+            RefundSuccessDomainEvent refundSuccess => (IntegrationEventTopics.RefundOrderSuccess,
+                new RefundOrderSuccessIntegrationEvent(refundSuccess.RefundOrderId, refundSuccess.PayOrderId, refundSuccess.RefundAmount, refundSuccess.OccurredOnUtc), null),
+            RefundFailedDomainEvent refundFailed => (IntegrationEventTopics.RefundOrderFailed,
+                new RefundOrderFailedIntegrationEvent(refundFailed.RefundOrderId, refundFailed.PayOrderId, refundFailed.RefundAmount, refundFailed.ErrCode, refundFailed.ErrMsg, refundFailed.OccurredOnUtc), null),
             _ => null
         };
 
         public void Dispose()
         {
             _transaction?.Dispose();
-            // DbContext 由 DI 容器（对象池）管理生命周期，此处不得手动释放
+            // DbContext lifetime is managed by the DI container (object pool); do not dispose it manually here
         }
 
         public async ValueTask DisposeAsync()
         {
             if (_transaction != null) await _transaction.DisposeAsync();
-            // DbContext 由 DI 容器（对象池）管理生命周期，此处不得手动释放
+            // DbContext lifetime is managed by the DI container (object pool); do not dispose it manually here
         }
 
         public async Task<bool> CommitAsync()

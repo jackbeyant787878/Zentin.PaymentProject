@@ -4,43 +4,43 @@ using Newtonsoft.Json.Linq;
 namespace Zentin.Payment.Common.Utils
 {
     /// <summary>
-    /// [ 通用树状结构构造器 ]
-    /// 解决： 将数据库查询到的多行List， 转换为层级关系的树状结构。
-    /// 使用方式：
-    ///     1. 先将查询的到对象List转换为JSONObject List，
-    ///        在转换过程中JSONObject中必须包含 [id, pid](字段名称可自定义) 【！！必须是String类型！！】 ；
-    ///     2. 使用构造函数创建对象，参数为转换好的对象， 如果自定义字段key 则将字段名称一并传入；
-    ///     3. 使用buildTreeString() 或者 buildTreeObject() 生成所需对象；
+    /// [ Generic tree structure builder ]
+    /// Purpose: convert a multi-row List queried from the database into a hierarchical tree structure.
+    /// Usage:
+    ///     1. First convert the queried object List into a JSONObject List;
+    ///        during conversion each JSONObject must contain [id, pid] (field names customizable) [!!must be String type!!];
+    ///     2. Create the object via the constructor with the converted list; if field keys are customized, pass the field names as well;
+    ///     3. Use buildTreeString() or buildTreeObject() to produce the desired result;
     /// </summary>
     public class TreeDataBuilder
     {
         /// <summary>
-        /// 所有数据集合
+        /// All data collection
         /// </summary>
         private JArray Nodes { get; set; }
 
         /// <summary>
-        /// 默认数据中的主键key
+        /// Primary key field name in the data by default
         /// </summary>
         private readonly string idName = "id";
 
         /// <summary>
-        /// 默认数据中的父级id的key
+        /// Parent id field name in the data by default
         /// </summary>
         private readonly string pidName = "pid";
 
         /// <summary>
-        /// 默认数据中的子类对象key
+        /// Children object field name in the data by default
         /// </summary>
         private readonly string childrenName = "children";
 
         /// <summary>
-        /// 排序字段， 默认按照ID排序
+        /// Sort field; defaults to sorting by ID
         /// </summary>
         private readonly string sortName = "id";
 
         /// <summary>
-        /// 默认按照升序排序
+        /// Sort ascending by default
         /// </summary>
         private readonly bool isAsConstantsort = true;
 
@@ -53,13 +53,13 @@ namespace Zentin.Payment.Common.Utils
         {
             this.Nodes = nodes;
             this.idName = idName;
-            this.sortName = idName;  //排序字段，按照idName
+            this.sortName = idName;  // sort field, per idName
             this.pidName = pidName;
             this.childrenName = childrenName;
         }
 
         /// <summary>
-        /// 自定义字段 + 排序标志
+        /// Custom fields + sort flag
         /// </summary>
         /// <param name="nodes"></param>
         /// <param name="idName"></param>
@@ -78,7 +78,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 构建JSON树形结构
+        /// Build the JSON tree structure
         /// </summary>
         /// <returns></returns>
         public string BuildTreeString()
@@ -87,31 +87,31 @@ namespace Zentin.Payment.Common.Utils
             return JsonConvert.SerializeObject(nodeTree);
         }
 
-        // 构建树形结构
+        // Build the tree structure
         public List<JObject> BuildTreeObject()
         {
 
-            //定义待返回的对象
+            // Define the object to return
             List<JObject> resultNodes = new List<JObject>();
 
-            //获取所有的根节点 （考虑根节点有多个的情况， 将根节点单独处理）
+            // Get all root nodes (multiple roots are possible, so handle them separately)
             List<JObject> rootNodes = GetRootNodes();
 
-            ListSort(rootNodes); //排序
+            ListSort(rootNodes); // sort
 
-            //遍历根节点对象
+            // Iterate over the root nodes
             foreach (JObject rootNode in rootNodes)
             {
 
-                BuildChildNodes(rootNode); //递归查找子节点并设置
+                BuildChildNodes(rootNode); // recursively find and set child nodes
 
-                resultNodes.Add(rootNode); //添加到对象信息
+                resultNodes.Add(rootNode); // add to the result
             }
             return resultNodes;
         }
 
         /// <summary>
-        /// 递归查找并赋值子节点
+        /// Recursively find and assign child nodes
         /// </summary>
         /// <param name="node"></param>
         private void BuildChildNodes(JObject node)
@@ -124,13 +124,13 @@ namespace Zentin.Payment.Common.Utils
                     BuildChildNodes(child);
                 }
 
-                ListSort(children); //排序
+                ListSort(children); // sort
                 node.Add(childrenName, JArray.FromObject(children));
             }
         }
 
         /// <summary>
-        /// 查找当前节点的子节点
+        /// Find the child nodes of the current node
         /// </summary>
         /// <param name="currentNode"></param>
         /// <returns></returns>
@@ -148,7 +148,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 判断是否为根节点
+        /// Determine whether the node is a root node
         /// </summary>
         /// <param name="node"></param>
         /// <returns></returns>
@@ -167,7 +167,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 获取集合中所有的根节点
+        /// Get all root nodes in the collection
         /// </summary>
         /// <returns></returns>
         private List<JObject> GetRootNodes()
@@ -184,7 +184,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 将list进行排序
+        /// Sort the list
         /// </summary>
         /// <param name="list"></param>
         private void ListSort(List<JObject> list)
@@ -207,7 +207,7 @@ namespace Zentin.Payment.Common.Utils
 
                 if (!isAsConstantsort)
                 {
-                    //倒序， 取反数
+                    // descending: negate the result
                     return -result;
                 }
 

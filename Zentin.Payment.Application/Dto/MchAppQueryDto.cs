@@ -5,32 +5,32 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户应用表
+    /// Merchant app query
     /// </summary>
     public class MchAppQueryDto : PagedQuery
     {
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 应用名称
+        /// App name
         /// </summary>
         public string AppName { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 应用状态: 0-停用, 1-正常
+        /// App state: 0-disabled, 1-normal
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         [BindNever]
         public string Remark { get; set; }

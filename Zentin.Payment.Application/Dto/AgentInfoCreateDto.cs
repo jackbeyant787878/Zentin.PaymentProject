@@ -1,27 +1,27 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 代理商信息表
+    /// Agent info create DTO
     /// </summary>
     public class AgentInfoCreateDto : AgentInfoDto
     {
         /// <summary>
-        /// 初始用户ID（创建代理商时，允许代理商登录的用户）
+        /// Initial user ID (the user allowed to log in as the agent when the agent is created)
         /// </summary>
         public string LoginUsername { get; set; }
 
         /// <summary>
-        /// 密码类型
+        /// Password type
         /// </summary>
         public string PasswordType { get; set; }
 
         /// <summary>
-        /// 登录密码
+        /// Login password
         /// </summary>
         public string LoginPassword { get; set; }
 
         /// <summary>
-        /// 是否发送开通提醒
+        /// Whether to send an activation notification
         /// </summary>
         public byte IsNotify { get; set; }
     }

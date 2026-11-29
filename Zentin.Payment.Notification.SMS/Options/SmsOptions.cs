@@ -10,7 +10,7 @@
         public int? IntervalSeconds { get; set; }
 
         /// <summary>
-        /// used sms service type：aliyunSms used
+        /// SMS service type in use (e.g. aliyunSms)
         /// </summary>
         public string SmsUseType { get; set; }
 

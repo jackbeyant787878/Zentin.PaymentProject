@@ -6,22 +6,22 @@ namespace Zentin.Payment.Common.Response
     public class ApiRes
     {
         /// <summary>
-        /// 业务响应码
+        /// Business response code
         /// </summary>
         public int Code { get; set; }
 
         /// <summary>
-        /// 业务响应信息
+        /// Business response message
         /// </summary>
         public string Msg { get; set; }
 
         /// <summary>
-        /// 数据对象
+        /// Data object
         /// </summary>
         public object Data { get; set; }
 
         /// <summary>
-        /// 签名值
+        /// Signature value
         /// </summary>
         public string Sign { get; set; }
 
@@ -36,7 +36,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 业务处理成功
+        /// Business processing succeeded
         /// </summary>
         /// <returns></returns>
         public static ApiRes Ok()
@@ -45,7 +45,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 业务处理成功
+        /// Business processing succeeded
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
@@ -55,7 +55,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 业务处理成功, 自动签名
+        /// Business processing succeeded, with automatic signing
         /// </summary>
         /// <param name="data"></param>
         /// <param name="mchKey"></param>
@@ -72,7 +72,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 业务处理成功, 返回简单json格式
+        /// Business processing succeeded, returning a simple JSON object
         /// </summary>
         /// <param name="key"></param>
         /// <param name="val"></param>
@@ -83,7 +83,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 业务处理失败
+        /// Business processing failed
         /// </summary>
         /// <param name="apiCode"></param>
         /// <param name="args"></param>
@@ -94,7 +94,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 业务处理失败
+        /// Business processing failed
         /// </summary>
         /// <param name="apiCode"></param>
         /// <param name="data"></param>
@@ -110,7 +110,7 @@ namespace Zentin.Payment.Common.Response
         }
 
         /// <summary>
-        /// 自定义错误信息, 原封不用的返回输入的错误信息
+        /// Custom error message; returns the given error message unchanged
         /// </summary>
         /// <param name="customMsg"></param>
         /// <returns></returns>

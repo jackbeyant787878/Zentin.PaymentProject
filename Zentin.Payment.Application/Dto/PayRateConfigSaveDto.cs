@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付费率信息表
+    /// Pay fee rate save DTO
     /// </summary>
     public class PayRateConfigSaveDto
     {

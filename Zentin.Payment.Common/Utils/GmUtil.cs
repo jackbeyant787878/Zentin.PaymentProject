@@ -16,20 +16,20 @@ using System.Text;
 namespace Zentin.Payment.Common.Utils
 {
     /// <summary>
-    /// 国密SM2
+    /// Chinese national cryptography (GM) SM2
     /// 
-    /// 用BC的注意点：
-    /// 这个版本的BC对SM3withSM2的结果为asn1格式的r和s，如果需要直接拼接的r||s需要自己转换。下面rsAsn1ToPlainByteArray、rsPlainByteArrayToAsn1就在干这事。
-    /// 这个版本的BC对SM2的结果为C1||C2||C3，据说为旧标准，新标准为C1||C3||C2，用新标准的需要自己转换。下面（被注释掉的）changeC1C2C3ToC1C3C2、changeC1C3C2ToC1C2C3就在干这事。java版的高版本有加上C1C3C2，Constantsharp版没准以后也会加，但目前还没有，java版的目前可以初始化时“ SM2Engine sm2Engine = new SM2Engine(SM2Engine.Mode.C1C3C2);”。
+    /// Notes on using BC:
+    /// This version of BC produces SM3withSM2 results as ASN.1-format r and s; if you need directly concatenated r||s, convert it yourself. rsAsn1ToPlainByteArray and rsPlainByteArrayToAsn1 below do exactly that.
+    /// This version of BC produces SM2 results as C1||C2||C3, reportedly the old standard; the new standard is C1||C3||C2, which requires manual conversion. The (commented-out) changeC1C2C3ToC1C3C2 and changeC1C3C2ToC1C2C3 below do exactly that. Newer Java versions have added C1C3C2; the Constantsharp version may add it later but does not have it yet. In the Java version you can currently initialize with " SM2Engine sm2Engine = new SM2Engine(SM2Engine.Mode.C1C3C2);".
     /// 
-    /// 依赖：Portable.BouncyCastle 1.9.0+ 版本
+    /// Dependency: Portable.BouncyCastle 1.9.0+
     /// https://www.cnblogs.com/runliuv/p/17610966.html
     /// </summary>
     public class GmUtil
     {
         private static X9ECParameters X9EC_PARAMS = GMNamedCurves.GetByName("sm2p256v1");
         private static ECDomainParameters ECDOMAIN_PARAMS = new ECDomainParameters(X9EC_PARAMS.Curve, X9EC_PARAMS.G, X9EC_PARAMS.N);
-        private static readonly byte[] DEFAULT_UID = new byte[] { 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38 };// 默认值：1234567812345678
+        private static readonly byte[] DEFAULT_UID = new byte[] { 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38 };// default value: 1234567812345678
 
         /// <summary>
         /// 
@@ -37,7 +37,7 @@ namespace Zentin.Payment.Common.Utils
         /// <param name="msg"></param>
         /// <param name="userId"></param>
         /// <param name="privateKey"></param>
-        /// <returns>r||s，直接拼接byte数组的rs</returns>
+        /// <returns>r||s, rs as a directly concatenated byte array</returns>
         public static byte[] SignSm3WithSm2(byte[] msg, byte[] userId, AsymmetricKeyParameter privateKey)
         {
             return RsAsn1ToPlainByteArray(SignSm3WithSm2Asn1Rs(msg, userId, privateKey));
@@ -72,7 +72,7 @@ namespace Zentin.Payment.Common.Utils
         /// </summary>
         /// <param name="msg"></param>
         /// <param name="userId"></param>
-        /// <param name="rs">rs r||s，直接拼接byte数组的rs</param>
+        /// <param name="rs">rs r||s, rs as a directly concatenated byte array</param>
         /// <param name="publicKey"></param>
         /// <returns></returns>
         public static bool VerifySm3WithSm2(byte[] msg, byte[] userId, byte[] rs, AsymmetricKeyParameter publicKey)
@@ -107,13 +107,13 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// bc加解密使用旧标c1||c2||c3，此方法在加密后调用，将结果转化为c1||c3||c2
+        /// BC encryption/decryption uses the old standard c1||c2||c3; this method is called after encryption to convert the result to c1||c3||c2
         /// </summary>
         /// <param name="c1c2c3"></param>
         /// <returns></returns>
         private static byte[] ChangeC1C2C3ToC1C3C2(byte[] c1c2c3)
         {
-            int c1Len = (X9EC_PARAMS.Curve.FieldSize + 7) / 8 * 2 + 1; //sm2p256v1的这个固定65。可看GMNamedCurves、ECCurve代码。
+            int c1Len = (X9EC_PARAMS.Curve.FieldSize + 7) / 8 * 2 + 1; // fixed at 65 for sm2p256v1. See the GMNamedCurves and ECCurve code.
             const int c3Len = 32; //new SM3Digest().getDigestSize();
             byte[] result = new byte[c1c2c3.Length];
             Buffer.BlockCopy(c1c2c3, 0, result, 0, c1Len); //c1
@@ -123,13 +123,13 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// bc加解密使用旧标c1||c3||c2，此方法在解密前调用，将密文转化为c1||c2||c3再去解密
+        /// BC encryption/decryption uses the old standard c1||c3||c2; this method is called before decryption to convert the ciphertext to c1||c2||c3 before decrypting
         /// </summary>
         /// <param name="c1c3c2"></param>
         /// <returns></returns>
         private static byte[] ChangeC1C3C2ToC1C2C3(byte[] c1c3c2)
         {
-            int c1Len = (X9EC_PARAMS.Curve.FieldSize + 7) / 8 * 2 + 1; //sm2p256v1的这个固定65。可看GMNamedCurves、ECCurve代码。
+            int c1Len = (X9EC_PARAMS.Curve.FieldSize + 7) / 8 * 2 + 1; // fixed at 65 for sm2p256v1. See the GMNamedCurves and ECCurve code.
             const int c3Len = 32; //new SM3Digest().GetDigestSize();
             byte[] result = new byte[c1c3c2.Length];
             Buffer.BlockCopy(c1c3c2, 0, result, 0, c1Len); //c1: 0->65
@@ -246,7 +246,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// BC的SM3withSM2签名得到的结果的rs是asn1格式的，这个方法转化成直接拼接r||s
+        /// The rs from BC's SM3withSM2 signing is in ASN.1 format; this method converts it to directly concatenated r||s
         /// </summary>
         /// <param name="rsDer">rsDer rs in asn1 format</param>
         /// <returns>sign result in plain byte array</returns>
@@ -262,7 +262,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// BC的SM3withSM2验签需要的rs是asn1格式的，这个方法将直接拼接r||s的字节数组转化成asn1格式
+        /// The rs required by BC's SM3withSM2 signature verification is in ASN.1 format; this method converts a directly concatenated r||s byte array to ASN.1 format
         /// </summary>
         /// <param name="sign">sign in plain byte array</param>
         /// <returns>rs result in asn1 format</returns>
@@ -324,7 +324,7 @@ namespace Zentin.Payment.Common.Utils
             }
             catch (Exception e)
             {
-                //LogUtil<GmUtil>.Error(file.Name + "读取失败，异常：" + e);
+                //LogUtil<GmUtil>.Error(file.Name + " read failed, exception: " + e);
             }
             finally
             {
@@ -352,7 +352,7 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 字节数组拼接
+        /// Concatenate byte arrays
         /// </summary>
         /// <param name="byteArrays"></param>
         /// <returns></returns>
@@ -368,10 +368,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 密钥派生函数
+        /// Key derivation function
         /// </summary>
         /// <param name="Z"></param>
-        /// <param name="klen">生成klen字节数长度的密钥</param>
+        /// <param name="klen">generate a key of klen bytes</param>
         /// <returns></returns>
         private static byte[] KDF(byte[] Z, int klen)
         {
@@ -444,7 +444,7 @@ namespace Zentin.Payment.Common.Utils
         public static byte[] Sm4EncryptECB(byte[] keyBytes, byte[] plain, string algo)
         {
             if (keyBytes.Length != 16) throw new ArgumentException("err key length");
-            //NoPadding 的情况下需要校验数据长度是16的倍数.
+            //With NoPadding, the data length must be validated as a multiple of 16.
             if (plain.Length % 16 != 0 && algo.Contains("NoPadding")) throw new ArgumentException("err data length");
 
             try
@@ -502,10 +502,10 @@ namespace Zentin.Payment.Common.Utils
             }
         }
         /// <summary>
-        /// cfca官网ConstantsP沙箱导出的sm2文件
+        /// sm2 file exported from the CFCA official ConstantsP sandbox
         /// </summary>
-        /// <param name="pem">二进制原文</param>
-        /// <param name="pwd">密码</param>
+        /// <param name="pem">binary raw content</param>
+        /// <param name="pwd">password</param>
         /// <returns></returns>
         public static Sm2Cert ReadSm2File(byte[] pem, string pwd)
         {
@@ -531,7 +531,7 @@ namespace Zentin.Payment.Common.Utils
                 Asn1OctetString pubKeyX509 = (Asn1OctetString)pubSeq[1];
                 X509Certificate x509 = (X509Certificate)new X509CertificateParser().ReadCertificate(pubKeyX509.GetOctets());
                 sm2Cert.publicKey = x509.GetPublicKey();
-                sm2Cert.certId = x509.SerialNumber.ToString(10); //这里转10进账，有啥其他进制要求的自己改改
+                sm2Cert.certId = x509.SerialNumber.ToString(10); // converted to base 10 here; change it yourself if another base is required
                 return sm2Cert;
             }
             catch (Exception e)
@@ -554,7 +554,7 @@ namespace Zentin.Payment.Common.Utils
 
                 X509Certificate x509 = new X509CertificateParser().ReadCertificate(cert);
                 sm2Cert.publicKey = x509.GetPublicKey();
-                sm2Cert.certId = x509.SerialNumber.ToString(10); //这里转10进账，有啥其他进制要求的自己改改
+                sm2Cert.certId = x509.SerialNumber.ToString(10); // converted to base 10 here; change it yourself if another base is required
                 return sm2Cert;
             }
             catch (Exception e)
@@ -584,7 +584,7 @@ namespace Zentin.Payment.Common.Utils
 
         public void UtilTest()
         {
-            // 随便看看
+            // Just a quick look
             //LogUtil<GmUtil>.Info("GMNamedCurves: ");
             foreach (string e in GMNamedCurves.Names)
             {
@@ -593,25 +593,25 @@ namespace Zentin.Payment.Common.Utils
             //LogUtil<GmUtil>.Info("sm2p256v1 n:" + x9ECParameters.N);
             //LogUtil<GmUtil>.Info("sm2p256v1 nHex:" + Hex.ToHexString(x9ECParameters.N.ToByteArray()));
 
-            // 生成公私钥对 ---------------------
+            // Generate a public/private key pair ---------------------
             AsymmetricCipherKeyPair kp = GmUtil.GenerateKeyPair();
             //LogUtil<GmUtil>.Info("private key d: " + ((ECPrivateKeyParameters)kp.Private).D);
             //LogUtil<GmUtil>.Info("public key q:" + ((ECPublicKeyParameters)kp.Public).Q); //{x, y, zs...}
 
-            //签名验签
+            // Sign and verify signature
             byte[] msg = Encoding.UTF8.GetBytes("message digest");
             byte[] userId = Encoding.UTF8.GetBytes("userId");
             byte[] sig = SignSm3WithSm2(msg, userId, kp.Private);
             //LogUtil<GmUtil>.Info("testSignSm3WithSm2: " + Hex.ToHexString(sig));
             //LogUtil<GmUtil>.Info("testVerifySm3WithSm2: " + VerifySm3WithSm2(msg, userId, sig, kp.Public));
 
-            // 由d生成私钥 ---------------------
+            // Generate the private key from d ---------------------
             BigInteger d = new BigInteger("097b5230ef27c7df0fa768289d13ad4e8a96266f0fcb8de40d5942af4293a54a", 16);
             ECPrivateKeyParameters bcecPrivateKey = GetPrivatekeyFromD(d);
             //LogUtil<GmUtil>.Info("testGetFromD: " + bcecPrivateKey.D.ToString(16));
 
-            //公钥X坐标PublicKeyXHex: 59cf9940ea0809a97b1cbffbb3e9d96d0fe842c1335418280bfc51dd4e08a5d4
-            //公钥Y坐标PublicKeyYHex: 9a7f77c578644050e09a9adc4245d1e6eba97554bc8ffd4fe15a78f37f891ff8
+            // Public key X coordinate PublicKeyXHex: 59cf9940ea0809a97b1cbffbb3e9d96d0fe842c1335418280bfc51dd4e08a5d4
+            // Public key Y coordinate PublicKeyYHex: 9a7f77c578644050e09a9adc4245d1e6eba97554bc8ffd4fe15a78f37f891ff8
             AsymmetricKeyParameter publicKey = GetPublickeyFromX509File(new FileInfo("d:/certs/69629141652.cer"));
             //LogUtil<GmUtil>.Info(publicKey);
             AsymmetricKeyParameter publicKey1 = GetPublickeyFromXY(new BigInteger("59cf9940ea0809a97b1cbffbb3e9d96d0fe842c1335418280bfc51dd4e08a5d4", 16), new BigInteger("9a7f77c578644050e09a9adc4245d1e6eba97554bc8ffd4fe15a78f37f891ff8", 16));
@@ -639,7 +639,7 @@ namespace Zentin.Payment.Common.Utils
             bs = Sm4DecryptECB(key, bs, GmUtil.SM4_ECB_NOPADDING);
             //LogUtil<GmUtil>.Info("testSm4DecEcb: " + Hex.ToHexString(bs));
 
-            //读.sm2文件
+            // Read the .sm2 file
             String sm2 = "MIIDHQIBATBHBgoqgRzPVQYBBAIBBgcqgRzPVQFoBDDW5/I9kZhObxXE9Vh1CzHdZhIhxn+3byBU\nUrzmGRKbDRMgI3hJKdvpqWkM5G4LNcIwggLNBgoqgRzPVQYBBAIBBIICvTCCArkwggJdoAMCAQIC\nBRA2QSlgMAwGCCqBHM9VAYN1BQAwXDELMAkGA1UEBhMCQ04xMDAuBgNVBAoMJ0NoaW5hIEZpbmFu\nY2lhbCBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEbMBkGA1UEAwwSQ0ZDQSBURVNUIFNNMiBPQ0Ex\nMB4XDTE4MTEyNjEwMTQxNVoXDTIwMTEyNjEwMTQxNVowcjELMAkGA1UEBhMCY24xEjAQBgNVBAoM\nCUNGQ0EgT0NBMTEOMAwGA1UECwwFQ1VQUkExFDASBgNVBAsMC0VudGVycHJpc2VzMSkwJwYDVQQD\nDCAwNDFAWnRlc3RAMDAwMTAwMDA6U0lHTkAwMDAwMDAwMTBZMBMGByqGSM49AgEGCCqBHM9VAYIt\nA0IABDRNKhvnjaMUShsM4MJ330WhyOwpZEHoAGfqxFGX+rcL9x069dyrmiF3+2ezwSNh1/6YqfFZ\nX9koM9zE5RG4USmjgfMwgfAwHwYDVR0jBBgwFoAUa/4Y2o9COqa4bbMuiIM6NKLBMOEwSAYDVR0g\nBEEwPzA9BghggRyG7yoBATAxMC8GCConstantsGAQUFBwIBFiNodHRwOi8vd3d3LmNmY2EuY29tLmNuL3Vz\nL3VzLTE0Lmh0bTA4BgNVHR8EMTAvMC2gK6AphidodHRwOi8vdWNybC5jZmNhLmNvbS5jbi9TTTIv\nY3JsNDI4NS5jcmwwCwYDVR0PBAQDAgPoMB0GA1UdDgQWBBREhx9VlDdMIdIbhAxKnGhPx8FcHDAd\nBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwDAYIKoEcz1UBg3UFAANIADBFAiEAgWvQi3h6\niW4jgF4huuXfhWInJmTTYr2EIAdG8V4M8fYCIBixygdmfPL9szcK2pzCYmIb6CBzo5SMv50Odycc\nVfY6";
             bs = Convert.FromBase64String(sm2);
             String pwd = "cfca1234";
@@ -666,47 +666,47 @@ namespace Zentin.Payment.Common.Utils
             byte[] byUserId = Encoding.UTF8.GetBytes(userId);
             String privateKeyHex = "FAB8BBE670FAE338C9E9382B9FB6485225C11A3ECB84C938F10F20A93B6215F0";
             string pubKeyHex = "049EF573019D9A03B16B0BE44FC8A5B4E8E098F56034C97B312282DD0B4810AFC3CC759673ED0FC9B9DC7E6FA38F0E2B121E02654BF37EA6B63FAF2A0D6013EADF";
-            //如果是130位公钥，.NET 使用的话，把开头的04截取掉。
+            // For a 130-character public key used in .NET, strip the leading 04.
             if (pubKeyHex.Length == 130)
             {
                 pubKeyHex = pubKeyHex.Substring(2, 128);
             }
-            //公钥X，前64位
+            // Public key X, first 64 characters
             String x = pubKeyHex.Substring(0, 64);
-            //公钥Y，后64位
+            // Public key Y, last 64 characters
             String y = pubKeyHex.Substring(64);
-            //获取公钥对象
+            // Get the public key object
             AsymmetricKeyParameter publicKey1 = GmUtil.GetPublickeyFromXY(new BigInteger(x, 16), new BigInteger(y, 16));
             BigInteger d = new BigInteger(privateKeyHex, 16);
-            //获取私钥对象，用ECPrivateKeyParameters 或 AsymmetricKeyParameter 都可以
+            // Get the private key object; either ECPrivateKeyParameters or AsymmetricKeyParameter works
             //ECPrivateKeyParameters bcecPrivateKey = GmUtil.GetPrivatekeyFromD(d);
             AsymmetricKeyParameter bcecPrivateKey = GmUtil.GetPrivatekeyFromD(d);
 
             String content = "1234泰酷拉NET";
-            Console.WriteLine("待处理字符串：" + content);
-            //SignSm3WithSm2 是RS，SignSm3WithSm2Asn1Rs 是 asn1
+            Console.WriteLine("String to process: " + content);
+            // SignSm3WithSm2 produces RS; SignSm3WithSm2Asn1Rs produces ASN.1
             byte[] digestByte = GmUtil.SignSm3WithSm2(Encoding.UTF8.GetBytes(content), byUserId, bcecPrivateKey);
             string strSM2 = Convert.ToBase64String(digestByte);
-            Console.WriteLine("SM2加签后：" + strSM2);
+            Console.WriteLine("After SM2 signing: " + strSM2);
 
-            //.NET 验签    
+            // .NET signature verification    
             byte[] byToProc = Convert.FromBase64String(strSM2);
-            //顺序：报文，userId，签名值，公钥。
+            // Order: message, userId, signature value, public key.
             bool verifySign = GmUtil.VerifySm3WithSm2(Encoding.UTF8.GetBytes(content), byUserId, byToProc, publicKey1);
 
-            Console.WriteLine("SM2 验签：" + verifySign.ToString());
+            Console.WriteLine("SM2 signature verification: " + verifySign.ToString());
 
-            //JAVA 签名 .NET验签
-            string javaContent = "1234泰酷拉JJ"; //注意：报文要和JAVA一致
-            Console.WriteLine("javaContent：" + javaContent);
+            // JAVA signing, .NET signature verification
+            string javaContent = "1234泰酷拉JJ"; // Note: the message must match the JAVA side
+            Console.WriteLine("javaContent: " + javaContent);
             string javaSM2 = "MEUCIF5PXxIlF0NmQaUtfIGLbZm4JuYT4bkYyoFMA/eIqVaUAiEAkRT3GkrtY2YtUSF9Ya0jOLRMcMUuHNLiWPTy591vnco=";
 
-            Console.WriteLine("javaSM2签名结果：" + javaSM2);
+            Console.WriteLine("javaSM2 signature result: " + javaSM2);
             byToProc = Convert.FromBase64String(javaSM2);
-            //注意：JAVA HUTOOL - sm2.sign 结果格式是 asn1 的，我们得用 VerifySm3WithSm2Asn1Rs。
+            // Note: JAVA HUTOOL - sm2.sign produces ASN.1 format, so we must use VerifySm3WithSm2Asn1Rs.
             verifySign = GmUtil.VerifySm3WithSm2Asn1Rs(Encoding.UTF8.GetBytes(javaContent), byUserId, byToProc, publicKey1);
 
-            Console.WriteLine("JAVA SM2 验签：" + verifySign.ToString());
+            Console.WriteLine("JAVA SM2 signature verification: " + verifySign.ToString());
         }
     }
 }

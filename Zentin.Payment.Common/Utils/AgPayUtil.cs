@@ -19,39 +19,39 @@ namespace Zentin.Payment.Common.Utils
         public static string AesDecode(string data) => EnDecryptUtil.AESDecryptFromHex(data, AES_KEY);
 
         /// <summary>
-        /// 校验微信/支付宝二维码是否符合规范， 并根据支付类型返回对应的支付方式
+        /// Validate whether the WeChat/Alipay QR code conforms to the spec, and return the corresponding payment way code by payment type
         /// </summary>
-        /// <param name="barCode">条码</param>
+        /// <param name="barCode">the barcode</param>
         /// <returns></returns>
         /// <exception cref="BizException"></exception>
         public static string GetPayWayCodeByBarCode(string barCode)
         {
             if (string.IsNullOrWhiteSpace(barCode))
             {
-                throw new BizException("条码为空");
+                throw new BizException("Barcode is empty");
             }
-            //微信 ： 用户付款码条形码规则：18位纯数字，以10、11、12、13、14、15开头
-            //文档： https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=5_1
+            // WeChat: user payment barcode rule: 18 digits, starting with 10, 11, 12, 13, 14, 15
+            // Doc:https://pay.weixin.qq.com/wiki/doc/api/micropay.php?chapter=5_1
             if (barCode.Length == 18 && new Regex(@"^(10|11|12|13|14|15|16|17|18|19)(.*)").Match(barCode).Success)
             {
                 return Constants.PAY_WAY_CODE.WX_BAR;
             }
-            //支付宝： 25~30开头的长度为16~24位的数字
-            //文档： https://doConstants.open.alipay.com/api_1/alipay.trade.pay/
+            // Alipay: 16-24 digits starting with 25-30
+            // Doc:https://doConstants.open.alipay.com/api_1/alipay.trade.pay/
             else if (barCode.Length >= 16 && barCode.Length <= 24 && new Regex(@"^(25|26|27|28|29|30)(.*)").Match(barCode).Success)
             {
                 return Constants.PAY_WAY_CODE.ALI_BAR;
             }
-            //云闪付： 二维码标准： 19位 + 62开头
-            //文档：https://wenku.baidu.com/view/b2eddcd09a89680203d8ce2f0066f5335a8167fa.html
+            // QuickPass: QR code standard: 19 digits, starting with 62
+            // Doc:https://wenku.baidu.com/view/b2eddcd09a89680203d8ce2f0066f5335a8167fa.html
             else if (barCode.Length == 19 && new Regex(@"^(62)(.*)").Match(barCode).Success)
             {
                 return Constants.PAY_WAY_CODE.YSF_BAR;
             }
             else
             {
-                //暂时不支持的条码类型
-                throw new BizException("不支持的条码");
+                // Unsupported barcode type for now
+                throw new BizException("Unsupported barcode");
             }
         }
 
@@ -68,7 +68,7 @@ namespace Zentin.Payment.Common.Utils
             }
             else
             {
-                throw new BizException("请设置正确的签名类型");
+                throw new BizException("Please set a correct signature type");
             }
         }
 
@@ -79,10 +79,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 计算签名摘要
+        /// Compute the signature digest
         /// </summary>
         /// <param name="param"></param>
-        /// <param name="key">商户秘钥</param>
+        /// <param name="key">the merchant secret key</param>
         /// <returns></returns>
         public static string GetSign(Dictionary<string, object> map, string key)
         {
@@ -104,7 +104,7 @@ namespace Zentin.Payment.Common.Utils
             }
             else
             {
-                throw new BizException("请设置正确的签名类型");
+                throw new BizException("Please set a correct signature type");
             }
         }
 
@@ -121,14 +121,14 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 将JSON中的数据转换成key1=value1&key2=value2的形式，忽略null、空串内容 和 sign字段*
+        /// Convert JSON data into key1=value1&key2=value2 form, ignoring null/empty values and the sign field*
         /// </summary>
         /// <param name="jobjParams"></param>
         /// <returns></returns>
         private static string ConvertSignStringIncludeEmpty(JObject jobjParams)
         {
             var keyValuePairs = jobjParams.ToObject<SortedDictionary<string, object>>();
-            //所有参数进行排序，拼接为 key=value&形式
+            // Sort all parameters and join them as key=value&
             var keyvalues = keyValuePairs.Where(w => !w.Key.Equals("sign") && !string.IsNullOrEmpty(w.Value.ToString()))
                 .OrderBy(o => o.Key)
                 .Select(s => $"{s.Key}={s.Value}");
@@ -153,10 +153,10 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 基于Md5的自定义加密字符串方法。
+        /// Custom MD5-based string encryption method.
         /// </summary>
-        /// <param name="str">要加密的字符串</param>
-        /// <returns>加密后的十六进制的哈希散列（字符串）</returns>
+        /// <param name="str">the string to encrypt</param>
+        /// <returns>the encrypted hexadecimal hash digest (string)</returns>
         private static string Md5(string str, string charset)
         {
             var buffer = Encoding.GetEncoding(charset).GetBytes(str);

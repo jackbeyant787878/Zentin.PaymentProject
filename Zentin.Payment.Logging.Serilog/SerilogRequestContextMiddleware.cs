@@ -9,7 +9,7 @@ namespace AGooday.AgPay.Logging.Serilog
     {
         public async Task InvokeAsync(HttpContext context)
         {
-            // 可选：自定义格式，如带前缀
+            // Optional: custom format, e.g. with a prefix
             var crequestId = "REQ-" + Guid.NewGuid().ToString("N")[..16];
             //var requestId = context.TraceIdentifier;
             using (LogContext.PushProperty("CRequestId", crequestId))

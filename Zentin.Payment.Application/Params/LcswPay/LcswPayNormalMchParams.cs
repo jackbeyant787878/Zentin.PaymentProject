@@ -6,22 +6,22 @@ namespace Zentin.Payment.Application.Params.LcswPay
     public class LcswPayNormalMchParams : NormalMchParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MerchantNo { get; set; }
 
         /// <summary>
-        /// 终端号
+        /// Terminal number
         /// </summary>
         public string TerminalId { get; set; }
 
         /// <summary>
-        /// 令牌标识
+        /// Access token identifier
         /// </summary>
         public string AccessToken { get; set; }
 

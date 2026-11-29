@@ -5,18 +5,18 @@ namespace Zentin.Payment.Application.LesPay
     public class LesPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 商户编号
+        /// Merchant number
         /// </summary>
         public string MerchantId { get; set; }
 
         /// <summary>
-        /// 是否禁止信用卡（默认为不禁用）
+        /// Whether to disable credit cards (not disabled by default)
         /// </summary>
         public byte? LimitPay { get; set; }
 
         /// <summary>
-        /// T0交易标志
-        /// 默认为0，0：d1交易 1：d0交易
+        /// T0 trade flag
+        /// Default 0; 0: d1 trade, 1: d0 trade
         /// </summary>
         public byte? T0 { get; set; }
     }

@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Params
 {
     /// <summary>
-    /// 抽象类 特约商户参数定义
+    /// Abstract class: special merchant (ISV sub-merchant) params definition
     /// </summary>
     public abstract class IsvSubMchParams
     {

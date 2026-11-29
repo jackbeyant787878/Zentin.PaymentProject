@@ -1,167 +1,167 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 转账订单表
+    /// Transfer order
     /// </summary>
     public class TransferOrderDto
     {
         /// <summary>
-        /// 转账订单号
+        /// Transfer order ID
         /// </summary>
         public string TransferId { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         public string MchName { get; set; }
 
         /// <summary>
-        /// 商户简称
+        /// Merchant short name
         /// </summary>
         public string MchShortName { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 代理商名称
+        /// Agent name
         /// </summary>
         public string AgentName { get; set; }
 
         /// <summary>
-        /// 代理商简称
+        /// Agent short name
         /// </summary>
         public string AgentShortName { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 服务商名称
+        /// ISV name
         /// </summary>
         public string IsvName { get; set; }
 
         /// <summary>
-        /// 服务商简称
+        /// ISV short name
         /// </summary>
         public string IsvShortName { get; set; }
 
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 类型: 1-普通商户, 2-特约商户(服务商模式)
+        /// Type: 1-normal merchant, 2-special merchant (ISV mode)
         /// </summary>
         public byte MchType { get; set; }
 
         /// <summary>
-        /// 商户订单号
+        /// Merchant order number
         /// </summary>
         public string MchOrderNo { get; set; }
 
         /// <summary>
-        /// 支付接口代码
+        /// Pay interface code
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 入账方式： WX_CASH-微信零钱; ALIPAY_CASH-支付宝转账; BANK_CARD-银行卡
+        /// Entry type: WX_CASH-WeChat change; ALIPAY_CASH-Alipay transfer; BANK_CARD-bank card
         /// </summary>
         public string EntryType { get; set; }
 
         /// <summary>
-        /// 转账金额,单位分
+        /// Transfer amount, in cents
         /// </summary>
         public long Amount { get; set; }
 
         /// <summary>
-        /// 三位货币代码, 人民币: CNY
+        /// Three-letter currency code, RMB: CNY
         /// </summary>
         public string Currency { get; set; }
 
         /// <summary>
-        /// 收款账号
+        /// Payee account number
         /// </summary>
         public string AccountNo { get; set; }
 
         /// <summary>
-        /// 收款人姓名
+        /// Payee name
         /// </summary>
         public string AccountName { get; set; }
 
         /// <summary>
-        /// 收款人开户行名称
+        /// Payee bank name
         /// </summary>
         public string BankName { get; set; }
 
         /// <summary>
-        /// 转账备注信息
+        /// Transfer remark
         /// </summary>
         public string TransferDesc { get; set; }
 
         /// <summary>
-        /// 客户端IP
+        /// Client IP
         /// </summary>
         public string ClientIp { get; set; }
 
         /// <summary>
-        /// 支付状态: 0-订单生成, 1-转账中, 2-转账成功, 3-转账失败, 4-订单关闭
+        /// Transfer state: 0-created, 1-transferring, 2-success, 3-failed, 4-closed
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 特定渠道发起额外参数
+        /// Channel-specific extra parameters
         /// </summary>
         public string ChannelExtra { get; set; }
 
         /// <summary>
-        /// 渠道订单号
+        /// Channel order number
         /// </summary>
         public string ChannelOrderNo { get; set; }
 
         /// <summary>
-        /// 渠道支付错误码
+        /// Channel payment error code
         /// </summary>
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// 渠道支付错误描述
+        /// Channel payment error message
         /// </summary>
         public string ErrMsg { get; set; }
 
         /// <summary>
-        /// 商户扩展参数
+        /// Merchant extension parameter
         /// </summary>
         public string ExtParam { get; set; }
 
         /// <summary>
-        /// 异步通知地址
+        /// Async notify URL
         /// </summary>
         public string NotifyUrl { get; set; }
 
         /// <summary>
-        /// 转账成功时间
+        /// Transfer success time
         /// </summary>
         public DateTime? SuccessTime { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

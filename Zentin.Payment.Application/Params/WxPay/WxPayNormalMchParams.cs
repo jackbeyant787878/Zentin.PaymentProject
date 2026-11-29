@@ -4,57 +4,57 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.WxPay
 {
     /// <summary>
-    /// 微信官方支付 配置参数
+    /// WeChat official payment configuration params
     /// </summary>
     public class WxPayNormalMchParams : NormalMchParams
     {
         /// <summary>
-        /// 应用App ID
+        /// Application App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 应用AppSecret
+        /// Application AppSecret
         /// </summary>
         public string AppSecret { get; set; }
 
         /// <summary>
-        /// 微信支付商户号
+        /// WeChat Pay merchant number
         /// </summary>
         public string MchId { get; set; }
 
         /// <summary>
-        /// oauth2地址
+        /// oauth2 URL
         /// </summary>
         public string Oauth2Url { get; set; }
 
         /// <summary>
-        /// API密钥
+        /// API key
         /// </summary>
         public string Key { get; set; }
 
         /// <summary>
-        /// 微信支付API版本
+        /// WeChat Pay API version
         /// </summary>
         public string ApiVersion { get; set; }
 
         /// <summary>
-        /// API V3秘钥
+        /// API V3 key
         /// </summary>
         public string ApiV3Key { get; set; }
 
         /// <summary>
-        /// 序列号
+        /// Serial number
         /// </summary>
         public string SerialNo { get; set; }
 
         /// <summary>
-        /// API证书(.p12格式)
+        /// API certificate (.p12 format)
         /// </summary>
         public string Cert { get; set; }
 
         /// <summary>
-        /// 私钥文件(.pem格式)
+        /// Private key file (.pem format)
         /// </summary>
         public string ApiClientKey { get; set; }
 

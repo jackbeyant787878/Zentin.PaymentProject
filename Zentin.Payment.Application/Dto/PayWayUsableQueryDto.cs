@@ -1,33 +1,33 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付方式表
+    /// Usable pay way query
     /// </summary>
     public class PayWayUsableQueryDto : PayWayQueryDto
     {
         /// <summary>
-        /// 配置模式: 
-        /// mgrIsv-服务商
-        /// mgrAgent-代理商
-        /// mgrMch-商户
-        /// mgrApplyment-进件
-        /// agentSelf-代理商自身
-        /// agentSubagent-子代理商
-        /// agentMch-代理商商户
-        /// agentApplyment-代理商进件
-        /// mchSelfApp1-商户自身应用(普通商户)
-        /// mchSelfApp2--商户自身应用(特约商户)
-        /// mchApplyment--商户进件
+        /// Config mode: 
+        /// mgrIsv-ISV
+        /// mgrAgent-agent
+        /// mgrMch-merchant
+        /// mgrApplyment-applyment
+        /// agentSelf-agent itself
+        /// agentSubagent-sub-agent
+        /// agentMch-agent merchant
+        /// agentApplyment-agent applyment
+        /// mchSelfApp1-merchant own app (normal merchant)
+        /// mchSelfApp2--merchant own app (special merchant)
+        /// mchApplyment--merchant applyment
         /// </summary>
         public string ConfigMode { get; set; }
 
         /// <summary>
-        /// 服务商号/商户号/应用ID
+        /// ISV number / merchant number / app ID
         /// </summary>
         public string InfoId { get; set; }
 
         /// <summary>
-        /// 支付接口
+        /// Pay interface
         /// </summary>
         public string IfCode { get; set; }
     }

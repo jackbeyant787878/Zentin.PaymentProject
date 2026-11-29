@@ -3,7 +3,7 @@
 namespace Zentin.Payment.Application.YsePay
 {
     /// <summary>
-    /// 银盛 普通商户参数定义
+    /// Ysepay normal merchant params definition
     /// </summary>
     public class YsePayNormalMchParams : NormalMchParams
     {

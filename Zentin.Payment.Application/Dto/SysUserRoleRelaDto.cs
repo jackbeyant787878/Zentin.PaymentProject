@@ -1,17 +1,17 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 操作员<->角色 关联表
+    /// Operator <-> role relation
     /// </summary>
     public class SysUserRoleRelaDto
     {
         /// <summary>
-        /// 用户ID
+        /// User ID
         /// </summary>
         public long UserId { get; set; }
 
         /// <summary>
-        /// 角色ID
+        /// Role ID
         /// </summary>
         public string RoleId { get; set; }
     }

@@ -13,7 +13,7 @@ namespace Zentin.Payment.Infrastructure.Tests
             refundOrderId: "R123456789",
             payOrderId: "P123456789",
             mchNo: "M1001",
-            mchName: "测试商户",
+            mchName: "Test Merchant",
             appId: "APP001",
             mchRefundNo: "MR-001",
             wayCode: "WX_NATIVE",
@@ -22,7 +22,7 @@ namespace Zentin.Payment.Infrastructure.Tests
             payAmount: payAmount,
             refundAmount: refundAmount,
             refundFeeAmount: 0,
-            refundReason: "测试退款");
+            refundReason: "Test refund");
 
         [TestMethod]
         public void Create_initializes_state_and_guards()
@@ -93,13 +93,13 @@ namespace Zentin.Payment.Infrastructure.Tests
             var refund = NewRefund();
             refund.MarkProcessing("CH-REFUND-1");
 
-            refund.MarkFailed("E01", "渠道失败");
+            refund.MarkFailed("E01", "Channel rejected");
 
             Assert.AreEqual(RefundOrderStatus.Failed, refund.State);
             Assert.AreEqual("E01", refund.ErrCode);
-            Assert.AreEqual("渠道失败", refund.ErrMsg);
+            Assert.AreEqual("Channel rejected", refund.ErrMsg);
 
-            refund.MarkFailed("E02", "重复回调");
+            refund.MarkFailed("E02", "Duplicate callback");
             Assert.AreEqual(RefundOrderStatus.Failed, refund.State);
             Assert.AreEqual("E01", refund.ErrCode);
         }
@@ -117,12 +117,74 @@ namespace Zentin.Payment.Infrastructure.Tests
         }
 
         [TestMethod]
+        public void Create_copies_channel_store_agent_fields()
+        {
+            var refund = RefundOrder.Create(
+                "R1", "P1", "M1", "Merchant", "A1", "MR1", "WX_NATIVE", "WX", "wxpay",
+                10000, 4000, 0, "Refund",
+                channelPayOrderNo: "CH-PAY-1", storeId: 7, storeName: "Store",
+                agentNo: "AG1", isvNo: "ISV1", extParam: "ext");
+
+            Assert.AreEqual("CH-PAY-1", refund.ChannelPayOrderNo);
+            Assert.AreEqual(7, refund.StoreId);
+            Assert.AreEqual("Store", refund.StoreName);
+            Assert.AreEqual("AG1", refund.AgentNo);
+            Assert.AreEqual("ISV1", refund.IsvNo);
+            Assert.AreEqual("ext", refund.ExtParam);
+        }
+
+        [TestMethod]
+        public void Create_raises_created_domain_event()
+        {
+            var refund = NewRefund();
+
+            var evt = refund.DomainEvents.OfType<RefundOrderCreatedDomainEvent>().Single();
+            Assert.AreEqual(refund.RefundOrderId, evt.RefundOrderId);
+            Assert.AreEqual(refund.PayOrderId, evt.PayOrderId);
+            Assert.AreEqual(refund.RefundAmount, evt.RefundAmount);
+        }
+
+        [TestMethod]
+        public void MarkSuccess_writes_channel_order_no_when_provided()
+        {
+            var refund = NewRefund();
+            refund.MarkProcessing("CH-REFUND-1");
+
+            refund.MarkSuccess("CH-REFUND-FINAL");
+
+            Assert.AreEqual("CH-REFUND-FINAL", refund.ChannelOrderNo);
+
+            var kept = NewRefund();
+            kept.MarkProcessing("CH-REFUND-1");
+            kept.MarkSuccess();
+            Assert.AreEqual("CH-REFUND-1", kept.ChannelOrderNo);
+        }
+
+        [TestMethod]
+        public void MarkFailed_raises_failed_domain_event_once()
+        {
+            var refund = NewRefund();
+            refund.MarkProcessing("CH-REFUND-1");
+
+            refund.MarkFailed("E01", "Channel rejected");
+
+            var evt = refund.DomainEvents.OfType<RefundFailedDomainEvent>().Single();
+            Assert.AreEqual(refund.RefundOrderId, evt.RefundOrderId);
+            Assert.AreEqual(refund.PayOrderId, evt.PayOrderId);
+            Assert.AreEqual("E01", evt.ErrCode);
+            Assert.AreEqual("Channel rejected", evt.ErrMsg);
+
+            refund.MarkFailed("E02", "Duplicate callback");
+            Assert.AreEqual(1, refund.DomainEvents.OfType<RefundFailedDomainEvent>().Count());
+        }
+
+        [TestMethod]
         public void Close_allows_created_and_processing_but_not_terminal()
         {
             var created = NewRefund();
             created.Close();
             Assert.AreEqual(RefundOrderStatus.Closed, created.State);
-            created.Close(); // 幂等
+            created.Close(); // Idempotent
             Assert.AreEqual(RefundOrderStatus.Closed, created.State);
 
             var processing = NewRefund();

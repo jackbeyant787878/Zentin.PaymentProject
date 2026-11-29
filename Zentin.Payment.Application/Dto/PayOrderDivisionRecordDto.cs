@@ -5,142 +5,142 @@ using Zentin.Payment.Application.Contracts;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 分账记录表
+    /// Division record
     /// </summary>
     public class PayOrderDivisionRecordDto : ExtensibleDto
     {
         /// <summary>
-        /// 分账记录ID
+        /// Division record ID
         /// </summary>
         public long? RecordId { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         public string MchName { get; set; }
 
         /// <summary>
-        /// 类型: 1-普通商户, 2-特约商户(服务商模式)
+        /// Type: 1-normal merchant, 2-special merchant (ISV mode)
         /// </summary>
         public byte MchType { get; set; }
 
         /// <summary>
-        /// 支付接口代码
+        /// Pay interface code
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 支付订单号
+        /// Pay order ID
         /// </summary>
         public string PayOrderId { get; set; }
 
         /// <summary>
-        /// 支付订单渠道支付订单号
+        /// Channel pay order number of the pay order
         /// </summary>
         public string PayOrderChannelOrderNo { get; set; }
 
         /// <summary>
-        /// 订单金额,单位分
+        /// Order amount, in cents
         /// </summary>
         public long PayOrderAmount { get; set; }
 
         /// <summary>
-        /// 订单实际分账金额, 单位：分（订单金额 - 商户手续费 - 已退款金额）
+        /// Actual division amount of the order, in cents (order amount - merchant fee - refunded amount)
         /// </summary>
         public long PayOrderDivisionAmount { get; set; }
 
         /// <summary>
-        /// 系统分账批次号
+        /// System division batch order ID
         /// </summary>
         public string BatchOrderId { get; set; }
 
         /// <summary>
-        /// 上游分账批次号
+        /// Upstream division batch order ID
         /// </summary>
         public string ChannelBatchOrderId { get; set; }
 
         /// <summary>
-        /// 状态: 0-待分账 1-分账成功, 2-分账失败
+        /// State: 0-pending division, 1-division success, 2-division failed
         /// </summary>
         public byte State { get; set; }
 
         /// <summary>
-        /// 上游返回数据包
+        /// Upstream response payload
         /// </summary>
         public string ChannelRespResult { get; set; }
 
         /// <summary>
-        /// 账号快照》 分账接收者ID
+        /// Account snapshot: division receiver ID
         /// </summary>
         public long? ReceiverId { get; set; }
 
         /// <summary>
-        /// 账号快照》 组ID（便于商户接口使用）
+        /// Account snapshot: group ID (for merchant API convenience)
         /// </summary>
         public long? ReceiverGroupId { get; set; }
 
         /// <summary>
-        /// 账号快照》 分账接收者别名
+        /// Account snapshot: division receiver alias
         /// </summary>
         public string ReceiverAlias { get; set; }
 
         /// <summary>
-        /// 账号快照》 分账接收账号类型: 0-个人 1-商户
+        /// Account snapshot: division receiver account type: 0-individual, 1-merchant
         /// </summary>
         public byte AccType { get; set; }
 
         /// <summary>
-        /// 账号快照》 分账接收账号
+        /// Account snapshot: division receiver account
         /// </summary>
         public string AccNo { get; set; }
 
         /// <summary>
-        /// 账号快照》 分账接收账号名称
+        /// Account snapshot: division receiver account name
         /// </summary>
         public string AccName { get; set; }
 
         /// <summary>
-        /// 账号快照》 分账关系类型（参考微信）， 如： SERVICE_PROVIDER 服务商等
+        /// Account snapshot: division relation type (refer to WeChat), e.g. SERVICE_PROVIDER
         /// </summary>
         public string RelationType { get; set; }
 
         /// <summary>
-        /// 账号快照》 当选择自定义时，需要录入该字段。 否则为对应的名称
+        /// Account snapshot: required when custom is selected; otherwise the corresponding name
         /// </summary>
         public string RelationTypeName { get; set; }
 
         /// <summary>
-        /// 账号快照》 配置的实际分账比例
+        /// Account snapshot: configured actual division ratio
         /// </summary>
         public decimal? DivisionProfit { get; set; }
 
         /// <summary>
-        /// 计算该接收方的分账金额,单位分
+        /// Calculated division amount for this receiver, in cents
         /// </summary>
         public long CalDivisionAmount { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

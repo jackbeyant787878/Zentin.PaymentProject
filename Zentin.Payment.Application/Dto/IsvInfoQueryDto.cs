@@ -5,45 +5,45 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 服务商信息表
+    /// ISV info query
     /// </summary>
     public class IsvInfoQueryDto : PagedQuery
     {
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 服务商名称
+        /// ISV name
         /// </summary>
         public string IsvName { get; set; }
 
         /// <summary>
-        /// 联系人姓名
+        /// Contact name
         /// </summary>
         [BindNever]
         public string ContactName { get; set; }
 
         /// <summary>
-        /// 联系人手机号
+        /// Contact mobile number
         /// </summary>
         [BindNever]
         public string ContactTel { get; set; }
 
         /// <summary>
-        /// 联系人邮箱
+        /// Contact email
         /// </summary>
         [BindNever]
         public string ContactEmail { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-正常
+        /// State: 0-disabled, 1-normal
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 备注
+        /// Remark
         /// </summary>
         [BindNever]
         public string Remark { get; set; }

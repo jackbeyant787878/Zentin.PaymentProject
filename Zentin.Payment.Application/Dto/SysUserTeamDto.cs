@@ -1,57 +1,57 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 用户团队信息表
+    /// User team info
     /// </summary>
     public class SysUserTeamDto
     {
         /// <summary>
-        /// 团队ID
+        /// Team ID
         /// </summary>
         public long? TeamId { get; set; }
 
         /// <summary>
-        /// 团队名称
+        /// Team name
         /// </summary>
         public string TeamName { get; set; }
 
         /// <summary>
-        /// 团队编号
+        /// Team number
         /// </summary>
         public string TeamNo { get; set; }
 
         /// <summary>
-        /// 统计周期: year-年, quarter-季度, month-月, week-周
+        /// Statistic period: year-year, quarter-quarter, month-month, week-week
         /// </summary>
         public string StatRangeType { get; set; }
 
         /// <summary>
-        /// 所属系统: MGR-运营平台, AGENT-代理商平台, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent platform, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
 
         /// <summary>
-        /// 所属商户ID / 代理商ID / 0(平台)
+        /// Owning merchant ID / agent ID / 0 (platform)
         /// </summary>
         public string BelongInfoId { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long? CreatedUid { get; set; }
 
         /// <summary>
-        /// 创建者姓名
+        /// Creator name
         /// </summary>
         public string CreatedBy { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

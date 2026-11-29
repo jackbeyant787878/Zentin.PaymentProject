@@ -113,8 +113,8 @@ namespace Zentin.Payment.Domain.Enums
     /// </summary>
     public enum BankCardType
     {
-        Debit,  // 借记卡
-        Credit  // 贷记卡
+        Debit,  // Debit card
+        Credit  // Credit card
     }
 
     /// <summary>

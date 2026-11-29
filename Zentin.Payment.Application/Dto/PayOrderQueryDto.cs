@@ -5,241 +5,241 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 支付订单表
+    /// Pay order query
     /// </summary>
     public class PayOrderQueryDto : DatePagedQuery
     {
         /// <summary>
-        /// 支付订单号
+        /// Pay order ID
         /// </summary>
         public string PayOrderId { get; set; }
 
         /// <summary>
-        /// 三合一订单
+        /// Union order ID (three-in-one order)
         /// </summary>
         public string UnionOrderId { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 门店ID
+        /// Store ID
         /// </summary>
         public long? StoreId { get; set; }
 
         /// <summary>
-        /// 门店名称
+        /// Store name
         /// </summary>
         public string StoreName { get; set; }
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         [BindNever]
         public string MchName { get; set; }
 
         /// <summary>
-        /// 类型: 1-普通商户, 2-特约商户(服务商模式)
+        /// Type: 1-normal merchant, 2-special merchant (ISV mode)
         /// </summary>
         [BindNever]
         public byte? MchType { get; set; }
 
         /// <summary>
-        /// 商户订单号
+        /// Merchant order number
         /// </summary>
         public string MchOrderNo { get; set; }
 
         /// <summary>
-        /// 支付接口代码
+        /// Pay interface code
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 支付方式代码
+        /// Pay way code
         /// </summary>
         public string WayCode { get; set; }
 
         /// <summary>
-        /// 支付金额,单位分
+        /// Payment amount, in cents
         /// </summary>
         [BindNever]
         public long Amount { get; set; }
 
         /// <summary>
-        /// 商户手续费费率快照
+        /// Merchant fee rate snapshot
         /// </summary>
         [BindNever]
         public decimal MchFeeRate { get; set; }
 
         /// <summary>
-        /// 商户手续费,单位分
+        /// Merchant fee, in cents
         /// </summary>
         [BindNever]
         public long MchFeeAmount { get; set; }
 
         /// <summary>
-        /// 三位货币代码, 人民币: CNY
+        /// Three-letter currency code, RMB: CNY
         /// </summary>
         [BindNever]
         public string Currency { get; set; }
 
         /// <summary>
-        /// 支付状态: 0-订单生成, 1-支付中, 2-支付成功, 3-支付失败, 4-已撤销, 5-已退款, 6-订单关闭
+        /// Pay state: 0-created, 1-paying, 2-success, 3-failed, 4-revoked, 5-refunded, 6-closed
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 向下游回调状态, 0-未发送,  1-已发送
+        /// Downstream callback state: 0-not sent, 1-sent
         /// </summary>
         public byte NotifyState { get; set; }
 
         /// <summary>
-        /// 客户端IP
+        /// Client IP
         /// </summary>
         [BindNever]
         public string ClientIp { get; set; }
 
         /// <summary>
-        /// 商品标题
+        /// Product title
         /// </summary>
         [BindNever]
         public string Subject { get; set; }
 
         /// <summary>
-        /// 商品描述信息
+        /// Product description
         /// </summary>
         [BindNever]
         public string Body { get; set; }
 
         /// <summary>
-        /// 特定渠道发起额外参数
+        /// Channel-specific extra parameters
         /// </summary>
         [BindNever]
         public string ChannelExtra { get; set; }
 
         /// <summary>
-        /// 渠道用户标识,如微信openId,支付宝账号
+        /// Channel user identifier, e.g. WeChat openId, Alipay account
         /// </summary>
         [BindNever]
         public string ChannelUser { get; set; }
 
         /// <summary>
-        /// 渠道订单号
+        /// Channel order number
         /// </summary>
         public string ChannelOrderNo { get; set; }
 
         /// <summary>
-        /// 用户支付凭证交易单号 微信/支付宝流水号
+        /// User payment voucher transaction number (WeChat/Alipay transaction ID)
         /// </summary>
         public string PlatformOrderNo { get; set; }
 
         /// <summary>
-        /// 用户支付凭证商户单号
+        /// User payment voucher merchant order number
         /// </summary>
         public string PlatformMchOrderNo { get; set; }
 
         /// <summary>
-        /// 退款状态: 0-未发生实际退款, 1-部分退款, 2-全额退款
+        /// Refund state: 0-no actual refund, 1-partial refund, 2-full refund
         /// </summary>
         [BindNever]
         public byte RefundState { get; set; }
 
         /// <summary>
-        /// 退款次数
+        /// Refund count
         /// </summary>
         [BindNever]
         public int RefundTimes { get; set; }
 
         /// <summary>
-        /// 退款总金额,单位分
+        /// Total refund amount, in cents
         /// </summary>
         [BindNever]
         public long RefundAmount { get; set; }
 
         /// <summary>
-        /// 订单分账模式：0-该笔订单不允许分账, 1-支付成功按配置自动完成分账, 2-商户手动分账(解冻商户金额)
+        /// Order division mode: 0-division not allowed for this order, 1-auto division per config after payment success, 2-manual division by merchant (unfreeze merchant amount)
         /// </summary>
         [BindNever]
         public byte? DivisionMode { get; set; }
 
         /// <summary>
-        /// 0-未发生分账, 1-等待分账任务处理, 2-分账处理中, 3-分账任务已结束(不体现状态)
+        /// 0-no division yet, 1-waiting for division task, 2-division processing, 3-division task finished (state not reflected)
         /// </summary>
         public byte? DivisionState { get; set; }
 
         /// <summary>
-        /// 最新分账时间
+        /// Latest division time
         /// </summary>
         [BindNever]
         public DateTime? DivisionLastTime { get; set; }
 
         /// <summary>
-        /// 渠道支付错误码
+        /// Channel payment error code
         /// </summary>
         [BindNever]
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// 渠道支付错误描述
+        /// Channel payment error message
         /// </summary>
         [BindNever]
         public string ErrMsg { get; set; }
 
         /// <summary>
-        /// 商户扩展参数
+        /// Merchant extension parameter
         /// </summary>
         [BindNever]
         public string ExtParam { get; set; }
 
         /// <summary>
-        /// 异步通知地址
+        /// Async notify URL
         /// </summary>
         [BindNever]
         public string NotifyUrl { get; set; }
 
         /// <summary>
-        /// 页面跳转地址
+        /// Page return URL
         /// </summary>
         [BindNever]
         public string ReturnUrl { get; set; }
 
         /// <summary>
-        /// 订单失效时间
+        /// Order expiration time
         /// </summary>
         [BindNever]
         public DateTime? ExpiredTime { get; set; }
 
         /// <summary>
-        /// 订单支付成功时间
+        /// Order payment success time
         /// </summary>
         [BindNever]
         public DateTime? SuccessTime { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         [BindNever]
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         [BindNever]
         public DateTime? UpdatedAt { get; set; }

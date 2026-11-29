@@ -29,7 +29,7 @@ namespace Zentin.Payment.Common.Utils
                 sb.Append('?');
             }
 
-            //是否包含query条件
+            // Whether the URL already has query conditions
             bool isHasCondition = url.Contains('=');
 
             foreach (var item in param)
@@ -38,11 +38,11 @@ namespace Zentin.Payment.Common.Utils
                 {
                     if (isHasCondition)
                     {
-                        sb.Append('&'); //包含了查询条件， 那么应当拼接&符号
+                        sb.Append('&'); // query conditions exist, so append &
                     }
                     else
                     {
-                        isHasCondition = true; //变更为： 已存在query条件
+                        isHasCondition = true; // change to: query conditions now exist
                     }
                     sb.Append(item.Key).Append('=').Append(HttpUtility.UrlEncode(item.Value.ToString(), Encoding.UTF8));
                 }

@@ -57,14 +57,14 @@ namespace Zentin.Payment.Common.Utils
 
         public static string ToHex(string s) => ToHex(s, Encoding.UTF8.ToString(), false);
 
-        /// 从字符串转换到16进制表示的字符串
-        /// 编码,如"utf-8","gb2312"
-        /// 是否每字符用逗号分隔
+        /// Convert a string to its hexadecimal representation
+        /// Encoding, e.g. "utf-8","gb2312"
+        /// Whether to separate each character with a comma
         public static string ToHex(string s, string charset, bool fenge)
         {
             if ((s.Length % 2) != 0)
             {
-                s += " ";//空格
+                s += " ";// space
                          //throw new ArgumentException("s is not valid chinese string!");
             }
             System.Text.Encoding chs = System.Text.Encoding.GetEncoding(charset);
@@ -81,8 +81,8 @@ namespace Zentin.Payment.Common.Utils
             return str.ToLower();
         }
 
-        /// 从16进制转换成utf编码的字符串
-        /// 编码,如"utf-8","gb2312"
+        /// Convert hexadecimal to a string in the given encoding
+        /// Encoding, e.g. "utf-8","gb2312"
         public static string UnHex(string hex, string charset)
         {
             ArgumentNullException.ThrowIfNull(hex);
@@ -92,16 +92,16 @@ namespace Zentin.Payment.Common.Utils
             hex = hex.Replace(" ", "");
             if (hex.Length % 2 != 0)
             {
-                //hex += "20";//空格
+                //hex += "20";// space
                 throw new ArgumentException("hex is not a valid number!", nameof(hex));
             }
-            // 需要将 hex 转换成 byte 数组。
+            // Convert hex to a byte array.
             byte[] bytes = new byte[hex.Length / 2];
             for (int i = 0; i < bytes.Length; i++)
             {
                 try
                 {
-                    // 每两个字符是一个 byte。
+                    // Every two characters form one byte.
                     bytes[i] = byte.Parse(hex.Substring(i * 2, 2), NumberStyles.HexNumber);
                 }
                 catch
@@ -115,9 +115,9 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 对字符加星号处理：除前面几位和后面几位外，其他的字符以星号代替
+        /// Mask the string with asterisks: keep the first and last few characters, replace the rest with asterisks
         /// </summary>
-        /// <param name="content">传入的字符串</param>
+        /// <param name="content">the input string</param>
         /// <param name="frontNum"></param>
         /// <param name="endNum"></param>
         /// <param name="starNum"></param>
@@ -146,13 +146,13 @@ namespace Zentin.Payment.Common.Utils
         }
 
         /// <summary>
-        /// 合并两个json字符串
-        /// key相同，则后者覆盖前者的值
-        /// key不同，则合并至前者
+        /// Merge two JSON strings
+        /// If keys are the same, the latter value overwrites the former
+        /// If keys differ, merge into the former
         /// </summary>
         /// <param name="originStr"></param>
         /// <param name="mergeStr"></param>
-        /// <returns>合并后的json字符串</returns>
+        /// <returns>the merged JSON string</returns>
         public static string Merge(string originStr, string mergeStr)
         {
             if (string.IsNullOrWhiteSpace(originStr) || string.IsNullOrWhiteSpace(mergeStr))
@@ -170,7 +170,7 @@ namespace Zentin.Payment.Common.Utils
 
             originJSON.Merge(mergeJSON, new JsonMergeSettings() { MergeArrayHandling = MergeArrayHandling.Replace });
             //return originJSON.ToString();
-            return JsonConvert.SerializeObject(originJSON, Formatting.None);//压缩Json
+            return JsonConvert.SerializeObject(originJSON, Formatting.None);// compact JSON
         }
 
         public static string SubstringUp(this string value, int beginIndex, int endIndex)
@@ -198,14 +198,14 @@ namespace Zentin.Payment.Common.Utils
         public static string GetUUID(int endAt) => GetUUID().Substring(0, endAt);
 
         /// <summary>
-        /// 是否 http 或 https连接
+        /// Whether the URL is an http or https link
         /// </summary>
         /// <param name="url"></param>
         /// <returns></returns>
         public static bool IsAvailableUrl(string url) => !string.IsNullOrWhiteSpace(url) && (url.StartsWith("http://") || url.StartsWith("https://"));
 
         /// <summary>
-        /// 值为Null使用默认值
+        /// Use the default value when the value is null
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="value"></param>
@@ -213,76 +213,76 @@ namespace Zentin.Payment.Common.Utils
         /// <returns></returns>
         public static T DefaultIfEmpty<T>(T value, T defaultValue) => value == null ? defaultValue : value;
         /// <summary>
-        /// 值为Null或空白时使用默认值空字符
+        /// Use an empty string as the default when the value is null or whitespace
         /// </summary>
         /// <param name="str"></param>
         /// <returns></returns>
         public static string DefaultString(string str) => DefaultString(str, "");
         /// <summary>
-        /// 值为Null或空白时使用默认值
+        /// Use the default value when the value is null or whitespace
         /// </summary>
         /// <param name="str"></param>
         /// <param name="defaultStr"></param>
         /// <returns></returns>
         public static string DefaultString(string str, string defaultStr) => string.IsNullOrWhiteSpace(str) ? defaultStr : str;
         /// <summary>
-        /// 第一个非Null和非空字符串
+        /// The first non-null, non-empty string
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static string FirstNonNullAndNonEmptyString(params string[] strs) => strs.FirstOrDefault(s => !string.IsNullOrEmpty(s));
         /// <summary>
-        /// 第一个非Null和非空白字符串
+        /// The first non-null, non-whitespace string
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static string FirstNonNullAndNonWhiteSpaceString(params string[] strs) => strs.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s));
         /// <summary>
-        /// 连接非Null和非空字符串
+        /// Join non-null, non-empty strings
         /// </summary>
         /// <param name="separator"></param>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static string JoinNonNullAndNonEmptyString(string separator, params string[] strs) => string.Join(separator, strs.Where(s => !string.IsNullOrEmpty(s)));
         /// <summary>
-        /// 连接非Null和非空白字符串
+        /// Join non-null, non-whitespace strings
         /// </summary>
         /// <param name="separator"></param>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static string JoinNonNullAndNonWhiteSpaceString(string separator, params string[] strs) => string.Join(separator, strs.Where(s => !string.IsNullOrWhiteSpace(s)));
         /// <summary>
-        /// 任意为Null或空
+        /// Whether any is null or empty
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static bool IsAnyNullOrEmpty(params string[] strs) => strs.Any(s => string.IsNullOrEmpty(s));
         /// <summary>
-        /// 任意为Null或空白
+        /// Whether any is null or whitespace
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static bool IsAnyNullOrWhiteSpace(params string[] strs) => strs.Any(s => string.IsNullOrWhiteSpace(s));
         /// <summary>
-        /// 全部为Null或空
+        /// Whether all are null or empty
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static bool IsAllNullOrEmpty(params string[] strs) => !strs.Any(s => !string.IsNullOrEmpty(s));
         /// <summary>
-        /// 全部为Null或空白
+        /// Whether all are null or whitespace
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static bool IsAllNullOrWhiteSpace(params string[] strs) => !strs.Any(s => !string.IsNullOrWhiteSpace(s));
         /// <summary>
-        /// 全部不为Null或空
+        /// Whether all are non-null and non-empty
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>
         public static bool IsAllNotNullOrEmpty(params string[] strs) => !strs.Any(s => string.IsNullOrEmpty(s));
         /// <summary>
-        /// 全部不为Null或空白
+        /// Whether all are non-null and non-whitespace
         /// </summary>
         /// <param name="strs"></param>
         /// <returns></returns>

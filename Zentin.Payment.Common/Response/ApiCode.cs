@@ -5,45 +5,45 @@
         /// <summary>
         /// SUCCESS
         /// </summary>
-        public static ApiCode SUCCESS => Init(0, "SUCCESS");//请求成功
+        public static ApiCode SUCCESS => Init(0, "SUCCESS");// request succeeded
         /// <summary>
-        /// 自定义业务异常
+        /// Custom business exception
         /// </summary>
-        public static ApiCode CUSTOM_FAIL => Init(9999, "自定义业务异常");//自定义业务异常
+        public static ApiCode CUSTOM_FAIL => Init(9999, "Custom business exception");//Custom business exception
 
         /// <summary>
-        /// 系统异常{0}
+        /// System error {0}
         /// </summary>
-        public static ApiCode SYSTEM_ERROR => Init(10, "系统异常{0}");
+        public static ApiCode SYSTEM_ERROR => Init(10, "System error {0}");
         /// <summary>
-        /// 参数有误{0}
+        /// Invalid parameter {0}
         /// </summary>
-        public static ApiCode PARAMS_ERROR => Init(11, "参数有误{0}");
+        public static ApiCode PARAMS_ERROR => Init(11, "Invalid parameter {0}");
         /// <summary>
-        /// 数据库服务异常
+        /// Database service error
         /// </summary>
-        public static ApiCode DB_ERROR => Init(12, "数据库服务异常");
+        public static ApiCode DB_ERROR => Init(12, "Database service error");
 
         /// <summary>
-        /// 新增失败
+        /// Create failed
         /// </summary>
-        public static ApiCode SYS_OPERATION_FAIL_CREATE => Init(5000, "新增失败");
+        public static ApiCode SYS_OPERATION_FAIL_CREATE => Init(5000, "Create failed");
         /// <summary>
-        /// 删除失败
+        /// Delete failed
         /// </summary>
-        public static ApiCode SYS_OPERATION_FAIL_DELETE => Init(5001, "删除失败");
+        public static ApiCode SYS_OPERATION_FAIL_DELETE => Init(5001, "Delete failed");
         /// <summary>
-        /// 修改失败
+        /// Update failed
         /// </summary>
-        public static ApiCode SYS_OPERATION_FAIL_UPDATE => Init(5002, "修改失败");
+        public static ApiCode SYS_OPERATION_FAIL_UPDATE => Init(5002, "Update failed");
         /// <summary>
-        /// 记录不存在
+        /// Record does not exist
         /// </summary>
-        public static ApiCode SYS_OPERATION_FAIL_SELETE => Init(5003, "记录不存在");
+        public static ApiCode SYS_OPERATION_FAIL_SELETE => Init(5003, "Record does not exist");
         /// <summary>
-        /// 权限错误，当前用户不支持此操作
+        /// Permission error; the current user cannot perform this operation
         /// </summary>
-        public static ApiCode SYS_PERMISSION_ERROR => Init(5004, "权限错误，当前用户不支持此操作");
+        public static ApiCode SYS_PERMISSION_ERROR => Init(5004, "Permission error; the current user cannot perform this operation");
 
         private readonly int code;
 

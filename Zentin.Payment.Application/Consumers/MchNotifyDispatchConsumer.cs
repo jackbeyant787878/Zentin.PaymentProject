@@ -40,13 +40,13 @@ namespace Zentin.Payment.Application.Consumers
             var record = await _mchNotifyRecordRepository.GetByIdAsync(@event.NotifyId, cancellationToken);
             if (record == null || record.State != NotifyState.Notifying || record.NotifyCount >= record.NotifyCountLimit)
             {
-                _logger.LogInformation("通知记录不存在或已终态，跳过: {NotifyId}", @event.NotifyId);
+                _logger.LogInformation("Notify record does not exist or is in a terminal state, skipping: {NotifyId}", @event.NotifyId);
                 return;
             }
 
             var res = await _sender.SendAsync(record.NotifyUrl, record.ReqMethod, record.ReqMediaType, record.ReqBody, cancellationToken);
 
-            // 首次尝试无论成败都回写 PayOrder.NotifyState（供体 PayOrderMchNotifyMQReceiver.cs:95-98）
+            // The first attempt writes back PayOrder.NotifyState regardless of success or failure (donor PayOrderMchNotifyMQReceiver.cs:95-98)
             if (record.NotifyCount == 0 && record.OrderType == NotifyOrderType.Pay)
             {
                 var order = await _payOrderRepository.GetByIdAsync(record.OrderId, cancellationToken);

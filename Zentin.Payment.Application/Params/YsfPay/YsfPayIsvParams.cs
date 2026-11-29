@@ -4,12 +4,12 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.YsfPay
 {
     /// <summary>
-    /// 云闪付 配置信息
+    /// UnionPay QuickPass configuration
     /// </summary>
     public class YsfPayIsvParams : IsvParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
@@ -19,7 +19,7 @@ namespace Zentin.Payment.Application.YsfPay
         public string SerProvId { get; set; }
 
         /// <summary>
-        /// isvPrivateCertFile 证书
+        /// isvPrivateCertFile certificate
         /// </summary>
         public string IsvPrivateCertFile { get; set; }
 
@@ -34,7 +34,7 @@ namespace Zentin.Payment.Application.YsfPay
         public string YsfpayPublicKey { get; set; }
 
         /// <summary>
-        /// acqOrgCodeList 支付机构号
+        /// acqOrgCodeList acquiring organization code
         /// </summary>
         public string AcqOrgCode;
 

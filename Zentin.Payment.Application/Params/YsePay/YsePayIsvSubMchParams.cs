@@ -3,17 +3,17 @@
 namespace Zentin.Payment.Application.YsePay
 {
     /// <summary>
-    /// 银盛 特约商户参数定义
+    /// Ysepay special merchant (ISV sub-merchant) params definition
     /// </summary>
     public class YsePayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 收款商户号
+        /// Payee merchant number
         /// </summary>
         public string SellerId { get; set; }
 
         /// <summary>
-        /// 收款商户号对应商户名称
+        /// Merchant name corresponding to the payee merchant number
         /// </summary>
         public string SellerName { get; set; }
     }

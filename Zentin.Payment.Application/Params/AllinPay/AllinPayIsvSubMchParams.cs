@@ -5,12 +5,12 @@ namespace Zentin.Payment.Application.AllinPay
     public class AllinPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string Cusid { get; set; }
 
         /// <summary>
-        /// 商户终端号（商户下唯一）
+        /// Merchant terminal number (unique within the merchant)
         /// </summary>
         public string MchTrmNo { get; set; }
     }

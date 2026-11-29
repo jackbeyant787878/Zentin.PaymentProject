@@ -4,27 +4,27 @@ using Zentin.Payment.Domain.Entities.Merchant;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户门店表
+    /// Merchant store query
     /// </summary>
     public class MchStoreQueryDto : PagedQuery
     {
         /// <summary>
-        /// 门店ID
+        /// Store ID
         /// </summary>
         public long? StoreId { get; set; }
 
         /// <summary>
-        /// 门店名称
+        /// Store name
         /// </summary>
         public string StoreName { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
     }

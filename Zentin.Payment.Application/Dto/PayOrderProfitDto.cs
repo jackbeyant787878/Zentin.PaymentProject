@@ -8,67 +8,67 @@
         public long Id { get; set; }
 
         /// <summary>
-        /// PLATFORM_PROFIT-运营平台利润账户, PLATFORM_INACCOUNT-运营平台入账账户, 代理商号
+        /// PLATFORM_PROFIT - platform profit account, PLATFORM_INACCOUNT - platform incoming account, or agent ID
         /// </summary>
         public string InfoId { get; set; }
 
         /// <summary>
-        /// 运营平台, 代理商名称
+        /// Platform or agent name
         /// </summary>
         public string InfoName { get; set; }
 
         /// <summary>
-        /// PLATFORM-运营平台, AGENT-代理商
+        /// PLATFORM - operating platform, AGENT - agent
         /// </summary>
         public string InfoType { get; set; }
 
         /// <summary>
-        /// 支付订单号（与t_pay_order对应）
+        /// Pay order ID (corresponds to t_pay_order)
         /// </summary>
         public string PayOrderId { get; set; }
 
         /// <summary>
-        /// 费率快照
+        /// Fee rate snapshot
         /// </summary>
         public decimal FeeRate { get; set; }
 
         /// <summary>
-        /// 费率快照描述
+        /// Fee rate snapshot description
         /// </summary>
         public string FeeRateDesc { get; set; }
 
         /// <summary>
-        /// 手续费(实际手续费),单位分
+        /// Fee (actual fee), in cents
         /// </summary>
         public long FeeAmount { get; set; }
 
         /// <summary>
-        /// 收单手续费,单位分
+        /// Acquiring fee, in cents
         /// </summary>
         public long OrderFeeAmount { get; set; }
 
         /// <summary>
-        /// 分润点数（利润率）
+        /// Profit sharing rate (profit margin)
         /// </summary>
         public decimal ProfitRate { get; set; }
 
         /// <summary>
-        /// 分润金额(实际分润),单位分
+        /// Profit sharing amount (actual profit), in cents
         /// </summary>
         public long ProfitAmount { get; set; }
 
         /// <summary>
-        /// 收单分润金额,单位分
+        /// Acquiring profit sharing amount, in cents
         /// </summary>
         public long OrderProfitAmount { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

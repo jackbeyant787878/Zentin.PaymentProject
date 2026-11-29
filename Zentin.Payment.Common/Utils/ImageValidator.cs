@@ -34,39 +34,39 @@
             };
 
         /// <summary>
-        /// 验证文件是否为图片，并返回 MIME 类型
+        /// Verify whether the file is an image and return its MIME type
         /// </summary>
-        /// <param name="filePath">文件路径</param>
-        /// <param name="mimeType">输出 MIME 类型</param>
-        /// <returns>是否为图片</returns>
+        /// <param name="filePath">the file path</param>
+        /// <param name="mimeType">the output MIME type</param>
+        /// <returns>whether it is an image</returns>
         public static bool IsImage(string filePath, out string mimeType)
         {
             mimeType = null;
 
             if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
             {
-                return false; // 文件路径无效或文件不存在
+                return false; // invalid file path or file does not exist
             }
 
             string extension = Path.GetExtension(filePath);
             if (string.IsNullOrEmpty(extension) || !ImageExtensions.TryGetValue(extension, out mimeType))
             {
-                return false; // 扩展名无效
+                return false; // invalid extension
             }
 
             try
             {
-                // 读取文件头
-                byte[] fileHeader = new byte[12]; // 读取前12个字节以覆盖所有已知的图片文件签名
+                // Read the file header
+                byte[] fileHeader = new byte[12]; // read the first 12 bytes to cover all known image file signatures
                 using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read))
                 {
                     int bytesRead = fs.Read(fileHeader, 0, fileHeader.Length);
                     if (bytesRead == 0)
                     {
-                        return false; // 文件为空
+                        return false; // file is empty
                     }
 
-                    // 检查文件签名
+                    // Check the file signature
                     foreach (var signature in ImageSignatures)
                     {
                         if (fileHeader.AsSpan(0, signature.Key.Length).SequenceEqual(signature.Key.Span))
@@ -77,17 +77,17 @@
                     }
                 }
 
-                // 如果文件签名不匹配，但扩展名有效，仍然认为它是图片
+                // If the file signature does not match but the extension is valid, still treat it as an image
                 return true;
             }
             catch (Exception)
             {
-                return false; // 文件读取失败
+                return false; // failed to read the file
             }
         }
 
         /// <summary>
-        /// 自定义比较器用于比较 byte 数组
+        /// Custom comparer for byte arrays
         /// </summary>
         private class ByteArrayEqualityComparer : IEqualityComparer<ReadOnlyMemory<byte>>
         {

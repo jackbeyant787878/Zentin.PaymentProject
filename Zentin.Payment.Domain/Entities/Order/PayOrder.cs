@@ -162,7 +162,7 @@ namespace Zentin.Payment.Domain.Entities.Order
 
         public void MarkSuccess(string channelOrderNo, string? channelUser = null, string? platformOrderNo = null, string? channelExtra = null)
         {
-            // 渠道重复回调幂等：供体在控制器层忽略非 ING 订单的通知（ChannelNoticeController.cs:248-259）
+            // Idempotent under duplicate channel callbacks: the donor ignores notices for non-ING orders at the controller layer (ChannelNoticeController.cs:248-259)
             if (State == PayOrderStatus.Success) return;
             if (State != PayOrderStatus.Paying)
                 throw new InvalidOperationException("only paying orders can be marked as payment successful");

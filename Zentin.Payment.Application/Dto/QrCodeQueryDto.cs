@@ -5,42 +5,42 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 码牌信息表
+    /// QR code plate query
     /// </summary>
     public class QrCodeQueryDto : DatePagedQuery
     {
         /// <summary>
-        /// 码牌ID
+        /// QR code plate ID
         /// </summary>
         public string QrcId { get; set; }
 
         /// <summary>
-        /// 批次号
+        /// Batch ID
         /// </summary>
         public string BatchId { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 应用ID
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 门店ID
+        /// Store ID
         /// </summary>
         public long? StoreId { get; set; }
 
         /// <summary>
-        /// 状态: 0-停用, 1-启用
+        /// State: 0-disabled, 1-enabled
         /// </summary>
         public byte? State { get; set; }
     }

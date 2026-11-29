@@ -8,7 +8,7 @@ namespace Zentin.Payment.Common.Exceptions
     {
         public ActionResult ResponseEntity { get; private set; }
         /// <summary>
-        /// 业务自定义异常
+        /// Custom business exception
         /// </summary>
         public ResponseException(ActionResult resp)
             : base()
@@ -17,7 +17,7 @@ namespace Zentin.Payment.Common.Exceptions
         }
 
         /// <summary>
-        /// 生成文本类型的响应
+        /// Build a text response
         /// </summary>
         /// <param name="text"></param>
         /// <returns></returns>

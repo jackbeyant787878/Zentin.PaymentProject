@@ -14,13 +14,14 @@ builder.Services.AddMediatR(cfg =>
 builder.Services.AddValidatorsFromAssembly(typeof(ParamsExtension).Assembly);
 builder.Services.AddScoped<Zentin.Payment.Application.Consumers.PayOrderPaidNotifyConsumer>();
 builder.Services.AddScoped<Zentin.Payment.Application.Consumers.MchNotifyDispatchConsumer>();
+builder.Services.AddScoped<Zentin.Payment.Application.Consumers.RefundOrderNotifyConsumer>();
 builder.Services.AddZentinInfrastructure(builder.Configuration);
 builder.Services.AddZentinCors(builder.Configuration);
 builder.Services.AddZentinSwagger("Zentin.Payment.Api");
 
 var app = builder.Build();
 
-// 异常处理最外层兜底，请求日志记录方法/路径/状态码/耗时
+// Exception handling as the outermost safety net; request logging records method/path/status code/elapsed time
 app.UseZentinExceptionHandling();
 app.UseZentinRequestLogging();
 app.UseZentinCors();

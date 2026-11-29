@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 系统用户认证表
+    /// System user auth
     /// </summary>
     public class SysUserAuthDto
     {
@@ -16,17 +16,17 @@
         public long UserId { get; set; }
 
         /// <summary>
-        /// 登录类型  1-昵称 2-手机号 3-邮箱  10-微信  11-QQ 12-支付宝 13-微博
+        /// Identity type: 1-nickname, 2-mobile number, 3-email, 10-WeChat, 11-QQ, 12-Alipay, 13-Weibo
         /// </summary>
         public byte IdentityType { get; set; }
 
         /// <summary>
-        /// 认证标识 ( 用户名 | open_id )
+        /// Auth identifier (username | open_id)
         /// </summary>
         public string Identifier { get; set; }
 
         /// <summary>
-        /// 密码凭证
+        /// Password credential
         /// </summary>
         public string Credential { get; set; }
 
@@ -36,7 +36,7 @@
         public string Salt { get; set; }
 
         /// <summary>
-        /// 所属系统： MGR-运营平台, AGENT-代理商中心, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent center, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
     }

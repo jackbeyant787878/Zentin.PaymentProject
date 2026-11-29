@@ -4,12 +4,12 @@ using Zentin.Payment.Common.Extensions;
 namespace Zentin.Payment.Application.AliPay
 {
     /// <summary>
-    /// 支付宝 isv参数定义
+    /// Alipay ISV params definition
     /// </summary>
     public class AliPayIsvParams : IsvParams
     {
         /// <summary>
-        /// 是否沙箱环境
+        /// Whether sandbox environment
         /// </summary>
         public byte? Sandbox { get; set; }
 
@@ -34,27 +34,27 @@ namespace Zentin.Payment.Application.AliPay
         public string AlipayPublicKey { get; set; }
 
         /// <summary>
-        /// 签名方式
+        /// Signature type
         /// </summary>
         public string SignType { get; set; }
 
         /// <summary>
-        /// 是否使用证书方式
+        /// Whether to use certificate mode
         /// </summary>
         public byte? UseCert { get; set; }
 
         /// <summary>
-        /// app 证书
+        /// App certificate
         /// </summary>
         public string AppPublicCert { get; set; }
 
         /// <summary>
-        /// 支付宝公钥证书（.crt格式）
+        /// Alipay public key certificate (.crt format)
         /// </summary>
         public string AlipayPublicCert { get; set; }
 
         /// <summary>
-        /// 支付宝根证书
+        /// Alipay root certificate
         /// </summary>
         public string AlipayRootCert { get; set; }
 

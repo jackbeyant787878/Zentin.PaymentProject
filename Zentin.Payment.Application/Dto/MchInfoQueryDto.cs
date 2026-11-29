@@ -5,65 +5,65 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户信息表
+    /// Merchant info query
     /// </summary>
     public class MchInfoQueryDto : PagedQuery
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 商户名称
+        /// Merchant name
         /// </summary>
         public string MchName { get; set; }
 
         /// <summary>
-        /// 类型: 1-普通商户, 2-特约商户(服务商模式)
+        /// Type: 1-normal merchant, 2-special merchant (ISV mode)
         /// </summary>
         public byte? Type { get; set; }
 
         /// <summary>
-        /// 商户级别: M0商户-简单模式（页面简洁，仅基础收款功能）, M1商户-高级模式（支持api调用，支持配置应用及分账、转账功能）
+        /// Merchant level: M0-simple mode (simplified UI, basic collection only), M1-advanced mode (supports API calls, app config, division and transfer features)
         /// </summary>
         public string MchLevel { get; set; }
 
         /// <summary>
-        /// 代理商号
+        /// Agent number
         /// </summary>
         public string AgentNo { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 联系人姓名
+        /// Contact name
         /// </summary>
         [BindNever]
         public string ContactName { get; set; }
 
         /// <summary>
-        /// 联系人手机号
+        /// Contact mobile number
         /// </summary>
         [BindNever]
         public string ContactTel { get; set; }
 
         /// <summary>
-        /// 联系人邮箱
+        /// Contact email
         /// </summary>
         [BindNever]
         public string ContactEmail { get; set; }
 
         /// <summary>
-        /// 商户状态: 0-停用, 1-正常
+        /// Merchant state: 0-disabled, 1-normal
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 创建者用户ID
+        /// Creator user ID
         /// </summary>
         public long? CreatedUid { get; set; }
     }

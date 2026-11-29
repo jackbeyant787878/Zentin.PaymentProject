@@ -1,7 +1,7 @@
 ﻿namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 码牌信息表
+    /// QR code plate add DTO
     /// </summary>
     public class QrCodeAddDto : QrCodeDto
     {

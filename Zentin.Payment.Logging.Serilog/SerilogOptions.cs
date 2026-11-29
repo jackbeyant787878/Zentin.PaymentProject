@@ -9,7 +9,7 @@
         public string SeqUrl { get; set; }
         public string SeqApiKey { get; set; }
 
-        // 可选：允许自定义 outputTemplate
+        // Optional: allow customizing outputTemplate
         public string OutputTemplate { get; set; } =
             "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{SystemName}:{Version}][{CRequestId}]-[{RequestId}]:{UserId} [{ThreadId}] {Level:u3} {SourceContext} - {Message:lj}{NewLine}{Exception}";
     }

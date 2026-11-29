@@ -5,67 +5,67 @@ using Zentin.Payment.Application.Contracts;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 系统配置表
+    /// System config
     /// </summary>
     public class SysConfigDto : ExtensibleDto
     {
         /// <summary>
-        /// 配置KEY
+        /// Config key
         /// </summary>
         public string ConfigKey { get; set; }
 
         /// <summary>
-        /// 配置名称
+        /// Config name
         /// </summary>
         public string ConfigName { get; set; }
 
         /// <summary>
-        /// 描述信息
+        /// Description
         /// </summary>
         public string ConfigDesc { get; set; }
 
         /// <summary>
-        /// 分组key
+        /// Group key
         /// </summary>
         public string GroupKey { get; set; }
 
         /// <summary>
-        /// 分组名称
+        /// Group name
         /// </summary>
         public string GroupName { get; set; }
 
         /// <summary>
-        /// 配置内容项
+        /// Config value
         /// </summary>
         public string ConfigVal { get; set; }
 
         /// <summary>
-        /// 类型: text-输入框, textarea-多行文本, uploadImg-上传图片, switch-开关
+        /// Type: text-input box, textarea-multiline text, uploadImg-image upload, switch-toggle
         /// </summary>
         public string Type { get; set; }
 
         /// <summary>
-        /// 所属系统: MGR-运营平台, AGENT-代理商平台, MCH-商户中心
+        /// Owning system: MGR-operating platform, AGENT-agent platform, MCH-merchant center
         /// </summary>
         public string SysType { get; set; }
 
         /// <summary>
-        /// 所属商户ID / 代理商ID / 0(平台)
+        /// Owning merchant ID / agent ID / 0 (platform)
         /// </summary>
         public string BelongInfoId { get; set; }
 
         /// <summary>
-        /// 显示顺序
+        /// Display order
         /// </summary>
         public long SortNum { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
     }

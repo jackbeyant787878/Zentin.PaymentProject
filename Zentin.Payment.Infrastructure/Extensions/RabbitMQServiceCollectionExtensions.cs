@@ -11,7 +11,7 @@ namespace Zentin.Payment.Infrastructure.Extensions
         public static IServiceCollection AddZentinRabbitMQ(this IServiceCollection services, IConfiguration configuration)
         {
             var hostName = configuration["RabbitMQ:HostName"]
-                ?? throw new InvalidOperationException("缺少配置 RabbitMQ:HostName。");
+                ?? throw new InvalidOperationException("Missing configuration RabbitMQ:HostName.");
 
             var port = int.TryParse(configuration["RabbitMQ:Port"], out var p) ? p : 5672;
             var userName = configuration["RabbitMQ:UserName"] ?? "guest";

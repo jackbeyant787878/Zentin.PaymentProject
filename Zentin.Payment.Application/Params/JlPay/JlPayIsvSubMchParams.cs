@@ -1,17 +1,17 @@
 ﻿namespace Zentin.Payment.Application.Params.JlPay
 {
     /// <summary>
-    /// 嘉联 特约商户参数定义
+    /// Jialian special merchant (ISV sub-merchant) params definition
     /// </summary>
     public class JlPayIsvSubMchParams : IsvSubMchParams
     {
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchId { get; set; }
 
         /// <summary>
-        /// 终端号
+        /// Terminal number
         /// </summary>
         public string TermNo { get; set; }
     }

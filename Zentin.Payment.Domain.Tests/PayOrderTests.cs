@@ -10,7 +10,7 @@ namespace Zentin.Payment.Infrastructure.Tests
         private static PayOrder CreateOrder(long amount = 10000) => PayOrder.Create(
             payOrderId: "P123456789",
             mchNo: "M1001",
-            mchName: "测试商户",
+            mchName: "Test Merchant",
             appId: "APP001",
             mchOrderNo: "MCH-ORDER-001",
             wayCode: "WX_NATIVE",
@@ -18,8 +18,8 @@ namespace Zentin.Payment.Infrastructure.Tests
             amount: amount,
             mchFeeRate: 0.0055m,
             mchFeeAmount: 55,
-            subject: "测试商品",
-            body: "测试商品描述",
+            subject: "Test product",
+            body: "Test product description",
             notifyUrl: "https://merchant.example.com/notify",
             expiredTime: DateTime.UtcNow.AddMinutes(30));
 
@@ -35,16 +35,16 @@ namespace Zentin.Payment.Infrastructure.Tests
 
             Assert.ThrowsExactly<ArgumentException>(() => CreateOrder(amount: 0));
             Assert.ThrowsExactly<ArgumentException>(() => PayOrder.Create(
-                "P1", "M1001", "商户", "APP001", "MO1", "WX_NATIVE", "WX",
+                "P1", "M1001", "Merchant", "APP001", "MO1", "WX_NATIVE", "WX",
                 100, 1.5m, 1, "s", "b", "https://n", DateTime.UtcNow));
             Assert.ThrowsExactly<ArgumentException>(() => PayOrder.Create(
-                "P1", "M1001", "商户", "APP001", "MO1", "WX_NATIVE", "WX",
+                "P1", "M1001", "Merchant", "APP001", "MO1", "WX_NATIVE", "WX",
                 100, -0.01m, 1, "s", "b", "https://n", DateTime.UtcNow));
             Assert.ThrowsExactly<ArgumentException>(() => PayOrder.Create(
-                "P1", "M1001", "商户", "APP001", "MO1", "WX_NATIVE", "WX",
+                "P1", "M1001", "Merchant", "APP001", "MO1", "WX_NATIVE", "WX",
                 100, 0.0055m, -1, "s", "b", "https://n", DateTime.UtcNow));
             Assert.ThrowsExactly<ArgumentException>(() => PayOrder.Create(
-                "", "M1001", "商户", "APP001", "MO1", "WX_NATIVE", "WX",
+                "", "M1001", "Merchant", "APP001", "MO1", "WX_NATIVE", "WX",
                 100, 0.0055m, 1, "s", "b", "https://n", DateTime.UtcNow));
         }
 
@@ -97,15 +97,15 @@ namespace Zentin.Payment.Infrastructure.Tests
         public void MarkFail_requires_paying_and_is_idempotent()
         {
             var order = CreateOrder();
-            Assert.ThrowsExactly<InvalidOperationException>(() => order.MarkFail("E01", "余额不足"));
+            Assert.ThrowsExactly<InvalidOperationException>(() => order.MarkFail("E01", "Insufficient balance"));
 
             order.MarkPaying("wxpay");
-            order.MarkFail("E01", "余额不足");
+            order.MarkFail("E01", "Insufficient balance");
 
             Assert.AreEqual(PayOrderStatus.Failed, order.State);
             Assert.AreEqual("E01", order.ErrCode);
 
-            order.MarkFail("E02", "重复回调");
+            order.MarkFail("E02", "Duplicate callback");
             Assert.AreEqual("E01", order.ErrCode);
         }
 
@@ -113,9 +113,9 @@ namespace Zentin.Payment.Infrastructure.Tests
         public void Close_only_allowed_before_payment_result()
         {
             var created = CreateOrder();
-            created.Close("用户取消");
+            created.Close("User cancelled");
             Assert.AreEqual(PayOrderStatus.Closed, created.State);
-            created.Close("重复关单");
+            created.Close("Duplicate close");
 
             var paying = CreateOrder();
             paying.MarkPaying("wxpay");
@@ -129,7 +129,7 @@ namespace Zentin.Payment.Infrastructure.Tests
 
             var failed = CreateOrder();
             failed.MarkPaying("wxpay");
-            failed.MarkFail("E01", "失败");
+            failed.MarkFail("E01", "Failed");
             Assert.ThrowsExactly<InvalidOperationException>(() => failed.Close());
         }
 

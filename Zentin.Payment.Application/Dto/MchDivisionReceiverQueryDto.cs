@@ -5,118 +5,118 @@ using Zentin.Payment.Application.Contracts.Queries.Abstractions;
 namespace Zentin.Payment.Application.Dto
 {
     /// <summary>
-    /// 商户分账接收者账号绑定关系表
+    /// Merchant division receiver account binding query
     /// </summary>
     public class MchDivisionReceiverQueryDto : PagedQuery
     {
         /// <summary>
-        /// 分账接收者ID
+        /// Division receiver ID
         /// </summary>
         public long? ReceiverId { get; set; }
 
         /// <summary>
-        /// 接收者账号别名
+        /// Receiver account alias
         /// </summary>
         public string ReceiverAlias { get; set; }
 
         /// <summary>
-        /// 组ID（便于商户接口使用）
+        /// Group ID (for merchant API convenience)
         /// </summary>
         public long? ReceiverGroupId { get; set; }
 
         /// <summary>
-        /// 组名称
+        /// Group name
         /// </summary>
         public string ReceiverGroupName { get; set; }
 
         /// <summary>
-        /// 商户号
+        /// Merchant number
         /// </summary>
         public string MchNo { get; set; }
 
         /// <summary>
-        /// 服务商号
+        /// ISV number
         /// </summary>
         [BindNever]
         public string IsvNo { get; set; }
 
         /// <summary>
-        /// 应用iD
+        /// App ID
         /// </summary>
         public string AppId { get; set; }
 
         /// <summary>
-        /// 支付接口代码
+        /// Pay interface code
         /// </summary>
         public string IfCode { get; set; }
 
         /// <summary>
-        /// 分账接收账号类型: 0-个人(对私) 1-商户(对公)
+        /// Division receiver account type: 0-individual (personal), 1-merchant (corporate)
         /// </summary>
         [BindNever]
         public byte AccType { get; set; }
 
         /// <summary>
-        /// 分账接收账号
+        /// Division receiver account
         /// </summary>
         [BindNever]
         public string AccNo { get; set; }
 
         /// <summary>
-        /// 分账接收账号名称
+        /// Division receiver account name
         /// </summary>
         [BindNever]
         public string AccName { get; set; }
 
         /// <summary>
-        /// 分账关系类型（参考微信）， 如： SERVICE_PROVIDER 服务商等
+        /// Division relation type (refer to WeChat), e.g. SERVICE_PROVIDER
         /// </summary>
         [BindNever]
         public string RelationType { get; set; }
 
         /// <summary>
-        /// 当选择自定义时，需要录入该字段。 否则为对应的名称
+        /// Required when custom is selected; otherwise the corresponding name
         /// </summary>
         [BindNever]
         public string RelationTypeName { get; set; }
 
         /// <summary>
-        /// 分账比例
+        /// Division ratio
         /// </summary>
         [BindNever]
         public decimal DivisionProfit { get; set; }
 
         /// <summary>
-        /// 分账状态（本系统状态，并不调用上游关联关系）: 1-正常分账, 0-暂停分账
+        /// Division state (local system state, does not call upstream binding): 1-normal division, 0-division paused
         /// </summary>
         public byte? State { get; set; }
 
         /// <summary>
-        /// 上游绑定返回信息，一般用作查询绑定异常时的记录
+        /// Upstream binding result, usually used to record binding errors for troubleshooting
         /// </summary>
         [BindNever]
         public string ChannelBindResult { get; set; }
 
         /// <summary>
-        /// 渠道特殊信息
+        /// Channel extra info
         /// </summary>
         [BindNever]
         public string ChannelExtInfo { get; set; }
 
         /// <summary>
-        /// 绑定成功时间
+        /// Binding success time
         /// </summary>
         [BindNever]
         public DateTime BindSuccessTime { get; set; }
 
         /// <summary>
-        /// 创建时间
+        /// Created time
         /// </summary>
         [BindNever]
         public DateTime? CreatedAt { get; set; }
 
         /// <summary>
-        /// 更新时间
+        /// Updated time
         /// </summary>
         [BindNever]
         public DateTime? UpdatedAt { get; set; }

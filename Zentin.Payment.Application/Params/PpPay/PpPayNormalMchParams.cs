@@ -6,29 +6,29 @@ namespace Zentin.Payment.Application.PpPay
     public class PpPayNormalMchParams : NormalMchParams
     {
         /**
-         * 是否沙箱环境
+         * Whether sandbox environment
          */
         public byte? Sandbox { get; set; }
 
         /**
          * clientId
-         * 客户端 ID
+         * Client ID
          */
         public string ClientId { get; set; }
 
         /**
          * secret
-         * 密钥
+         * Secret key
          */
         public string Secret { get; set; }
 
         /**
-         * 支付 Webhook 通知 ID
+         * Payment Webhook notification ID
          */
         public string NotifyWebhook { get; set; }
 
         /**
-         * 退款 Webhook 通知 ID
+         * Refund Webhook notification ID
          */
         public string RefundWebhook { get; set; }
 
