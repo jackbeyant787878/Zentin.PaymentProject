@@ -84,7 +84,7 @@
 | W3 | 回调 + 通知 + 微信试点 | `/api/channel/notice/{ifCode}` 能改状态；`MchNotifyRecord` 能重试；WxPay 六个动作跑通（沙箱或录制回放） |
 | W4 | RefundOrder | 退款申请/回调/累计退款额不变量；商户退款通知 |
 | W5 | TransferOrder + 路由配置 | 转账；`PayWay`/`MchPayPassage`/`PayInterfaceConfig`/`PayInterfaceDefine` 的读取路径打通 |
-| W6 | 收口 | Outbox、集成测试、幂等测试、主链 E2E（Fake 渠道） |
+| W6 | 收口 | Outbox、集成测试、幂等测试、主链 E2E（Fake 渠道）；R1 通知重发、R2 事件契约快照、R4 补单 Fake 版（见 `07`） |
 
 DoD：
 
@@ -119,7 +119,7 @@ DoD：
 | --- | --- | --- |
 | W10 | MchDivisionReceiver / Group | 接收方与接收组管理 |
 | W11 | PayOrderDivisionRecord / PayOrderProfit | 同步分账 + 利润记录；`Σ 分账 ≤ 订单金额 - 手续费` 不变量 |
-| W12 | AccountBill | 平台账户流水；与支付/退款/转账联动 |
+| W12 | AccountBill | 平台账户流水；与支付/退款/转账联动；R5 事件广播语义（见 `07`） |
 | W13 | 收口 + B3 渠道 | 分账重试；8 个 B3 渠道移植 |
 
 DoD：
@@ -146,7 +146,7 @@ DoD：统计结果与手工 SQL 对照一致（至少 1 个场景）。
 | 周 | 内容 |
 | --- | --- |
 | W16 | 统一响应 `ApiResult<T>`、全局异常映射、业务错误码表 |
-| W17 | JWT 验签、权限码、按 `AppId` 限流、Serilog + TraceId、健康检查 |
+| W17 | JWT 验签、权限码、按 `AppId` 限流（R3，见 `07`）、Serilog + TraceId、健康检查 |
 | W18 | 接入 ApiGateway 路由；接入 SchedulerJob 跑通知重试与对账；接 IdentityServiceCenter |
 
 DoD：
@@ -162,6 +162,7 @@ DoD：
 
 - 对账：`CheckBillBatch` → `ChannelBill` → `DiffBill`
 - 会员：`MbrInfo` / `MbrBill` / `MbrRechargeOrder` / `MbrRechargeRule`
+- R6 分布式追踪与 TraceId 穿透（见 `07`，落后时先砍）
 - 架构收口：
   - Domain 零外部依赖（见 `02` 第 2.1 节）
   - 项目迁入 `src/`（可选；不做也不影响功能）
@@ -198,6 +199,8 @@ dotnet test Zentin.Payment.Domain.Tests/Zentin.Payment.Infrastructure.Tests.cspr
 
 ```markdown
 # Slice: <名称>
+
+绑定 skill：<add-domain-slice | add-crud-slice>（见 `08-domain-module-plan.md`）
 
 ## 供体证据
 - `AGooday.AgPay.Application/Services/XxxService.cs:123` 做了 ...

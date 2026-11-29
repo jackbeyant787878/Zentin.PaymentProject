@@ -38,6 +38,8 @@ dotnet test Zentin.Payment.Domain.Tests/Zentin.Payment.Infrastructure.Tests.cspr
 | [`04-data-model.md`](04-data-model.md) | 表清单、核心表设计、状态机、索引、迁移策略 | 做持久化时读 |
 | [`05-migration-plan.md`](05-migration-plan.md) | 阶段排期、每阶段 DoD、切片模板、风险 | 排期与验收时读 |
 | [`06-ai-coding-playbook.md`](06-ai-coding-playbook.md) | AGENTS.md/skills/MCP/记忆/度量/反模式 | 想提升 AI 协作效率时读 |
+| [`07-reliability-plan.md`](07-reliability-plan.md) | 可靠性缺口切片 R1–R6（JD 映射、供体证据、DoD） | 做重发/限流/补单/契约测试时读 |
+| [`08-domain-module-plan.md`](08-domain-module-plan.md) | 领域模块顺序 + 切片 skill 绑定 + 触发保证 | 决定下一个落地哪个模块时读 |
 | [`adr/`](adr/) | 架构决策记录 | 遇到"为什么这么定"时读 |
 
 阅读顺序：`AGENTS.md` → `01` → `02` → `05` 的 P0 → 开工。

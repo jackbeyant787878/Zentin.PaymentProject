@@ -55,6 +55,7 @@ Zentin.Payment/
 │  ├─ 04-data-model.md
 │  ├─ 05-migration-plan.md
 │  ├─ 06-ai-coding-playbook.md
+│  ├─ 07-reliability-plan.md
 │  └─ adr/                         架构决策记录
 ├─ src/                            目标：所有生产代码迁入 src/
 │  ├─ Zentin.Payment.Domain/
@@ -167,4 +168,20 @@ dotnet ef migrations add <Name> \
 | 表结构、状态机、索引 | `docs/04-data-model.md` |
 | 排期、每阶段 DoD、切片模板 | `docs/05-migration-plan.md` |
 | AGENTS.md/skills/MCP/度量怎么写 | `docs/06-ai-coding-playbook.md` |
+| 重发/限流/补单/契约测试怎么做 | `docs/07-reliability-plan.md` |
+| 模块顺序与 skill 绑定 | `docs/08-domain-module-plan.md` |
 | 某个决策为什么这么定 | `docs/adr/` |
+
+---
+
+## 8. Skills（按需加载，`.qoder/skills/`）
+
+| skill | 用途 | 触发 |
+| --- | --- | --- |
+| `add-domain-slice` | 状态机+事件型切片全链路 | 落地退款/转账/分账/账务/消费端 |
+| `add-crud-slice` | 配置 CRUD 五件套 | 落地管理模块/配置接口/M5 |
+| `ef-migration` | EF 配置+迁移+守卫 | 任何持久化变更 |
+| `legacy-parity` | 供体行为对照差异表 | 切片收尾/确认供体语义 |
+| `code-review-gate` | 铁律+DoD 提交前闸门 | 提交前/验收 |
+
+切片开工第一动作：调用 `docs/08` 绑定的 skill。`port-channel` 待建（B1 前置）。skill 踩坑当天改 SKILL.md。
