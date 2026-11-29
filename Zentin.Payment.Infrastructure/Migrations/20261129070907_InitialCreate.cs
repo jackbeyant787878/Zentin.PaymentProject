@@ -1499,11 +1499,6 @@ namespace Zentin.Payment.Infrastructure.Migrations
                 column: "MchNo");
 
             migrationBuilder.CreateIndex(
-                name: "IdxPayOrderId",
-                table: "RefundOrder",
-                column: "PayOrderId");
-
-            migrationBuilder.CreateIndex(
                 name: "IdxState",
                 table: "RefundOrder",
                 column: "State");
@@ -1513,6 +1508,13 @@ namespace Zentin.Payment.Infrastructure.Migrations
                 table: "RefundOrder",
                 columns: new[] { "MchNo", "MchRefundNo" },
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UQ_RefundOrder_InFlight",
+                table: "RefundOrder",
+                column: "PayOrderId",
+                unique: true,
+                filter: "[State] IN (0, 1)");
 
             migrationBuilder.CreateIndex(
                 name: "IdxPublishTime",

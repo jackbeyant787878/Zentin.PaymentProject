@@ -12,8 +12,8 @@ using Zentin.Payment.Infrastructure.Data;
 namespace Zentin.Payment.Infrastructure.Migrations
 {
     [DbContext(typeof(PaymentDbContext))]
-    [Migration("20261124134202_AddRefundOrderInFlightUniqueIndex")]
-    partial class AddRefundOrderInFlightUniqueIndex
+    [Migration("20261129070907_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
