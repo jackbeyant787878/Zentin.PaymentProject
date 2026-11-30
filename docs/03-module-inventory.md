@@ -12,7 +12,7 @@
 
 | # | 切片 | 主要聚合 | 实体 | EF 配置 | DbSet | 仓储 | Handler | API | 阶段 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | PayOrder 支付订单 | `PayOrder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ 主链已落地 |
+| 1 | PayOrder 支付订单 | `PayOrder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ 主链已落地；API 面补全（二选一查询/关单 + mchNo 隔离 + 下单可选字段，见 slices/payorder-api-surface.md） |
 | 2 | RefundOrder 退款 | `RefundOrder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ 退款链已落地（broker 依赖集成用例待环境） |
 | 3 | TransferOrder 转账 | `TransferOrder` | ✓ | ✓ | ✓ | ✓ | — | — | P1 |
 | 4 | MchNotifyRecord 商户通知 | `MchNotifyRecord` | ✓ | ✓ | ✓ | ✓ | ✓ 消费端 | — 事件驱动 | P1 ✓ 通知链已落地 |

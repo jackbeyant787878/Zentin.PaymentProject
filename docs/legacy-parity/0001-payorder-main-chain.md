@@ -49,3 +49,19 @@ dotnet test  Zentin.Payment.slnx            → 32/32（含 7 聚合单测 + 3 l
 dotnet ef migrations has-pending-model-changes → No changes（并发令牌无迁移需求）
 集成测试断言：Cap.Published 中 zentin.payorder.paid 行与订单状态同事务写入
 ```
+
+## 5. 补全轮（2026-11-30，API 面对齐 UnifiedOrder/QueryOrder/CloseOrder）
+
+契约与逐条证据见 `docs/slices/payorder-api-surface.md`。摘要：
+
+| 项 | 供体证据 | 落点 |
+| --- | --- | --- |
+| NotifyUrl 可选（空值存 "" 哨兵，无迁移） | `UnifiedOrderRQ.cs:82`、`AbstractPayOrderController.cs:138-141` | Create 命令/聚合守卫移除 |
+| ReturnUrl 非空时 http/https 校验 | `AbstractPayOrderController.cs:142-145` | Validator |
+| 相对秒过期 + 缺省 2h | `UnifiedOrderRQ.cs:90-92`、`AbstractPayOrderController.cs:344-352` | `ExpiredSeconds`，绝对 `ExpiredTime` 保留为扩展 |
+| Currency 仅 CNY / DivisionMode 0-2 / 备注 / QrcId 透传 | `UnifiedOrderRQ.cs:38-40,60-77,105-108` | 命令可选参数 + 聚合守卫 |
+| ClientIp 缺省取请求 IP | `AbstractPayOrderController.cs:327` | 控制器 fallback |
+| 查单/关单二选一 + mchNo 隔离 | `QueryOrderController.cs:39-48`、`CloseOrderController.cs:53-62`、`PayOrderService.cs:62-66` | GetPayOrderQuery / ClosePayOrderCommand 重构 + by-mchorderno 端点 |
+
+仍延后：渠道交互（B1）、AUTO_BAR/PayWay 校验与商户上下文（M5）、QR_CASHIER（P2）、分润（P3）。
+验证：build 0 错误；非 broker 51/51；PayOrderApiIntegrationTests 11/11；全量 13 失败均为 broker 环境项（无回归）。

@@ -172,5 +172,42 @@ namespace Zentin.Payment.Infrastructure.Tests
 
             Assert.ThrowsExactly<ArgumentException>(() => order.RecordRefund(100, refundFeeAmount: -1));
         }
+
+        [TestMethod]
+        public void Create_copies_optional_merchant_fields()
+        {
+            var order = PayOrder.Create(
+                "P123456789", "M1001", "Test Merchant", "APP001", "MCH-ORDER-001",
+                "WX_NATIVE", "WX", 10000, 0.0055m, 55, "Test product", "Test product description",
+                "https://merchant.example.com/notify", DateTime.UtcNow.AddMinutes(30),
+                sellerRemark: "seller note", buyerRemark: "buyer note", qrcId: "QRC-001", divisionMode: 2);
+
+            Assert.AreEqual("seller note", order.SellerRemark);
+            Assert.AreEqual("buyer note", order.BuyerRemark);
+            Assert.AreEqual("QRC-001", order.QrcId);
+            Assert.AreEqual(2, order.DivisionMode);
+        }
+
+        [TestMethod]
+        public void Create_allows_empty_notify_url()
+        {
+            // Donor UnifiedOrderRQ.cs:82: NotifyUrl has no [Required]; AbstractPayOrderController.cs:138 checks protocol only when non-empty
+            var order = PayOrder.Create(
+                "P123456789", "M1001", "Test Merchant", "APP001", "MCH-ORDER-001",
+                "WX_NATIVE", "WX", 10000, 0.0055m, 55, "Test product", "Test product description",
+                "", DateTime.UtcNow.AddMinutes(30));
+
+            Assert.AreEqual(string.Empty, order.NotifyUrl);
+        }
+
+        [TestMethod]
+        public void Create_rejects_out_of_range_division_mode()
+        {
+            // Donor UnifiedOrderRQ.cs:107: [Range(0, 2)]
+            Assert.ThrowsExactly<ArgumentException>(() => PayOrder.Create(
+                "P123456789", "M1001", "Test Merchant", "APP001", "MCH-ORDER-001",
+                "WX_NATIVE", "WX", 10000, 0.0055m, 55, "Test product", "Test product description",
+                "https://merchant.example.com/notify", DateTime.UtcNow.AddMinutes(30), divisionMode: 3));
+        }
     }
 }

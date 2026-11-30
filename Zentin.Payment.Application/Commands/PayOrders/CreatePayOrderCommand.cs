@@ -15,8 +15,16 @@ namespace Zentin.Payment.Application.Commands.PayOrders
         public required decimal MchFeeRate { get; init; }
         public required string Subject { get; init; }
         public required string Body { get; init; }
-        public required string NotifyUrl { get; init; }
-        public required DateTime ExpiredTime { get; init; }
+        // Donor UnifiedOrderRQ.cs:82: NotifyUrl is optional; protocol checked only when non-empty
+        public string? NotifyUrl { get; init; }
+        // Absolute expiry kept as an extension; donor takes relative seconds (UnifiedOrderRQ.cs:90-92)
+        public DateTime? ExpiredTime { get; init; }
+        public int? ExpiredSeconds { get; init; }
+        public string? Currency { get; init; }
+        public string? SellerRemark { get; init; }
+        public string? BuyerRemark { get; init; }
+        public string? QrcId { get; init; }
+        public int? DivisionMode { get; init; }
         public long? StoreId { get; init; }
         public string? ClientIp { get; init; }
         public string? ExtParam { get; init; }

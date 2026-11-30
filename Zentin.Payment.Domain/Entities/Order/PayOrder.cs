@@ -85,7 +85,7 @@ namespace Zentin.Payment.Domain.Entities.Order
             long mchFeeAmount,
             string subject,
             string body,
-            string notifyUrl,
+            string? notifyUrl,
             DateTime expiredTime,
             string currency = "CNY",
             string? mchShortName = null,
@@ -97,7 +97,11 @@ namespace Zentin.Payment.Domain.Entities.Order
             int mchType = 1,
             string? clientIp = null,
             string? extParam = null,
-            string? returnUrl = null)
+            string? returnUrl = null,
+            string? sellerRemark = null,
+            string? buyerRemark = null,
+            string? qrcId = null,
+            int divisionMode = 0)
         {
             if (string.IsNullOrWhiteSpace(payOrderId))
                 throw new ArgumentException("Pay Order ID cannot be null or empty", nameof(payOrderId));
@@ -109,8 +113,9 @@ namespace Zentin.Payment.Domain.Entities.Order
                 throw new ArgumentException("Fee rate must be between 0 and 1", nameof(mchFeeRate));
             if (mchFeeAmount < 0)
                 throw new ArgumentException("Fee amount cannot be negative", nameof(mchFeeAmount));
-            if (string.IsNullOrWhiteSpace(notifyUrl))
-                throw new ArgumentException("Notify URL cannot be null or empty", nameof(notifyUrl));
+            // Donor UnifiedOrderRQ.cs:107: division mode range 0-2
+            if (divisionMode is < 0 or > 2)
+                throw new ArgumentException("Division mode must be between 0 and 2", nameof(divisionMode));
 
             return new PayOrder
             {
@@ -134,7 +139,11 @@ namespace Zentin.Payment.Domain.Entities.Order
                 MchOrderFeeAmount = mchFeeAmount,
                 Subject = subject,
                 Body = body,
-                NotifyUrl = notifyUrl,
+                SellerRemark = sellerRemark,
+                BuyerRemark = buyerRemark,
+                QrcId = qrcId,
+                // Empty-string sentinel for "not provided" (donor stores null; column stays required, no migration)
+                NotifyUrl = notifyUrl ?? string.Empty,
                 ReturnUrl = returnUrl,
                 ExpiredTime = expiredTime,
                 Currency = currency,
@@ -145,7 +154,7 @@ namespace Zentin.Payment.Domain.Entities.Order
                 RefundState = RefundStatus.NoRefund,
                 RefundTimes = 0,
                 RefundAmount = 0,
-                DivisionMode = 0,
+                DivisionMode = divisionMode,
                 DivisionState = 0
             };
         }

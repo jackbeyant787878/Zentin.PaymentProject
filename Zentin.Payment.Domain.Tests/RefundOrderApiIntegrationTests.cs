@@ -107,7 +107,7 @@ namespace Zentin.Payment.Infrastructure.Tests
 
         private static async Task<JsonElement> GetPayOrderAsync(string payOrderId)
         {
-            var response = await _client.GetAsync($"/api/payorders/{payOrderId}");
+            var response = await _client.GetAsync($"/api/payorders/{payOrderId}?mchNo=M1001");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
             return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
         }

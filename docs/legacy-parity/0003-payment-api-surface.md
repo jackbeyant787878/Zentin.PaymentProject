@@ -11,8 +11,8 @@
 | --- | --- | --- |
 | `UnifiedOrderController.cs:46-48` `api/pay/unifiedOrder` | `PayOrderController.cs:18-24` `POST /api/payorders` | 有意差异：REST 命名；wayCode 收进命令参数 |
 | `PayWay/AliBarOrderController.cs` 等 4 个按方式控制器（继承 `AbstractPayOrderController`，仅固定 wayCode） | 同一 create 端点 + WayCode 参数 | 有意差异：供体子类无独立业务逻辑，合并无语义损失 |
-| `QueryOrderController.cs:32-34` `api/pay/query`（mchOrderNo/payOrderId 二选一 :39-44） | `PayOrderController.cs:26-32` `GET /{id}` | 有意差异（REST GET）；按商户单号查询端点缺失 → 延后 P5 |
-| `CloseOrderController.cs:46-48` `api/pay/close` | `PayOrderController.cs:58-64` `POST /{id}/close` | 对齐：状态守卫 INIT/ING（供体 :64-67）；渠道关单调用（供体 :84-115）→ 延后 B1 |
+| `QueryOrderController.cs:32-34` `api/pay/query`（mchOrderNo/payOrderId 二选一 :39-44） | `GET /{id}?mchNo=` + `GET /by-mchorderno`（2026-11-30 补全，含 mchNo 隔离） | 有意差异（REST GET 拆两端点）；二选一与隔离已对齐 |
+| `CloseOrderController.cs:46-48` `api/pay/close` | `POST /{id}/close?mchNo=` + `POST /close-by-mchorderno`（2026-11-30 补全隔离与二选一） | 对齐：状态守卫 INIT/ING（供体 :64-67）；渠道关单调用（供体 :84-115）→ 延后 B1 |
 | `ChannelNoticeController.cs:47-49` `api/pay/return/{ifCode}`（及 doNotify 分支） | 无端点 | 延后 B1：验签/解析属渠道 ACL |
 | `RefundOrderController.cs:55-56` `api/refund/refundOrder` | 无（S3 契约 `POST /api/refundorders`） | 延后 S3（本波次） |
 | `QueryRefundOrderController.cs:34-35` `api/refund/query`（二选一 :41-44） | 无（S3 契约含查询） | 延后 S3 |
