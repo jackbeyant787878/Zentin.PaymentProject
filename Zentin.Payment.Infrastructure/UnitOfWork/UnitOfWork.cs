@@ -111,6 +111,8 @@ namespace Zentin.Payment.Infrastructure.UnitOfWork
                 new RefundOrderSuccessIntegrationEvent(refundSuccess.RefundOrderId, refundSuccess.PayOrderId, refundSuccess.RefundAmount, refundSuccess.OccurredOnUtc), null),
             RefundFailedDomainEvent refundFailed => (IntegrationEventTopics.RefundOrderFailed,
                 new RefundOrderFailedIntegrationEvent(refundFailed.RefundOrderId, refundFailed.PayOrderId, refundFailed.RefundAmount, refundFailed.ErrCode, refundFailed.ErrMsg, refundFailed.OccurredOnUtc), null),
+            TransferSuccessDomainEvent transferSuccess => (IntegrationEventTopics.TransferOrderSuccess,
+                new TransferOrderSuccessIntegrationEvent(transferSuccess.transferId, transferSuccess.mchNo, transferSuccess.amount, transferSuccess.OccurredOnUtc), null),
             _ => null
         };
 

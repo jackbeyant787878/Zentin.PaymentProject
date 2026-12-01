@@ -117,7 +117,7 @@ namespace Zentin.Payment.Domain.Entities.Pay
         public void MarkSuccess()
         {
             if (State is TransferOrderStatus.Success or TransferOrderStatus.Closed)
-                throw new InvalidOperationException("Invalid state transition");
+                return;
 
             State = TransferOrderStatus.Success;
             SuccessTime = DateTime.UtcNow;
@@ -130,8 +130,8 @@ namespace Zentin.Payment.Domain.Entities.Pay
         /// </summary>
         public void MarkFailed(string errCode, string errMsg)
         {
-            if (State is TransferOrderStatus.Success or TransferOrderStatus.Closed)
-                throw new InvalidOperationException("Cannot mark successful transfer as failed");
+            if (State is TransferOrderStatus.Success or TransferOrderStatus.Failed or TransferOrderStatus.Closed)
+                return;
 
             State = TransferOrderStatus.Failed;
             ErrCode = errCode;
@@ -144,7 +144,7 @@ namespace Zentin.Payment.Domain.Entities.Pay
         public void Close()
         {
             if (State == TransferOrderStatus.Closed)
-                throw new InvalidOperationException("Transfer already closed");
+                return;
             State = TransferOrderStatus.Closed;
         }
     }

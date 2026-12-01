@@ -29,5 +29,10 @@
         /// Updated time
         /// </summary>
         public DateTime? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// State: true-enabled, false-disabled
+        /// </summary>
+        public bool State { get; set; }
     }
 }

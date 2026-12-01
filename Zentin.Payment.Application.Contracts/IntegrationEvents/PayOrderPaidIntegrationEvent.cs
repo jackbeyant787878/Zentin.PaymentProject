@@ -7,6 +7,7 @@ namespace Zentin.Payment.Application.Contracts.IntegrationEvents
         public const string RefundOrderCreated = "zentin.refundorder.created";
         public const string RefundOrderSuccess = "zentin.refundorder.success";
         public const string RefundOrderFailed = "zentin.refundorder.failed";
+        public const string TransferOrderSuccess = "zentin.transferorder.success";
     }
 
     public sealed record PayOrderPaidIntegrationEvent(
@@ -19,4 +20,10 @@ namespace Zentin.Payment.Application.Contracts.IntegrationEvents
     /// Dispatch one merchant notify attempt; retry messages carry a CAP delay.
     /// </summary>
     public sealed record MchNotifyDispatchIntegrationEvent(long NotifyId);
+
+    public sealed record TransferOrderSuccessIntegrationEvent(
+        string TransferId,
+        string MchNo,
+        long Amount,
+        DateTime OccurredOnUtc);
 }

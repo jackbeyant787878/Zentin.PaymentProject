@@ -14,9 +14,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | PayOrder 支付订单 | `PayOrder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ 主链已落地；API 面补全（二选一查询/关单 + mchNo 隔离 + 下单可选字段，见 slices/payorder-api-surface.md） |
 | 2 | RefundOrder 退款 | `RefundOrder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ 退款链已落地（broker 依赖集成用例待环境） |
-| 3 | TransferOrder 转账 | `TransferOrder` | ✓ | ✓ | ✓ | ✓ | — | — | P1 |
+| 3 | TransferOrder 转账 | `TransferOrder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ 转账链已落地（Create/Query/Close/ConfirmSuccess/ConfirmFail；Process 待 B1 渠道适配器，见 slices/transfer-order.md） |
 | 4 | MchNotifyRecord 商户通知 | `MchNotifyRecord` | ✓ | ✓ | ✓ | ✓ | ✓ 消费端 | — 事件驱动 | P1 ✓ 通知链已落地 |
-| 5 | PayWay 支付方式 | `PayWay` | ✓ | ✓ | ✓ | ✓ | — | — | P1 |
+| 5 | PayWay 支付方式 | `PayWay` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | P1 ✓ CRUD 已落地（Create/Update/Delete/Get/PagedList，见 slices/payway-crud.md） |
 | 6 | MchPayPassage 商户通道 | `MchPayPassage` | ✓ | ✓ | ✓ | ✓ | — | — | P1 |
 | 7 | PayInterfaceConfig 渠道参数 | `PayInterfaceConfig` | ✓ | ✓ | ✓ | ✓ | — | — | P1 |
 | 8 | PayInterfaceDefine 渠道定义 | `PayInterfaceDefine` | ✓ | ✓ | ✓ | ✓ | — | — | P1 |
